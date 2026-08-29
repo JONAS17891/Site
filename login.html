@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minha conta — Sashiro Bot</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23cfe6ff'/%3E%3Cstop offset='.5' stop-color='%237fb0ff'/%3E%3Cstop offset='1' stop-color='%237fe3ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23050b16'/%3E%3Cpath d='M40 10a20 20 0 1 0 14 34 16 16 0 0 1-14-34Z' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#050b16; --bg-soft:#081020; --bg-elevated:#0d1830;
+  --surface:rgba(255,255,255,.045); --surface-strong:rgba(255,255,255,.08); --surface-stronger:rgba(255,255,255,.12);
+  --border:rgba(255,255,255,.1); --border-soft:rgba(255,255,255,.06);
+  --text:#eef4ff; --text-dim:#a9bddc; --text-faint:#6f85ab;
+  --blue-300:#bcd9ff; --blue-400:#8fbcff; --blue-500:#5b8def; --blue-600:#3f6fd1; --blue-700:#2c4f9e; --blue-glow:#7fd3ff;
+  --cyan:#7fe3ff; --moon:#f4f8ff;
+  --shadow-color:2,8,20; --ring:rgba(127,179,255,.5); --success:#3ddc97; --warn:#fbbf24;
+  --grad-1:linear-gradient(135deg,#dcecff 0%,#8fbcff 45%,#3f6fd1 75%,#7fe3ff 100%);
+  --grad-2:linear-gradient(135deg,#8fbcff,#2c4f9e);
+  --grad-text:linear-gradient(90deg,#eaf3ff 0%,#a9cfff 45%,#5b8def 75%,#bdeeff 100%);
+  --noise-op:.035; color-scheme: dark;
+}
+html[data-theme="light"]{
+  --bg:#f2f6fc; --bg-soft:#e8f0fb; --bg-elevated:#ffffff;
+  --surface:rgba(255,255,255,.55); --surface-strong:rgba(255,255,255,.78); --surface-stronger:rgba(255,255,255,.92);
+  --border:rgba(63,111,209,.14); --border-soft:rgba(63,111,209,.09);
+  --text:#0e1b30; --text-dim:#3c5479; --text-faint:#75899f;
+  --blue-300:#2c53a8; --blue-400:#3f6fd1; --blue-500:#2c53a8; --blue-600:#1f3d80; --blue-700:#17305f; --blue-glow:#3f6fd1;
+  --cyan:#0891b2; --shadow-color:90,120,180; --ring:rgba(63,111,209,.35);
+  --grad-text:linear-gradient(90deg,#1f3d80 0%,#3f6fd1 45%,#0891b2 100%); --noise-op:.02; color-scheme: light;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;}
+body{background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:hidden;transition:background .5s ease,color .5s ease;position:relative;min-height:100vh;display:flex;flex-direction:column;}
+::selection{background:var(--blue-500);color:#fff;}
+body::before{content:'';position:fixed;inset:0;background-image:radial-gradient(rgba(255,255,255,.9) .6px,transparent .6px);background-size:3px 3px;opacity:var(--noise-op);pointer-events:none;z-index:2000;mix-blend-mode:overlay;}
+a{color:inherit;text-decoration:none;} img{max-width:100%;display:block;} button{font-family:inherit;cursor:pointer;background:none;border:none;color:inherit;}
+input{font-family:inherit;color:var(--text);}
+h1,h2,h3,h4{font-family:'Unbounded',sans-serif;letter-spacing:-.01em;line-height:1.08;}
+.mono{font-family:'JetBrains Mono',monospace;}
+:focus-visible{outline:2px solid var(--blue-400);outline-offset:3px;border-radius:6px;}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;}}
+
+.moon-field{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none;}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;will-change:transform;}
+html[data-theme="light"] .blob{opacity:.28;filter:blur(110px);}
+.blob-a{width:520px;height:520px;left:-120px;top:-80px;background:radial-gradient(circle at 30% 30%,var(--blue-500),transparent 70%);animation:float-a 22s ease-in-out infinite;}
+.blob-b{width:480px;height:480px;right:-140px;top:220px;background:radial-gradient(circle at 60% 40%,var(--cyan),transparent 70%);animation:float-b 26s ease-in-out infinite;}
+.blob-c{width:600px;height:600px;left:30%;bottom:-260px;background:radial-gradient(circle at 50% 50%,var(--blue-700),transparent 70%);animation:float-c 30s ease-in-out infinite;}
+@keyframes float-a{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(60px,80px) scale(1.15);}}
+@keyframes float-b{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(-70px,-50px) scale(1.1);}}
+@keyframes float-c{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(50px,-60px) scale(1.2);}}
+.moon-orb{position:fixed;top:-120px;right:-120px;width:420px;height:420px;border-radius:50%;z-index:-1;pointer-events:none;
+  background:radial-gradient(circle at 38% 35%,#f4f8ff 0%,#cfe0f7 32%,#7c95bd 62%,#3d4f70 100%);
+  box-shadow:0 0 120px 40px rgba(127,179,255,.15);opacity:.55;}
+html[data-theme="light"] .moon-orb{opacity:.3;}
+
+.glass{position:relative;background:linear-gradient(160deg,var(--surface-strong),var(--surface));border:1px solid var(--border);border-radius:26px;backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 30px 60px -30px rgba(var(--shadow-color),.55);overflow:hidden;isolation:isolate;}
+.glass::before{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.16) 48%,transparent 60%);transform:translateX(-140%);transition:transform .9s cubic-bezier(.2,.8,.2,1);pointer-events:none;z-index:1;}
+.glass:hover::before{transform:translateX(140%);}
+.glass::after{content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(160deg,rgba(255,255,255,.35),rgba(255,255,255,0) 40%,rgba(127,179,255,.25) 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;}
+
+.btn{font-weight:700;font-size:14px;padding:11px 22px;border-radius:100px;border:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .3s ease,filter .3s ease;}
+.btn-primary{background:var(--grad-1);background-size:180% 180%;color:#0d1730;box-shadow:0 10px 30px -8px rgba(127,179,255,.65);animation:gradshift 6s ease infinite;}
+.btn-primary:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 16px 36px -8px rgba(127,179,255,.85);}
+@keyframes gradshift{0%,100%{background-position:0% 50%;}50%{background-position:100% 50%;}}
+.btn-ghost{background:var(--surface);color:var(--text);border:1px solid var(--border);}
+.btn-ghost:hover{transform:translateY(-3px);border-color:var(--blue-400);background:var(--surface-strong);}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none !important;}
+.btn svg{width:15px;height:15px;}
+
+.theme-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--text);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .35s cubic-bezier(.34,1.56,.64,1),background .25s ease,border-color .25s ease;}
+.theme-btn:hover{transform:rotate(-18deg) scale(1.08);border-color:var(--blue-400);}
+.theme-btn svg{width:17px;height:17px;}
+.icon-sun{display:none;} html[data-theme="light"] .icon-moon{display:none;} html[data-theme="light"] .icon-sun{display:block;}
+
+/* ---- top bar ---- */
+.topbar{padding:22px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;position:relative;z-index:10;}
+.back-link{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:var(--text-dim);padding:9px 16px 9px 12px;border-radius:100px;background:var(--surface);border:1px solid var(--border);transition:all .25s ease;}
+.back-link:hover{color:var(--text);border-color:var(--blue-400);transform:translateY(-2px);}
+.back-link svg{width:15px;height:15px;}
+.brand{display:flex;align-items:center;gap:10px;}
+.brand-mark{width:34px;height:34px;border-radius:11px;overflow:hidden;flex-shrink:0;background:var(--grad-1);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 3px rgba(127,179,255,.15),0 4px 16px -4px rgba(127,179,255,.6);}
+.brand-mark svg{width:17px;height:17px;color:#12203f;}
+.brand-name{font-family:'Unbounded',sans-serif;font-size:15px;font-weight:700;letter-spacing:-.01em;}
+.brand-name span{color:var(--blue-400);}
+
+/* ---- centered auth stage ---- */
+.auth-stage{flex:1;display:flex;align-items:center;justify-content:center;padding:20px 20px 60px;position:relative;}
+.auth-ring{position:absolute;width:560px;height:560px;border-radius:50%;border:1px solid var(--border-soft);pointer-events:none;animation:spin-slow 60s linear infinite;}
+.auth-ring::before{content:'';position:absolute;top:-3px;left:50%;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:var(--cyan);box-shadow:0 0 14px 3px var(--blue-glow);}
+@keyframes spin-slow{to{transform:rotate(360deg);}}
+
+.conta-card{padding:40px 36px;width:100%;max-width:428px;position:relative;z-index:2;}
+.conta-avatar{width:64px;height:64px;border-radius:20px;background:var(--grad-1);display:flex;align-items:center;justify-content:center;margin:0 auto 18px;box-shadow:0 10px 30px -8px rgba(127,179,255,.6);}
+.conta-avatar svg{width:30px;height:30px;color:#12203f;}
+.conta-card h1{text-align:center;font-size:23px;font-weight:800;margin-bottom:6px;}
+.conta-sub{text-align:center;font-size:13.5px;color:var(--text-faint);margin-bottom:26px;line-height:1.6;}
+
+.conta-tabs{display:flex;gap:6px;padding:5px;border-radius:100px;background:var(--surface-strong);border:1px solid var(--border-soft);margin-bottom:24px;}
+.conta-tab{flex:1;text-align:center;padding:9px 8px;border-radius:100px;font-size:12.8px;font-weight:700;color:var(--text-faint);transition:all .3s cubic-bezier(.2,.8,.2,1);}
+.conta-tab.active{background:var(--grad-1);color:#12203f;box-shadow:0 8px 20px -10px rgba(127,179,255,.7);}
+.conta-panel{display:none;flex-direction:column;gap:12px;}
+.conta-panel.active{display:flex;}
+.conta-field label{display:block;font-size:12px;font-weight:700;color:var(--text-faint);margin-bottom:7px;text-transform:uppercase;letter-spacing:.04em;}
+.conta-field input{width:100%;padding:13px 15px;border-radius:14px;background:var(--surface-strong);border:1px solid var(--border-soft);font-size:14px;transition:border-color .25s ease;}
+.conta-field input:focus{outline:none;border-color:var(--blue-400);}
+.google-btn{width:100%;justify-content:center;background:var(--surface-strong);border:1px solid var(--border);color:var(--text);gap:10px;}
+.google-btn:hover{border-color:var(--blue-400);transform:translateY(-2px);}
+.google-btn svg{width:17px;height:17px;}
+.conta-submit{width:100%;justify-content:center;margin-top:4px;}
+.conta-terms{margin-top:22px;font-size:12px;color:var(--text-faint);text-align:center;line-height:1.6;}
+.conta-terms a{color:var(--blue-400);font-weight:600;}
+
+.conta-profile{display:none;flex-direction:column;align-items:center;text-align:center;}
+.conta-profile.show{display:flex;}
+.conta-photo{width:84px;height:84px;border-radius:50%;object-fit:cover;border:2px solid var(--border);margin-bottom:14px;background:var(--surface-strong);}
+.conta-name{font-size:18px;font-weight:800;}
+.conta-email{font-size:12.5px;color:var(--text-faint);margin-bottom:26px;}
+.conta-actions{display:flex;flex-direction:column;gap:10px;width:100%;}
+.conta-actions .btn{width:100%;}
+.conta-logout{margin-top:18px;font-size:12.5px;font-weight:700;color:var(--text-faint);transition:color .2s ease;}
+.conta-logout:hover{color:#ff8a8a;}
+.conta-error{display:block;font-size:12px;color:#ff8a8a;text-align:center;min-height:16px;margin-top:2px;}
+
+@media (max-width:480px){
+  .conta-card{padding:32px 22px;border-radius:22px;}
+  .auth-ring{display:none;}
+  .topbar{padding:18px 16px;}
+  .back-link span{display:none;}
+}
+</style>
+</head>
+<body>
+
+<div class="moon-field"><div class="blob blob-a"></div><div class="blob blob-b"></div><div class="blob blob-c"></div></div>
+<div class="moon-orb"></div>
+
+<div class="topbar">
+  <a href="index.html" class="brand">
+    <div class="brand-mark"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15 3a9 9 0 1 0 6 15.6A7 7 0 0 1 15 3Z"/></svg></div>
+    <div class="brand-name">Sashiro<span>Bot</span></div>
+  </a>
+  <div style="display:flex;align-items:center;gap:10px;">
+    <a href="index.html" class="back-link">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      <span>Voltar para início</span>
+    </a>
+    <button class="theme-btn" id="themeBtn" aria-label="Alternar tema">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.9 19.1l1.7-1.7M17.4 6.6l1.7-1.7"/></svg>
+    </button>
+  </div>
+</div>
+
+<div class="auth-stage">
+  <div class="auth-ring"></div>
+
+  <div class="conta-card glass">
+    <div class="conta-avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3a9 9 0 1 0 6 15.6A7 7 0 0 1 15 3Z"/></svg></div>
+    <h1 id="contaTitle">Entrar na área do cliente</h1>
+    <p class="conta-sub" id="contaSub">Acompanhe seu aluguel, renove rapidinho e fale direto com o suporte.</p>
+
+    <div id="contaLoggedOut">
+      <div class="conta-tabs" id="contaTabs">
+        <button class="conta-tab active" data-tab="google">Google</button>
+        <button class="conta-tab" data-tab="email">Email</button>
+        <button class="conta-tab" data-tab="telefone">Telefone</button>
+      </div>
+
+      <div class="conta-panel active" data-panel="google">
+        <button class="btn google-btn" id="googleLoginBtn">
+          <svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.07 5.07 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.99.66-2.25 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.84 14.09A6.6 6.6 0 0 1 5.5 12c0-.73.12-1.43.34-2.09V7.07H2.18A11 11 0 0 0 1 12c0 1.77.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+          <span>Continuar com o Google</span>
+        </button>
+        <span class="conta-error" id="googleError"></span>
+      </div>
+
+      <div class="conta-panel" data-panel="email">
+        <div class="conta-field"><label>E-mail</label><input type="email" id="emailInput" placeholder="voce@email.com" autocomplete="email"></div>
+        <div class="conta-field"><label>Senha</label><input type="password" id="passwordInput" placeholder="mínimo 6 caracteres" autocomplete="current-password"></div>
+        <button class="btn btn-primary conta-submit" id="emailLoginBtn"><span>Entrar ou criar conta</span></button>
+        <span class="conta-error" id="emailError"></span>
+      </div>
+
+      <div class="conta-panel" data-panel="telefone">
+        <div id="phoneStep1">
+          <div class="conta-field"><label>Telefone (com DDD e +55)</label><input type="tel" id="phoneInput" placeholder="+55119xxxxxxxx"></div>
+          <button class="btn btn-primary conta-submit" id="phoneLoginBtn"><span>Enviar código</span></button>
+        </div>
+        <div id="phoneStep2" style="display:none;">
+          <div class="conta-field"><label>Código recebido por SMS</label><input type="text" inputmode="numeric" id="phoneCodeInput" placeholder="123456"></div>
+          <button class="btn btn-primary conta-submit" id="phoneConfirmBtn"><span>Confirmar código</span></button>
+        </div>
+        <span class="conta-error" id="phoneError"></span>
+        <div id="recaptcha-container"></div>
+      </div>
+
+      <p class="conta-terms">Ao continuar, você concorda com os <a href="index.html#duvidas">Termos de Uso</a> e a <a href="index.html#duvidas">Política de Privacidade</a>.</p>
+    </div>
+
+    <div class="conta-profile" id="contaLoggedIn">
+      <img class="conta-photo" id="contaPhoto" src="" alt="Foto de perfil">
+      <div class="conta-name" id="contaName"></div>
+      <div class="conta-email" id="contaEmail"></div>
+      <div class="conta-actions">
+        <a href="index.html" class="btn btn-ghost">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+          <span>Voltar para início</span>
+        </a>
+        <a href="#" id="verAluguelBtn" target="_blank" rel="noopener" class="btn btn-primary">
+          <span>Ver aluguel</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+      <button class="conta-logout" id="contaLogoutBtn">Sair da conta</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const html = document.documentElement;
+  const savedTheme = localStorage.getItem('sashiro-theme');
+  if (savedTheme) html.setAttribute('data-theme', savedTheme);
+  document.getElementById('themeBtn').addEventListener('click', ()=>{
+    const next = html.getAttribute('data-theme')==='dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    localStorage.setItem('sashiro-theme', next);
+  });
+
+  document.querySelectorAll('.conta-tab').forEach(tab=>{
+    tab.addEventListener('click', ()=>{
+      document.querySelectorAll('.conta-tab').forEach(t=>t.classList.remove('active'));
+      document.querySelectorAll('.conta-panel').forEach(p=>p.classList.remove('active'));
+      tab.classList.add('active');
+      document.querySelector(`.conta-panel[data-panel="${tab.dataset.tab}"]`).classList.add('active');
+    });
+  });
+</script>
+
+<!-- Login com Google, e-mail/senha e telefone (Firebase Authentication) -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+  import {
+    getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut,
+    signInWithEmailAndPassword, createUserWithEmailAndPassword,
+    RecaptchaVerifier, signInWithPhoneNumber
+  } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDMLR2LZVvCTKfuyFUnjqo6fWaZxiO1NFA",
+    authDomain: "sashiro-bot.firebaseapp.com",
+    projectId: "sashiro-bot",
+    storageBucket: "sashiro-bot.firebasestorage.app",
+    messagingSenderId: "38179618790",
+    appId: "1:38179618790:web:c9f40daa3f6a198468a027"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+
+  // ===== Link do WhatsApp para "Ver aluguel" =====
+  // Troque o número se precisar; a mensagem já vem preenchida perguntando
+  // pelo status do aluguel vinculado ao e-mail/telefone da conta.
+  const whatsNumber = '5511962201934';
+  const verAluguelBtn = document.getElementById('verAluguelBtn');
+
+  const loggedOutBox = document.getElementById('contaLoggedOut');
+  const loggedInBox = document.getElementById('contaLoggedIn');
+  const titleEl = document.getElementById('contaTitle');
+  const subEl = document.getElementById('contaSub');
+  const photoEl = document.getElementById('contaPhoto');
+  const nameEl = document.getElementById('contaName');
+  const emailEl = document.getElementById('contaEmail');
+  const logoutBtn = document.getElementById('contaLogoutBtn');
+
+  function showLoggedIn(user){
+    loggedOutBox.classList.add('hide');
+    loggedOutBox.style.display = 'none';
+    loggedInBox.classList.add('show');
+    titleEl.textContent = 'Sua conta';
+    subEl.textContent = 'Tudo certo por aqui — acesse seu aluguel quando quiser.';
+    photoEl.src = user.photoURL || '';
+    photoEl.style.display = user.photoURL ? '' : 'none';
+    const identifier = user.displayName || user.email || user.phoneNumber || 'Cliente Sashiro';
+    nameEl.textContent = identifier;
+    emailEl.textContent = user.email || user.phoneNumber || '';
+
+    const msg = encodeURIComponent(`Oi! Quero ver meu aluguel do Sashiro Bot (conta: ${user.email || user.phoneNumber || identifier}).`);
+    verAluguelBtn.href = `https://wa.me/${whatsNumber}?text=${msg}`;
+  }
+  function showLoggedOut(){
+    loggedOutBox.style.display = '';
+    loggedOutBox.classList.remove('hide');
+    loggedInBox.classList.remove('show');
+    titleEl.textContent = 'Entrar na área do cliente';
+    subEl.textContent = 'Acompanhe seu aluguel, renove rapidinho e fale direto com o suporte.';
+  }
+  onAuthStateChanged(auth, (user) => user ? showLoggedIn(user) : showLoggedOut());
+  logoutBtn.addEventListener('click', () => signOut(auth));
+
+  // ---------- Google ----------
+  const googleBtn = document.getElementById('googleLoginBtn');
+  const googleError = document.getElementById('googleError');
+  googleBtn.addEventListener('click', async () => {
+    googleError.textContent = '';
+    googleBtn.disabled = true;
+    try { await signInWithPopup(auth, new GoogleAuthProvider()); }
+    catch (err) {
+      console.error(err);
+      if (err.code !== 'auth/popup-closed-by-user' && err.code !== 'auth/cancelled-popup-request') {
+        googleError.textContent = `Não foi possível entrar com o Google (${err.code || err.message}).`;
+      }
+    }
+    googleBtn.disabled = false;
+  });
+
+  // ---------- E-mail / senha ----------
+  // Tenta entrar; se a conta ainda não existir, cria na hora (cadastro automático).
+  const emailBtn = document.getElementById('emailLoginBtn');
+  const emailError = document.getElementById('emailError');
+  const emailInput = document.getElementById('emailInput');
+  const passwordInput = document.getElementById('passwordInput');
+
+  const EMAIL_ERROS = {
+    'auth/invalid-email': 'E-mail inválido.',
+    'auth/wrong-password': 'Senha incorreta.',
+    'auth/weak-password': 'A senha precisa ter pelo menos 6 caracteres.',
+    'auth/invalid-credential': 'E-mail ou senha incorretos.',
+    'auth/too-many-requests': 'Muitas tentativas — espera um pouco e tenta de novo.',
+    'auth/operation-not-allowed': 'Login por e-mail/senha não está habilitado neste projeto Firebase (ative em Authentication → Sign-in method).',
+    'auth/network-request-failed': 'Falha de rede ao falar com o Firebase. Confere sua conexão.',
+    'auth/unauthorized-domain': 'Este domínio não está autorizado no Firebase (Authentication → Settings → Authorized domains).',
+    'auth/internal-error': 'Erro interno do Firebase — geralmente chave de API restrita ou domínio bloqueado.'
+  };
+
+  emailBtn.addEventListener('click', async () => {
+    emailError.textContent = '';
+    const email = emailInput.value.trim();
+    const password = passwordInput.value;
+    if (!email || !password) { emailError.textContent = 'Preenche e-mail e senha.'; return; }
+
+    emailBtn.disabled = true;
+    try {
+      await signInWithEmailAndPassword(auth, email, password);
+    } catch (err) {
+      console.error(err);
+      if (err.code === 'auth/user-not-found' || err.code === 'auth/invalid-credential') {
+        try { await createUserWithEmailAndPassword(auth, email, password); }
+        catch (err2) {
+          console.error(err2);
+          if (err2.code === 'auth/email-already-in-use') {
+            // A conta já existe (createUser confirmou isso) — o problema real
+            // era a senha errada no signInWithEmailAndPassword acima.
+            emailError.textContent = 'E-mail ou senha incorretos.';
+          } else {
+            emailError.textContent = EMAIL_ERROS[err2.code] || `Não foi possível entrar (${err2.code || err2.message}).`;
+          }
+        }
+      } else {
+        emailError.textContent = EMAIL_ERROS[err.code] || `Não foi possível entrar (${err.code || err.message}).`;
+      }
+    }
+    emailBtn.disabled = false;
+  });
+
+  // ---------- Telefone (SMS) ----------
+  const phoneBtn = document.getElementById('phoneLoginBtn');
+  const phoneConfirmBtn = document.getElementById('phoneConfirmBtn');
+  const phoneError = document.getElementById('phoneError');
+  const phoneInput = document.getElementById('phoneInput');
+  const phoneCodeInput = document.getElementById('phoneCodeInput');
+  const phoneStep1 = document.getElementById('phoneStep1');
+  const phoneStep2 = document.getElementById('phoneStep2');
+  let confirmationResult = null;
+
+  const recaptchaVerifier = new RecaptchaVerifier(auth, 'recaptcha-container', { size: 'invisible' });
+
+  const PHONE_ERROS = {
+    'auth/invalid-phone-number': 'Número inválido. Usa o formato +55DDDNÚMERO, só números depois do +.',
+    'auth/missing-phone-number': 'Digita um número de telefone.',
+    'auth/quota-exceeded': 'Cota de SMS do projeto esgotada por hoje. Tenta novamente mais tarde.',
+    'auth/captcha-check-failed': 'Falha na verificação do reCAPTCHA. Recarrega a página e tenta de novo.',
+    'auth/too-many-requests': 'Muitas tentativas com esse número — espera um pouco e tenta de novo.',
+    'auth/operation-not-allowed': 'Login por telefone não está habilitado neste projeto Firebase.',
+    'auth/invalid-verification-code': 'Código incorreto.',
+    'auth/code-expired': 'Código expirado. Peça um novo código.'
+  };
+
+  phoneBtn.addEventListener('click', async () => {
+    phoneError.textContent = '';
+    // Remove espaços, traços e parênteses que o usuário costuma digitar
+    // (o Firebase exige formato E.164 estrito: +DDI + número, só dígitos).
+    const phone = phoneInput.value.trim().replace(/[\s\-()]/g, '');
+    if (!phone.startsWith('+')) { phoneError.textContent = 'Usa o formato +55DDDNÚMERO (com código do país, sem espaços).'; return; }
+
+    phoneBtn.disabled = true;
+    try {
+      confirmationResult = await signInWithPhoneNumber(auth, phone, recaptchaVerifier);
+      phoneStep1.style.display = 'none';
+      phoneStep2.style.display = '';
+    } catch (err) {
+      console.error(err);
+      phoneError.textContent = PHONE_ERROS[err.code] || `Não foi possível enviar o SMS (${err.code || 'erro desconhecido'}).`;
+    }
+    phoneBtn.disabled = false;
+  });
+
+  phoneConfirmBtn.addEventListener('click', async () => {
+    phoneError.textContent = '';
+    const code = phoneCodeInput.value.trim();
+    if (!code || !confirmationResult) { phoneError.textContent = 'Digita o código recebido por SMS.'; return; }
+
+    phoneConfirmBtn.disabled = true;
+    try { await confirmationResult.confirm(code); }
+    catch (err) {
+      console.error(err);
+      phoneError.textContent = PHONE_ERROS[err.code] || 'Código incorreto ou expirado.';
+    }
+    phoneConfirmBtn.disabled = false;
+  });
+
+  /* Próximo passo opcional: ativar o Firestore no mesmo projeto Firebase
+     e, dentro de onAuthStateChanged, salvar/ler um documento por user.uid
+     com o plano alugado e a data de expiração — assim dá pra trocar o link
+     "Ver aluguel" por uma tela com o plano e a validade de verdade. */
+</script>
+
+</body>
+</html>
