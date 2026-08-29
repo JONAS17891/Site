@@ -3,67 +3,72 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sashiro Bot — WhatsApp com identidade</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23c4b5fd'/%3E%3Cstop offset='.5' stop-color='%238b5cf6'/%3E%3Cstop offset='1' stop-color='%23d946ef'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%2308050f'/%3E%3Cpath d='M35 8 18 34h11l-2 22 19-28H35l2-20Z' fill='url(%23g)'/%3E%3C/svg%3E">
+<title>Sashiro Bot — seu grupo tem um guardião</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23cfe6ff'/%3E%3Cstop offset='.5' stop-color='%237fb0ff'/%3E%3Cstop offset='1' stop-color='%237fe3ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23050b16'/%3E%3Cpath d='M40 10a20 20 0 1 0 14 34 16 16 0 0 1-14-34Z' fill='url(%23g)'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#08050f; --bg-soft:#0f0a1e; --bg-elevated:#140d26;
+  --bg:#050b16; --bg-soft:#081020; --bg-elevated:#0d1830;
   --surface:rgba(255,255,255,.045); --surface-strong:rgba(255,255,255,.08); --surface-stronger:rgba(255,255,255,.12);
   --border:rgba(255,255,255,.1); --border-soft:rgba(255,255,255,.06);
-  --text:#f3eefc; --text-dim:#bcaee0; --text-faint:#8d7fae;
-  --purple-300:#c9b7fb; --purple-400:#ab8bf7; --purple-500:#8b5cf6; --purple-600:#7c3aed; --purple-700:#6423c9; --purple-glow:#a855f7;
-  --magenta:#d946ef; --iris:#5b21e0;
-  --shadow-color:0,0,0; --ring:rgba(168,85,247,.5); --success:#34d399; --warn:#fbbf24;
-  --grad-1:linear-gradient(135deg,#c4b5fd 0%,#8b5cf6 45%,#6423c9 75%,#d946ef 100%);
-  --grad-2:linear-gradient(135deg,#a78bfa,#6423c9);
-  --grad-text:linear-gradient(90deg,#e9d8ff 0%,#b794f6 45%,#8b5cf6 75%,#d8b4fe 100%);
+  --text:#eef4ff; --text-dim:#a9bddc; --text-faint:#6f85ab;
+  --blue-300:#bcd9ff; --blue-400:#8fbcff; --blue-500:#5b8def; --blue-600:#3f6fd1; --blue-700:#2c4f9e; --blue-glow:#7fd3ff;
+  --cyan:#7fe3ff; --moon:#f4f8ff;
+  --shadow-color:2,8,20; --ring:rgba(127,179,255,.5); --success:#3ddc97; --warn:#fbbf24;
+  --grad-1:linear-gradient(135deg,#dcecff 0%,#8fbcff 45%,#3f6fd1 75%,#7fe3ff 100%);
+  --grad-2:linear-gradient(135deg,#8fbcff,#2c4f9e);
+  --grad-text:linear-gradient(90deg,#eaf3ff 0%,#a9cfff 45%,#5b8def 75%,#bdeeff 100%);
   --noise-op:.035; color-scheme: dark;
 }
 html[data-theme="light"]{
-  --bg:#f7f4fd; --bg-soft:#efe9fb; --bg-elevated:#ffffff;
+  --bg:#f2f6fc; --bg-soft:#e8f0fb; --bg-elevated:#ffffff;
   --surface:rgba(255,255,255,.55); --surface-strong:rgba(255,255,255,.78); --surface-stronger:rgba(255,255,255,.92);
-  --border:rgba(107,55,206,.14); --border-soft:rgba(107,55,206,.09);
-  --text:#1c1130; --text-dim:#4d3d72; --text-faint:#7a6a99;
-  --purple-300:#7c3aed; --purple-400:#7c3aed; --purple-500:#6d28d9; --purple-600:#5b21b6; --purple-700:#4c1d95; --purple-glow:#9333ea;
-  --magenta:#c026d3; --iris:#4c1d95; --shadow-color:120,90,200; --ring:rgba(124,58,237,.35);
-  --grad-text:linear-gradient(90deg,#6d28d9 0%,#8b5cf6 45%,#a21caf 100%); --noise-op:.02; color-scheme: light;
+  --border:rgba(63,111,209,.14); --border-soft:rgba(63,111,209,.09);
+  --text:#0e1b30; --text-dim:#3c5479; --text-faint:#75899f;
+  --blue-300:#2c53a8; --blue-400:#3f6fd1; --blue-500:#2c53a8; --blue-600:#1f3d80; --blue-700:#17305f; --blue-glow:#3f6fd1;
+  --cyan:#0891b2; --shadow-color:90,120,180; --ring:rgba(63,111,209,.35);
+  --grad-text:linear-gradient(90deg,#1f3d80 0%,#3f6fd1 45%,#0891b2 100%); --noise-op:.02; color-scheme: light;
 }
 *{box-sizing:border-box;margin:0;padding:0;}
 html{scroll-behavior:smooth;}
 body{background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:hidden;transition:background .5s ease,color .5s ease;position:relative;}
-::selection{background:var(--purple-500);color:#fff;}
+::selection{background:var(--blue-500);color:#fff;}
 body::before{content:'';position:fixed;inset:0;background-image:radial-gradient(rgba(255,255,255,.9) .6px,transparent .6px);background-size:3px 3px;opacity:var(--noise-op);pointer-events:none;z-index:2000;mix-blend-mode:overlay;}
 a{color:inherit;text-decoration:none;} ul{list-style:none;} img{max-width:100%;display:block;} button{font-family:inherit;cursor:pointer;background:none;border:none;color:inherit;}
+input{font-family:inherit;color:var(--text);}
 .wrap{max-width:1240px;margin:0 auto;padding:0 28px;}
 h1,h2,h3,h4{font-family:'Unbounded',sans-serif;letter-spacing:-.01em;line-height:1.08;}
 .mono{font-family:'JetBrains Mono',monospace;}
 
-.blob-field{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none;}
-.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;will-change:transform;}
-html[data-theme="light"] .blob{opacity:.35;filter:blur(110px);}
-.blob-a{width:520px;height:520px;left:-120px;top:-80px;background:radial-gradient(circle at 30% 30%,var(--purple-500),transparent 70%);animation:float-a 22s ease-in-out infinite;}
-.blob-b{width:480px;height:480px;right:-140px;top:220px;background:radial-gradient(circle at 60% 40%,var(--magenta),transparent 70%);animation:float-b 26s ease-in-out infinite;}
-.blob-c{width:600px;height:600px;left:30%;bottom:-260px;background:radial-gradient(circle at 50% 50%,var(--iris),transparent 70%);animation:float-c 30s ease-in-out infinite;}
+.moon-field{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none;}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;will-change:transform;}
+html[data-theme="light"] .blob{opacity:.28;filter:blur(110px);}
+.blob-a{width:520px;height:520px;left:-120px;top:-80px;background:radial-gradient(circle at 30% 30%,var(--blue-500),transparent 70%);animation:float-a 22s ease-in-out infinite;}
+.blob-b{width:480px;height:480px;right:-140px;top:220px;background:radial-gradient(circle at 60% 40%,var(--cyan),transparent 70%);animation:float-b 26s ease-in-out infinite;}
+.blob-c{width:600px;height:600px;left:30%;bottom:-260px;background:radial-gradient(circle at 50% 50%,var(--blue-700),transparent 70%);animation:float-c 30s ease-in-out infinite;}
 @keyframes float-a{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(60px,80px) scale(1.15);}}
 @keyframes float-b{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(-70px,-50px) scale(1.1);}}
 @keyframes float-c{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(50px,-60px) scale(1.2);}}
+.moon-orb{position:fixed;top:-120px;right:-120px;width:420px;height:420px;border-radius:50%;z-index:-1;pointer-events:none;
+  background:radial-gradient(circle at 38% 35%,#f4f8ff 0%,#cfe0f7 32%,#7c95bd 62%,#3d4f70 100%);
+  box-shadow:0 0 120px 40px rgba(127,179,255,.15);opacity:.55;}
+html[data-theme="light"] .moon-orb{opacity:.3;}
 
 .glass{position:relative;background:linear-gradient(160deg,var(--surface-strong),var(--surface));border:1px solid var(--border);border-radius:26px;backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 30px 60px -30px rgba(var(--shadow-color),.55);overflow:hidden;isolation:isolate;}
 .glass::before{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.16) 48%,transparent 60%);transform:translateX(-140%);transition:transform .9s cubic-bezier(.2,.8,.2,1);pointer-events:none;z-index:1;}
 .glass:hover::before{transform:translateX(140%);}
-.glass::after{content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(160deg,rgba(255,255,255,.35),rgba(255,255,255,0) 40%,rgba(168,85,247,.25) 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;}
+.glass::after{content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(160deg,rgba(255,255,255,.35),rgba(255,255,255,0) 40%,rgba(127,179,255,.25) 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;}
 
 header{position:fixed;top:0;left:0;right:0;z-index:900;padding:18px 0;transition:padding .35s ease;}
 header.scrolled{padding:10px 0;}
 .nav-inner{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:100px;background:linear-gradient(160deg,var(--surface-strong),var(--surface));border:1px solid var(--border);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 20px 40px -25px rgba(var(--shadow-color),.6);}
 .brand{display:flex;align-items:center;gap:11px;padding-left:4px;}
-.brand-mark{width:38px;height:38px;border-radius:12px;overflow:hidden;flex-shrink:0;background:var(--grad-1);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 3px rgba(139,92,246,.15),0 4px 16px -4px rgba(139,92,246,.6);}
-.brand-mark svg{width:20px;height:20px;color:#fff;}
+.brand-mark{width:38px;height:38px;border-radius:12px;overflow:hidden;flex-shrink:0;background:var(--grad-1);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 3px rgba(127,179,255,.15),0 4px 16px -4px rgba(127,179,255,.6);}
+.brand-mark svg{width:19px;height:19px;color:#12203f;}
 .brand-name{font-family:'Unbounded',sans-serif;font-size:16.5px;font-weight:700;letter-spacing:-.01em;}
-.brand-name span{color:var(--purple-400);}
+.brand-name span{color:var(--blue-400);}
 .nav-links{display:flex;align-items:center;gap:2px;}
 .nav-links a{font-size:13.5px;font-weight:600;color:var(--text-dim);padding:9px 14px;border-radius:100px;position:relative;transition:color .25s ease;}
 .nav-links a:hover{color:var(--text);}
@@ -71,19 +76,20 @@ header.scrolled{padding:10px 0;}
 .nav-links a:hover::after{transform:scaleX(1);}
 .nav-right{display:flex;align-items:center;gap:10px;}
 .theme-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--text);display:flex;align-items:center;justify-content:center;transition:transform .35s cubic-bezier(.34,1.56,.64,1),background .25s ease,border-color .25s ease;}
-.theme-btn:hover{transform:rotate(-18deg) scale(1.08);border-color:var(--purple-400);}
+.theme-btn:hover{transform:rotate(-18deg) scale(1.08);border-color:var(--blue-400);}
 .theme-btn svg{width:17px;height:17px;}
 .icon-sun{display:none;} html[data-theme="light"] .icon-moon{display:none;} html[data-theme="light"] .icon-sun{display:block;}
 .btn{font-weight:700;font-size:14px;padding:11px 22px;border-radius:100px;border:none;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .3s ease,filter .3s ease;}
-.btn-primary{background:var(--grad-1);background-size:180% 180%;color:#fff;box-shadow:0 10px 30px -8px rgba(139,92,246,.65);animation:gradshift 6s ease infinite;}
-.btn-primary:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 16px 36px -8px rgba(139,92,246,.85);}
+.btn-primary{background:var(--grad-1);background-size:180% 180%;color:#0d1730;box-shadow:0 10px 30px -8px rgba(127,179,255,.65);animation:gradshift 6s ease infinite;}
+.btn-primary:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 16px 36px -8px rgba(127,179,255,.85);}
 @keyframes gradshift{0%,100%{background-position:0% 50%;}50%{background-position:100% 50%;}}
 .btn-ghost{background:var(--surface);color:var(--text);border:1px solid var(--border);}
-.btn-ghost:hover{transform:translateY(-3px);border-color:var(--purple-400);background:var(--surface-strong);}
+.btn-ghost:hover{transform:translateY(-3px);border-color:var(--blue-400);background:var(--surface-strong);}
 .btn-sm{padding:9px 16px;font-size:13px;} .btn svg{width:15px;height:15px;}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none !important;}
 .burger{display:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--border);background:var(--surface);align-items:center;justify-content:center;}
 .burger svg{width:18px;height:18px;}
-.mobile-sheet{position:fixed;inset:0;z-index:950;display:none;background:rgba(5,2,12,.6);backdrop-filter:blur(6px);opacity:0;transition:opacity .3s ease;}
+.mobile-sheet{position:fixed;inset:0;z-index:950;display:none;background:rgba(2,6,14,.6);backdrop-filter:blur(6px);opacity:0;transition:opacity .3s ease;}
 .mobile-sheet.open{display:block;opacity:1;}
 .mobile-panel{position:absolute;top:14px;right:14px;left:14px;padding:22px;display:flex;flex-direction:column;gap:6px;transform:translateY(-16px);opacity:0;transition:all .35s cubic-bezier(.2,.8,.2,1);}
 .mobile-sheet.open .mobile-panel{transform:translateY(0);opacity:1;}
@@ -91,8 +97,8 @@ header.scrolled{padding:10px 0;}
 .mobile-panel .btn{margin-top:12px;justify-content:center;}
 
 section{position:relative;padding:120px 0;}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:600;color:var(--purple-400);letter-spacing:.12em;text-transform:uppercase;margin-bottom:18px;}
-.eyebrow::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--purple-500);box-shadow:0 0 12px 2px var(--purple-glow);animation:pulse-dot 2s ease infinite;}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:600;color:var(--blue-400);letter-spacing:.12em;text-transform:uppercase;margin-bottom:18px;}
+.eyebrow::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--blue-500);box-shadow:0 0 12px 2px var(--blue-glow);animation:pulse-dot 2s ease infinite;}
 @keyframes pulse-dot{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.5;transform:scale(1.3);}}
 .section-title{font-size:clamp(32px,4.4vw,52px);font-weight:800;max-width:760px;margin-bottom:20px;}
 .section-sub{font-size:16.5px;color:var(--text-dim);max-width:600px;line-height:1.7;}
@@ -106,7 +112,7 @@ section{position:relative;padding:120px 0;}
 .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center;}
 .hero-badge{display:inline-flex;align-items:center;gap:9px;padding:8px 16px 8px 8px;border-radius:100px;font-size:12.5px;font-weight:700;margin-bottom:28px;color:var(--text-dim);}
 .hero-badge .dot-ring{width:22px;height:22px;border-radius:50%;background:var(--grad-1);display:flex;align-items:center;justify-content:center;}
-.hero-badge .dot-ring svg{width:12px;height:12px;color:#fff;}
+.hero-badge .dot-ring svg{width:12px;height:12px;color:#12203f;}
 .hero h1{font-size:clamp(38px,6vw,70px);font-weight:900;margin-bottom:26px;}
 .hero h1 .grad{background:var(--grad-text);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gradtext 5s linear infinite;}
 @keyframes gradtext{to{background-position:200% center;}}
@@ -114,14 +120,14 @@ section{position:relative;padding:120px 0;}
 .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:46px;}
 .hero-tags{display:flex;flex-wrap:wrap;gap:10px;}
 .tag-pill{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border-radius:100px;background:var(--surface);border:1px solid var(--border-soft);font-size:12.5px;color:var(--text-dim);font-weight:600;}
-.tag-pill svg{width:13px;height:13px;color:var(--purple-400);}
+.tag-pill svg{width:13px;height:13px;color:var(--blue-400);}
 
 .phone-stage{position:relative;display:flex;justify-content:center;}
 .phone{width:340px;max-width:100%;border-radius:34px;padding:16px;animation:phone-float 6s ease-in-out infinite;}
 @keyframes phone-float{0%,100%{transform:translateY(0) rotate(-1deg);}50%{transform:translateY(-14px) rotate(1deg);}}
 .phone-head{display:flex;align-items:center;gap:10px;padding:6px 6px 16px;}
 .phone-avatar{width:34px;height:34px;border-radius:50%;overflow:hidden;background:var(--grad-1);display:flex;align-items:center;justify-content:center;}
-.phone-avatar svg{width:17px;height:17px;color:#fff;}
+.phone-avatar svg{width:17px;height:17px;color:#12203f;}
 .phone-title{font-weight:700;font-size:14px;}
 .phone-status{font-size:11px;color:var(--success);display:flex;align-items:center;gap:5px;}
 .phone-status::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--success);box-shadow:0 0 8px var(--success);}
@@ -137,22 +143,22 @@ section{position:relative;padding:120px 0;}
 .chat-input-bar{display:flex;align-items:center;gap:8px;margin-top:14px;padding:10px 12px;border-radius:100px;background:var(--surface-strong);border:1px solid var(--border-soft);}
 .chat-input-bar span{font-size:12.5px;color:var(--text-faint);flex:1;}
 .chat-input-bar .send-dot{width:28px;height:28px;border-radius:50%;background:var(--grad-1);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
-.chat-input-bar .send-dot svg{width:13px;height:13px;color:#fff;}
-.glow-ring{position:absolute;width:420px;height:420px;border-radius:50%;z-index:-1;background:radial-gradient(circle,rgba(139,92,246,.35),transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);filter:blur(10px);animation:ring-pulse 4s ease-in-out infinite;}
+.chat-input-bar .send-dot svg{width:13px;height:13px;color:#12203f;}
+.glow-ring{position:absolute;width:420px;height:420px;border-radius:50%;z-index:-1;background:radial-gradient(circle,rgba(127,179,255,.35),transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);filter:blur(10px);animation:ring-pulse 4s ease-in-out infinite;}
 @keyframes ring-pulse{0%,100%{opacity:.6;transform:translate(-50%,-50%) scale(1);}50%{opacity:1;transform:translate(-50%,-50%) scale(1.08);}}
 
 .trust-strip{padding:32px 0;}
 .trust-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 34px;padding:22px 30px;}
 .trust-item{display:flex;align-items:center;gap:9px;font-size:13.5px;font-weight:600;color:var(--text-dim);}
-.trust-item svg{width:16px;height:16px;color:var(--purple-400);flex-shrink:0;}
+.trust-item svg{width:16px;height:16px;color:var(--blue-400);flex-shrink:0;}
 .trust-sep{width:4px;height:4px;border-radius:50%;background:var(--border);}
 
 .grid-features{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
 .feat-card{padding:32px 28px;transition:transform .4s cubic-bezier(.2,.8,.2,1),border-color .4s ease;}
-.feat-card:hover{transform:translateY(-8px);border-color:rgba(168,85,247,.4);}
-.icon-badge{width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,rgba(139,92,246,.28),rgba(139,92,246,.06));border:1px solid rgba(168,85,247,.25);margin-bottom:20px;position:relative;z-index:2;transition:transform .4s cubic-bezier(.34,1.56,.64,1);}
+.feat-card:hover{transform:translateY(-8px);border-color:rgba(127,179,255,.4);}
+.icon-badge{width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,rgba(127,179,255,.28),rgba(127,179,255,.06));border:1px solid rgba(127,179,255,.25);margin-bottom:20px;position:relative;z-index:2;transition:transform .4s cubic-bezier(.34,1.56,.64,1);}
 .feat-card:hover .icon-badge{transform:rotate(-8deg) scale(1.08);}
-.icon-badge svg{width:24px;height:24px;color:var(--purple-300);}
+.icon-badge svg{width:24px;height:24px;color:var(--blue-300);}
 .feat-card h3{font-size:19px;font-weight:700;margin-bottom:10px;position:relative;z-index:2;}
 .feat-card p{font-size:14.5px;color:var(--text-dim);line-height:1.65;position:relative;z-index:2;}
 
@@ -160,11 +166,11 @@ section{position:relative;padding:120px 0;}
 .cmd-copy p{font-size:16px;color:var(--text-dim);line-height:1.8;margin:22px 0 32px;max-width:460px;}
 .grid-cmds{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
 .cmd-card{padding:22px 20px;display:flex;gap:14px;align-items:flex-start;transition:transform .35s ease,border-color .35s ease;}
-.cmd-card:hover{transform:translateY(-5px);border-color:rgba(168,85,247,.4);}
-.cmd-icon{width:40px;height:40px;border-radius:12px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,rgba(139,92,246,.3),rgba(217,70,239,.08));border:1px solid rgba(168,85,247,.25);}
-.cmd-icon svg{width:19px;height:19px;color:var(--purple-300);}
+.cmd-card:hover{transform:translateY(-5px);border-color:rgba(127,179,255,.4);}
+.cmd-icon{width:40px;height:40px;border-radius:12px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,rgba(127,179,255,.3),rgba(127,227,255,.08));border:1px solid rgba(127,179,255,.25);}
+.cmd-icon svg{width:19px;height:19px;color:var(--blue-300);}
 .cmd-card h4{font-family:'JetBrains Mono',monospace;font-size:14.5px;font-weight:600;margin-bottom:5px;}
-.cmd-card h4::before{content:'/';color:var(--purple-400);}
+.cmd-card h4::before{content:'/';color:var(--blue-400);}
 .cmd-card p{font-size:12.8px;color:var(--text-faint);line-height:1.55;}
 
 /* ===== MENUS SECTION ===== */
@@ -173,77 +179,94 @@ section{position:relative;padding:120px 0;}
 .menu-tabs::-webkit-scrollbar{height:6px;}
 .menu-tabs::-webkit-scrollbar-thumb{background:var(--border);border-radius:10px;}
 .menu-tab{flex:0 0 auto;display:flex;align-items:center;gap:9px;padding:12px 18px;border-radius:16px;background:var(--surface);border:1px solid var(--border);font-weight:700;font-size:13px;color:var(--text-dim);white-space:nowrap;transition:all .3s cubic-bezier(.2,.8,.2,1);}
-.menu-tab:hover{border-color:rgba(168,85,247,.45);color:var(--text);}
+.menu-tab:hover{border-color:rgba(127,179,255,.45);color:var(--text);}
 .menu-tab .mt-ico{font-size:16px;line-height:1;}
-.menu-tab.active{background:var(--grad-1);color:#fff;border-color:transparent;box-shadow:0 12px 26px -12px rgba(139,92,246,.8);transform:translateY(-2px);}
+.menu-tab.active{background:var(--grad-1);color:#12203f;border-color:transparent;box-shadow:0 12px 26px -12px rgba(127,179,255,.8);transform:translateY(-2px);}
 .menu-panel{display:none;}
 .menu-panel.active{display:block;animation:panel-in .45s cubic-bezier(.2,.8,.2,1);}
 @keyframes panel-in{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
 .menu-panel-head{display:flex;align-items:center;gap:14px;margin-bottom:22px;flex-wrap:wrap;}
-.menu-panel-head .mph-ico{width:46px;height:46px;border-radius:14px;background:linear-gradient(145deg,rgba(139,92,246,.3),rgba(217,70,239,.1));border:1px solid rgba(168,85,247,.3);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;}
+.menu-panel-head .mph-ico{width:46px;height:46px;border-radius:14px;background:linear-gradient(145deg,rgba(127,179,255,.3),rgba(127,227,255,.1));border:1px solid rgba(127,179,255,.3);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;}
 .menu-panel-head h3{font-size:22px;font-weight:800;}
 .menu-panel-head p{font-size:13.5px;color:var(--text-faint);margin-top:2px;}
 .menu-groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;}
 .menu-group-card{padding:22px;}
-.menu-group-card h4{font-size:13.5px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px;color:var(--purple-300);text-transform:uppercase;letter-spacing:.04em;}
+.menu-group-card h4{font-size:13.5px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px;color:var(--blue-300);text-transform:uppercase;letter-spacing:.04em;}
 .menu-group-card h4::before{content:'';width:6px;height:6px;border-radius:2px;background:var(--grad-1);flex-shrink:0;}
 .cmd-chip-list{display:flex;flex-wrap:wrap;gap:8px;}
 .cmd-chip{font-family:'JetBrains Mono',monospace;font-size:11.8px;padding:6px 10px;border-radius:8px;background:var(--surface-strong);border:1px solid var(--border-soft);color:var(--text-dim);line-height:1.4;}
-.cmd-chip b{color:var(--purple-300);font-weight:600;}
+.cmd-chip b{color:var(--blue-300);font-weight:600;}
 .cmd-more{font-family:'Plus Jakarta Sans',sans-serif;font-size:11.5px;padding:6px 10px;border-radius:8px;color:var(--text-faint);font-style:italic;}
 .menu-note{margin-top:18px;font-size:12.8px;color:var(--text-faint);display:flex;align-items:center;gap:8px;}
-.menu-note svg{width:15px;height:15px;color:var(--purple-400);flex-shrink:0;}
+.menu-note svg{width:15px;height:15px;color:var(--blue-400);flex-shrink:0;}
 
-.rent-wrap{display:grid;grid-template-columns:1fr 1.35fr;gap:32px;align-items:stretch;}
-.plan-card{padding:34px 30px;display:flex;flex-direction:column;}
-.plan-badge{display:inline-flex;align-self:flex-start;align-items:center;gap:7px;font-size:12px;font-weight:700;padding:6px 13px;border-radius:100px;background:var(--surface-strong);border:1px solid var(--border);color:var(--purple-300);margin-bottom:18px;text-transform:uppercase;letter-spacing:.06em;}
-.plan-card h3{font-size:26px;font-weight:800;margin-bottom:10px;}
-.plan-card > p{font-size:14px;color:var(--text-dim);line-height:1.6;margin-bottom:24px;}
-.plan-list{display:flex;flex-direction:column;gap:12px;margin-bottom:6px;}
-.plan-list li{display:flex;align-items:flex-start;gap:10px;font-size:14px;color:var(--text-dim);}
-.plan-list svg{width:16px;height:16px;color:var(--success);flex-shrink:0;margin-top:2px;}
+/* ===== CONTA / LOGIN ===== */
+.conta-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center;}
+.conta-copy .section-title{margin-bottom:16px;}
+.conta-card{padding:38px 34px;}
+.conta-avatar{width:64px;height:64px;border-radius:20px;background:var(--grad-1);display:flex;align-items:center;justify-content:center;margin:0 auto 18px;box-shadow:0 10px 30px -8px rgba(127,179,255,.6);}
+.conta-avatar svg{width:30px;height:30px;color:#12203f;}
+.conta-card h3{text-align:center;font-size:21px;font-weight:800;margin-bottom:22px;}
+.conta-tabs{display:flex;gap:6px;padding:5px;border-radius:100px;background:var(--surface-strong);border:1px solid var(--border-soft);margin-bottom:24px;}
+.conta-tab{flex:1;text-align:center;padding:9px 8px;border-radius:100px;font-size:12.8px;font-weight:700;color:var(--text-faint);transition:all .3s cubic-bezier(.2,.8,.2,1);}
+.conta-tab.active{background:var(--grad-1);color:#12203f;box-shadow:0 8px 20px -10px rgba(127,179,255,.7);}
+.conta-panel{display:none;flex-direction:column;gap:12px;}
+.conta-panel.active{display:flex;}
+.conta-field label{display:block;font-size:12px;font-weight:700;color:var(--text-faint);margin-bottom:7px;text-transform:uppercase;letter-spacing:.04em;}
+.conta-field input{width:100%;padding:13px 15px;border-radius:14px;background:var(--surface-strong);border:1px solid var(--border-soft);font-size:14px;transition:border-color .25s ease;}
+.conta-field input:focus{outline:none;border-color:var(--blue-400);}
+.google-btn{width:100%;justify-content:center;background:var(--surface-strong);border:1px solid var(--border);color:var(--text);gap:10px;}
+.google-btn:hover{border-color:var(--blue-400);transform:translateY(-2px);}
+.google-btn svg{width:17px;height:17px;}
+.conta-submit{width:100%;justify-content:center;margin-top:4px;}
+.conta-soon{display:inline-flex;align-self:center;font-size:11px;font-weight:700;color:var(--warn);background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.3);padding:5px 11px;border-radius:100px;margin:2px auto 0;}
+.conta-terms{margin-top:20px;font-size:12px;color:var(--text-faint);text-align:center;line-height:1.6;}
+.conta-terms a{color:var(--blue-400);font-weight:600;}
+#contaLoggedOut.hide{display:none;}
+.conta-profile{display:none;flex-direction:column;align-items:center;text-align:center;}
+.conta-profile.show{display:flex;}
+.conta-photo{width:78px;height:78px;border-radius:50%;object-fit:cover;border:2px solid var(--border);margin-bottom:12px;background:var(--surface-strong);}
+.conta-name{font-size:16px;font-weight:800;}
+.conta-email{font-size:12.5px;color:var(--text-faint);margin-bottom:20px;}
+.conta-error{display:block;font-size:12px;color:#ff8a8a;text-align:center;min-height:16px;margin-top:2px;}
+.conta-toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,140%);padding:13px 22px;border-radius:100px;background:var(--surface-stronger);border:1px solid var(--border);font-size:13px;font-weight:600;z-index:1200;transition:transform .4s cubic-bezier(.2,.8,.2,1);backdrop-filter:blur(16px);box-shadow:0 20px 40px -20px rgba(var(--shadow-color),.7);}
+.conta-toast.show{transform:translate(-50%,0);}
 
-.price-panel{padding:34px 32px;display:flex;flex-direction:column;}
-.price-head{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:26px;}
-.price-head h4{font-size:15px;font-weight:700;}
-.duration-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:28px;}
-.dur-card{padding:16px 8px;border-radius:18px;text-align:center;cursor:pointer;border:1px solid var(--border);background:var(--surface);transition:all .3s cubic-bezier(.2,.8,.2,1);position:relative;}
-.dur-card:hover{transform:translateY(-4px);border-color:rgba(168,85,247,.45);}
-.dur-card.active{border-color:var(--purple-400);background:linear-gradient(160deg,rgba(139,92,246,.24),rgba(139,92,246,.06));box-shadow:0 12px 30px -14px rgba(139,92,246,.7);}
-.dur-card .dur-label{font-size:11.5px;color:var(--text-faint);font-weight:700;text-transform:uppercase;letter-spacing:.03em;margin-bottom:8px;}
-.dur-card .dur-price{font-family:'JetBrains Mono',monospace;font-size:17px;font-weight:700;}
-.dur-card.active .dur-price{color:var(--purple-300);}
-.dur-card .dur-badge{position:absolute;top:-9px;right:-6px;font-size:9px;font-weight:800;background:var(--grad-1);color:#fff;padding:3px 7px;border-radius:100px;letter-spacing:.03em;white-space:nowrap;}
-.dur-card.dur-perm{border-color:rgba(217,70,239,.35);background:linear-gradient(160deg,rgba(217,70,239,.14),rgba(139,92,246,.05));}
-.dur-card.dur-perm.active{border-color:var(--magenta);box-shadow:0 12px 30px -14px rgba(217,70,239,.7);}
-.dur-card.dur-perm.active .dur-price{color:var(--magenta);}
-.dur-card .dur-badge-perm{background:linear-gradient(135deg,var(--magenta),var(--purple-600));}
+/* ===== PLANOS ===== */
+.plans-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start;}
+.plan-card{overflow:hidden;display:flex;flex-direction:column;}
+.plan-photo{position:relative;height:190px;overflow:hidden;}
+.plan-photo img{width:100%;height:100%;object-fit:cover;object-position:center 20%;}
+.plan-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,11,22,0) 40%,var(--bg-elevated) 96%);}
+.plan-photo-badge{position:absolute;top:16px;left:16px;display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:800;padding:7px 14px;border-radius:100px;background:rgba(5,11,22,.55);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.18);color:#fff;text-transform:uppercase;letter-spacing:.05em;}
+.plan-card.vip .plan-photo-badge{background:linear-gradient(135deg,var(--cyan),var(--blue-600));border-color:transparent;color:#08101f;}
+.plan-body{padding:28px 26px 30px;display:flex;flex-direction:column;flex:1;}
+.plan-body h3{font-size:23px;font-weight:800;margin-bottom:8px;}
+.plan-body > p{font-size:13.8px;color:var(--text-dim);line-height:1.6;margin-bottom:18px;}
+.plan-feats{display:flex;flex-direction:column;gap:9px;margin-bottom:22px;}
+.plan-feats li{display:flex;align-items:flex-start;gap:9px;font-size:13.2px;color:var(--text-dim);}
+.plan-feats svg{width:15px;height:15px;color:var(--success);flex-shrink:0;margin-top:2px;}
+.plan-card.vip .plan-feats svg{color:var(--cyan);}
 
-.summary-row{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-radius:18px;background:var(--surface-strong);border:1px solid var(--border);margin-bottom:22px;}
-.summary-row .sr-label{font-size:12.5px;color:var(--text-faint);font-weight:600;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;}
-.summary-row .sr-value{font-family:'JetBrains Mono',monospace;font-size:24px;font-weight:700;}
+.tier-toggle{display:flex;gap:6px;padding:5px;border-radius:100px;background:var(--surface-strong);border:1px solid var(--border-soft);margin-bottom:16px;}
+.tier-btn{flex:1;text-align:center;padding:9px 6px;border-radius:100px;font-size:11.8px;font-weight:700;color:var(--text-faint);transition:all .3s cubic-bezier(.2,.8,.2,1);}
+.tier-btn.active{background:var(--grad-1);color:#12203f;}
+.plan-card.vip .tier-btn.active{background:linear-gradient(135deg,var(--cyan),var(--blue-600));color:#08101f;}
 
-/* ===== PAYMENT V2 ===== */
-.pay-panel-v2{border-radius:20px;padding:26px;background:linear-gradient(165deg,rgba(139,92,246,.1),rgba(217,70,239,.04));border:1px solid var(--border);}
-.pay-head-v2{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:20px;}
-.pay-head-v2 h4{font-size:15px;font-weight:700;}
-.pix-live-badge{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;padding:6px 12px;border-radius:100px;background:rgba(52,211,153,.14);color:var(--success);border:1px solid rgba(52,211,153,.3);text-transform:uppercase;letter-spacing:.04em;}
-.pix-live-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--success);box-shadow:0 0 8px var(--success);animation:pulse-dot 2s ease infinite;}
-.pay-steps{display:flex;flex-direction:column;gap:16px;margin-bottom:22px;}
-.pay-step{display:flex;gap:14px;align-items:flex-start;}
-.pay-step .ps-num{width:30px;height:30px;border-radius:50%;background:var(--grad-1);color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:'JetBrains Mono',monospace;}
-.pay-step-text h5{font-size:14px;font-weight:700;margin-bottom:3px;}
-.pay-step-text p{font-size:12.8px;color:var(--text-faint);line-height:1.55;}
-.pay-methods-v2{display:flex;gap:10px;margin-bottom:22px;flex-wrap:wrap;}
-.pay-method-v2{flex:1;min-width:110px;padding:14px 10px;border-radius:14px;text-align:center;border:1px solid var(--border);background:var(--surface);}
-.pay-method-v2.active{border-color:var(--purple-400);background:linear-gradient(160deg,rgba(139,92,246,.22),rgba(139,92,246,.05));}
-.pay-method-v2 svg{width:18px;height:18px;margin:0 auto 6px;color:var(--text-faint);}
-.pay-method-v2.active svg{color:var(--purple-300);}
-.pay-method-v2 span{display:block;font-size:12.5px;font-weight:700;}
-.pay-method-v2 .pm-tag{display:block;font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;margin-top:3px;color:var(--text-faint);}
-.pay-method-v2.active .pm-tag{color:var(--success);}
-.pay-cta{width:100%;justify-content:center;}
-.pay-foot-note{margin-top:14px;font-size:12px;color:var(--text-faint);text-align:center;}
+.period-list{display:flex;flex-direction:column;gap:8px;margin-bottom:18px;}
+.period-row{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:14px;border:1px solid var(--border-soft);background:var(--surface);cursor:pointer;transition:all .25s ease;}
+.period-row:hover{border-color:rgba(127,179,255,.4);}
+.period-row.active{border-color:var(--blue-400);background:linear-gradient(160deg,rgba(127,179,255,.18),rgba(127,179,255,.04));}
+.plan-card.vip .period-row.active{border-color:var(--cyan);background:linear-gradient(160deg,rgba(127,227,255,.16),rgba(127,227,255,.04));}
+.period-row .pr-label{font-size:13px;font-weight:700;}
+.period-row .pr-tag{display:block;font-size:10.5px;color:var(--text-faint);font-weight:600;margin-top:1px;}
+.period-row .pr-price{font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:700;}
+
+.plan-summary{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-radius:16px;background:var(--surface-strong);border:1px solid var(--border);margin-bottom:16px;}
+.plan-summary .ps-label{font-size:11px;color:var(--text-faint);font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px;}
+.plan-summary .ps-value{font-family:'JetBrains Mono',monospace;font-size:20px;font-weight:800;}
+.plan-cta{width:100%;justify-content:center;margin-top:auto;}
+.plan-note{margin-top:12px;font-size:11.5px;color:var(--text-faint);text-align:center;}
 
 .faq-list{display:flex;flex-direction:column;gap:14px;max-width:820px;}
 .faq-item{overflow:hidden;}
@@ -252,7 +275,7 @@ section{position:relative;padding:120px 0;}
 .faq-q .chev{width:30px;height:30px;border-radius:50%;background:var(--surface-strong);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .4s cubic-bezier(.2,.8,.2,1),background .3s ease;}
 .faq-q .chev svg{width:14px;height:14px;transition:transform .4s cubic-bezier(.2,.8,.2,1);}
 .faq-item.open .chev{background:var(--grad-1);}
-.faq-item.open .chev svg{transform:rotate(45deg);color:#fff;}
+.faq-item.open .chev svg{transform:rotate(45deg);color:#12203f;}
 .faq-a{max-height:0;overflow:hidden;transition:max-height .45s cubic-bezier(.2,.8,.2,1);}
 .faq-a-inner{padding:0 26px 24px;font-size:14.5px;color:var(--text-dim);line-height:1.75;max-width:640px;}
 
@@ -266,43 +289,44 @@ footer{padding:60px 0 30px;border-top:1px solid var(--border-soft);margin-top:40
 .foot-cols{display:flex;gap:60px;flex-wrap:wrap;}
 .foot-col h5{font-size:12.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--text-faint);margin-bottom:16px;font-weight:700;}
 .foot-col a{display:block;font-size:14px;color:var(--text-dim);margin-bottom:11px;transition:color .25s ease;}
-.foot-col a:hover{color:var(--purple-300);}
+.foot-col a:hover{color:var(--blue-300);}
 .foot-bottom{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:26px;border-top:1px solid var(--border-soft);font-size:12.8px;color:var(--text-faint);}
 .foot-bottom .made{display:flex;align-items:center;gap:6px;}
 
 @media (max-width:980px){
   .hero-grid{grid-template-columns:1fr;} .phone-stage{order:-1;margin-bottom:10px;}
   .grid-features{grid-template-columns:1fr 1fr;} .comandos-wrap{grid-template-columns:1fr;}
-  .grid-cmds{grid-template-columns:1fr 1fr;} .rent-wrap{grid-template-columns:1fr;}
+  .grid-cmds{grid-template-columns:1fr 1fr;} .conta-grid{grid-template-columns:1fr;}
+  .plans-grid{grid-template-columns:1fr;}
   .nav-links{display:none;} .burger{display:flex;}
 }
 @media (max-width:640px){
   .wrap{padding:0 18px;} section{padding:80px 0;}
   .grid-features{grid-template-columns:1fr;} .grid-cmds{grid-template-columns:1fr;}
-  .duration-grid{grid-template-columns:1fr 1fr 1fr;gap:9px;} .dur-card{padding:12px 6px;} .dur-card .dur-price{font-size:14.5px;}
   .cta-band{flex-direction:column;align-items:flex-start;} .foot-cols{gap:34px;}
-  .menu-groups{grid-template-columns:1fr;} .pay-methods-v2{flex-direction:column;}
+  .menu-groups{grid-template-columns:1fr;} .conta-card{padding:28px 20px;}
 }
 @media (prefers-reduced-motion:reduce){*{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;}}
-:focus-visible{outline:2px solid var(--purple-400);outline-offset:3px;border-radius:6px;}
+:focus-visible{outline:2px solid var(--blue-400);outline-offset:3px;border-radius:6px;}
 </style>
 </head>
 <body>
 
-<div class="blob-field"><div class="blob blob-a"></div><div class="blob blob-b"></div><div class="blob blob-c"></div></div>
+<div class="moon-field"><div class="blob blob-a"></div><div class="blob blob-b"></div><div class="blob blob-c"></div></div>
+<div class="moon-orb"></div>
 
 <header id="siteHeader">
   <div class="wrap">
     <div class="nav-inner">
       <div class="brand">
-        <div class="brand-mark"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg></div>
+        <div class="brand-mark"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15 3a9 9 0 1 0 6 15.6A7 7 0 0 1 15 3Z"/></svg></div>
         <div class="brand-name">Sashiro<span>Bot</span></div>
       </div>
       <nav class="nav-links">
         <a href="#recursos">Recursos</a>
         <a href="#menus">Menus</a>
         <a href="#comandos">Comandos</a>
-        <a href="#aluguel">Aluguel</a>
+        <a href="#planos">Planos</a>
         <a href="#duvidas">Dúvidas</a>
       </nav>
       <div class="nav-right">
@@ -310,7 +334,8 @@ footer{padding:60px 0 30px;border-top:1px solid var(--border-soft);margin-top:40
           <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.9 19.1l1.7-1.7M17.4 6.6l1.7-1.7"/></svg>
         </button>
-        <a href="#aluguel" class="btn btn-primary btn-sm"><span>Quero alugar</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#conta" class="btn btn-ghost btn-sm">Fazer login</a>
+        <a href="#planos" class="btn btn-primary btn-sm"><span>Quero alugar</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <button class="burger" id="burgerBtn" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
       </div>
     </div>
@@ -322,9 +347,10 @@ footer{padding:60px 0 30px;border-top:1px solid var(--border-soft);margin-top:40
     <a href="#recursos">Recursos</a>
     <a href="#menus">Menus</a>
     <a href="#comandos">Comandos</a>
-    <a href="#aluguel">Aluguel</a>
+    <a href="#planos">Planos</a>
+    <a href="#conta">Minha conta</a>
     <a href="#duvidas">Dúvidas</a>
-    <a href="#aluguel" class="btn btn-primary">Quero alugar</a>
+    <a href="#planos" class="btn btn-primary">Quero alugar</a>
   </div>
 </div>
 
@@ -333,11 +359,11 @@ footer{padding:60px 0 30px;border-top:1px solid var(--border-soft);margin-top:40
   <div class="wrap">
     <div class="hero-grid">
       <div class="hero-copy reveal in">
-        <div class="hero-badge glass"><span class="dot-ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg></span>Bot de WhatsApp com identidade própria</div>
+        <div class="hero-badge glass"><span class="dot-ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3a9 9 0 1 0 6 15.6A7 7 0 0 1 15 3Z"/></svg></span>Bot de WhatsApp com identidade própria</div>
         <h1>Seu grupo tem um<br><span class="grad">novo guardião.</span></h1>
         <p class="lede">Sashiro Bot organiza, anima e protege sua comunidade no WhatsApp — downloads, moderação, RPG, economia e mais de 200 comandos, com uma personalidade que ninguém esquece.</p>
         <div class="hero-ctas">
-          <a href="#aluguel" class="btn btn-primary"><span>Quero alugar</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="#planos" class="btn btn-primary"><span>Ver planos</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           <a href="#menus" class="btn btn-ghost">Ver todos os menus</a>
         </div>
         <div class="hero-tags">
@@ -351,7 +377,7 @@ footer{padding:60px 0 30px;border-top:1px solid var(--border-soft);margin-top:40
         <div class="glow-ring"></div>
         <div class="phone glass">
           <div class="phone-head">
-            <div class="phone-avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg></div>
+            <div class="phone-avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3a9 9 0 1 0 6 15.6A7 7 0 0 1 15 3Z"/></svg></div>
             <div><div class="phone-title">Sashiro Bot</div><div class="phone-status">online agora</div></div>
           </div>
           <div class="chat-body" id="chatBody"></div>
@@ -369,7 +395,7 @@ footer{padding:60px 0 30px;border-top:1px solid var(--border-soft);margin-top:40
       <span class="trust-sep"></span>
       <span class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v6c0 5 3.8 8.7 9 9 5.2-.3 9-4 9-9V7l-9-5Z"/></svg>Zero rastreamento</span>
       <span class="trust-sep"></span>
-      <span class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg>Ativação instantânea</span>
+      <span class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3a9 9 0 1 0 6 15.6A7 7 0 0 1 15 3Z"/></svg>Ativação instantânea</span>
       <span class="trust-sep"></span>
       <span class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Feito para comunidades</span>
     </div>
@@ -386,7 +412,7 @@ footer{padding:60px 0 30px;border-top:1px solid var(--border-soft);margin-top:40
     <div class="grid-features">
       <div class="feat-card glass reveal"><div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div><h3>Download de mídias</h3><p>Músicas, vídeos, reels e áudios direto no chat — sem sair do WhatsApp, sem complicação.</p></div>
       <div class="feat-card glass reveal"><div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v6c0 5 3.8 8.7 9 9 5.2-.3 9-4 9-9V7l-9-5Z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Gerenciamento de grupo</h3><p>Boas-vindas, avisos, permissões e mais de 20 proteções anti-spam para manter tudo em ordem.</p></div>
-      <div class="feat-card glass reveal"><div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg></div><h3>RPG, coins e pets</h3><p>Sistema de level, economia com N-Coins, pets e Pokémon para o grupo virar uma comunidade viva.</p></div>
+      <div class="feat-card glass reveal"><div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3a9 9 0 1 0 6 15.6A7 7 0 0 1 15 3Z"/></svg></div><h3>RPG, coins e pets</h3><p>Sistema de level, economia com N-Coins, pets e Pokémon para o grupo virar uma comunidade viva.</p></div>
       <div class="feat-card glass reveal"><div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="15" r="1.2" fill="currentColor" stroke="none"/></svg></div><h3>Jogos e brincadeiras</h3><p>Forca, quiz, Akinator, casal-web e dezenas de brincadeiras para o grupo nunca ficar parado.</p></div>
       <div class="feat-card glass reveal"><div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 4 1.5 3.5L20 9l-3.5 1.5L15 14l-1.5-3.5L10 9l3.5-1.5L15 4Z"/><path d="M6 15.5 7 18l2.5 1L7 20l-1 2.5L5 20l-2.5-1L5 18l1-2.5Z"/></svg></div><h3>Figurinhas e logos</h3><p>Crie stickers, logos animados e efeitos de texto direto no chat, sem instalar nada.</p></div>
       <div class="feat-card glass reveal"><div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></div><h3>Pronto em minutos</h3><p>Sashiro chega com tudo configurado. Sem painel, sem enrolação técnica, sem dor de cabeça.</p></div>
@@ -430,97 +456,76 @@ footer{padding:60px 0 30px;border-top:1px solid var(--border-soft);margin-top:40
   </div>
 </section>
 
-<!-- ALUGUEL -->
-<section id="aluguel">
+<!-- CONTA / LOGIN -->
+<section id="conta">
+  <div class="wrap">
+    <div class="conta-grid">
+      <div class="conta-copy reveal">
+        <div class="eyebrow">// Minha conta</div>
+        <h2 class="section-title">Aluguéis, planos e histórico<br>numa conta só.</h2>
+        <p class="section-sub">Entre com o Google, e-mail ou telefone para acompanhar seu aluguel ativo, renovar rapidinho e falar direto com o suporte.</p>
+      </div>
+
+      <div class="conta-card glass reveal-scale">
+        <div class="conta-avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3a9 9 0 1 0 6 15.6A7 7 0 0 1 15 3Z"/></svg></div>
+        <h3 id="contaTitle">Entrar na área do cliente</h3>
+
+        <div id="contaLoggedOut">
+          <div class="conta-tabs" id="contaTabs">
+            <button class="conta-tab active" data-tab="google">Google</button>
+            <button class="conta-tab" data-tab="email">Email</button>
+            <button class="conta-tab" data-tab="telefone">Telefone</button>
+          </div>
+
+          <div class="conta-panel active" data-panel="google">
+            <button class="btn google-btn" id="googleLoginBtn">
+              <svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.07 5.07 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.99.66-2.25 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.84 14.09A6.6 6.6 0 0 1 5.5 12c0-.73.12-1.43.34-2.09V7.07H2.18A11 11 0 0 0 1 12c0 1.77.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+              <span>Continuar com o Google</span>
+            </button>
+          </div>
+
+          <div class="conta-panel" data-panel="email">
+            <div class="conta-field"><label>E-mail</label><input type="email" id="emailInput" placeholder="voce@email.com"></div>
+            <div class="conta-field"><label>Senha</label><input type="password" id="passwordInput" placeholder="mínimo 6 caracteres"></div>
+            <button class="btn btn-primary conta-submit" id="emailLoginBtn"><span>Entrar ou criar conta</span></button>
+            <span class="conta-error" id="emailError"></span>
+          </div>
+
+          <div class="conta-panel" data-panel="telefone">
+            <div id="phoneStep1">
+              <div class="conta-field"><label>Telefone (com DDD e +55)</label><input type="tel" id="phoneInput" placeholder="+55 11 9xxxx-xxxx"></div>
+              <button class="btn btn-primary conta-submit" id="phoneLoginBtn"><span>Enviar código</span></button>
+            </div>
+            <div id="phoneStep2" style="display:none;">
+              <div class="conta-field"><label>Código recebido por SMS</label><input type="text" inputmode="numeric" id="phoneCodeInput" placeholder="123456"></div>
+              <button class="btn btn-primary conta-submit" id="phoneConfirmBtn"><span>Confirmar código</span></button>
+            </div>
+            <span class="conta-error" id="phoneError"></span>
+            <div id="recaptcha-container"></div>
+          </div>
+
+          <p class="conta-terms">Ao continuar, você concorda com os <a href="#">Termos de Uso</a> e a <a href="#">Política de Privacidade</a>.</p>
+        </div>
+
+        <div class="conta-profile" id="contaLoggedIn">
+          <img class="conta-photo" id="contaPhoto" src="" alt="Foto de perfil">
+          <div class="conta-name" id="contaName"></div>
+          <div class="conta-email" id="contaEmail"></div>
+          <button class="btn btn-ghost conta-submit" id="contaLogoutBtn">Sair da conta</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANOS -->
+<section id="planos">
   <div class="wrap">
     <div class="section-head reveal">
-      <div><div class="eyebrow">// Aluguel</div><h2 class="section-title">Sashiro no seu grupo, do seu jeito.</h2></div>
-      <p class="section-sub">Bot completo para WhatsApp. Ative na hora e pague só pelos dias que você precisar.</p>
+      <div><div class="eyebrow">// Planos</div><h2 class="section-title">Sashiro no seu grupo, do seu jeito.</h2></div>
+      <p class="section-sub">Escolha entre o plano Base ou o VIP, selecione o tamanho do grupo e o período — o valor é atualizado na hora.</p>
     </div>
-    <div class="rent-wrap">
-      <div class="plan-card glass reveal">
-        <span class="plan-badge"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/></svg>Aluguel em grupo</span>
-        <h3>Sashiro para grupos</h3>
-        <p>A base do Sashiro para grupos: downloads, comandos e administração para o dia a dia da comunidade.</p>
-        <ul class="plan-list">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Sistema de moderação de grupo</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Criação de figurinhas e logos</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Download de músicas e vídeos</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>RPG, coins, pets e Pokémon</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Free Fire: likes, salas e X4</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Inteligência artificial integrada</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Pesquisas, consultas e jogos</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>10 menus, mais de 200 comandos</li>
-        </ul>
-      </div>
-
-      <div class="price-panel glass reveal">
-        <div class="price-head">
-          <h4>Escolha o período</h4>
-          <span class="tag-pill" style="margin:0;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>Sem renovação automática</span>
-        </div>
-
-        <div class="duration-grid" id="durationGrid">
-          <div class="dur-card" data-days="1" data-price="0.75" data-tipo="Diário simples"><div class="dur-label">1 dia</div><div class="dur-price mono">R$0,75</div></div>
-          <div class="dur-card" data-days="2" data-price="1.50" data-tipo="Teste bot"><div class="dur-label">2 dias</div><div class="dur-price mono">R$1,50</div></div>
-          <div class="dur-card" data-days="7" data-price="5.25" data-tipo="Pacote semanal"><div class="dur-label">7 dias</div><div class="dur-price mono">R$5,25</div></div>
-          <div class="dur-card" data-days="14" data-price="10.50" data-tipo="Semanal"><div class="dur-label">14 dias</div><div class="dur-price mono">R$10,50</div></div>
-          <div class="dur-card active" data-days="15" data-price="11.25" data-tipo="Mais escolhido"><div class="dur-label">15 dias</div><div class="dur-price mono">R$11,25</div><span class="dur-badge">POPULAR</span></div>
-          <div class="dur-card" data-days="30" data-price="22.50" data-tipo="Sugestão do criador"><div class="dur-label">30 dias</div><div class="dur-price mono">R$22,50</div></div>
-          <div class="dur-card" data-days="40" data-price="30.00" data-tipo=""><div class="dur-label">40 dias</div><div class="dur-price mono">R$30</div></div>
-          <div class="dur-card" data-days="60" data-price="45.00" data-tipo=""><div class="dur-label">60 dias</div><div class="dur-price mono">R$45</div></div>
-          <div class="dur-card dur-perm" data-days="perm" data-price="120.00" data-tipo="Nunca expira"><div class="dur-label">Permanente</div><div class="dur-price mono">R$120</div><span class="dur-badge dur-badge-perm">VITALÍCIO</span></div>
-        </div>
-
-        <div class="summary-row">
-          <div><div class="sr-label">Total selecionado</div><div class="sr-value mono" id="summaryValue">R$ 11,25</div></div>
-          <div style="text-align:right"><div class="sr-label">Período</div><div class="sr-value mono" id="summaryDays" style="font-size:16px">15 dias</div></div>
-        </div>
-
-        <div class="pay-panel-v2">
-          <div class="pay-head-v2">
-            <h4>Como funciona o pagamento</h4>
-            <span class="pix-live-badge">Pix ativo agora</span>
-          </div>
-
-          <div class="pay-steps">
-            <div class="pay-step">
-              <span class="ps-num">1</span>
-              <div class="pay-step-text"><h5>Escolha o período acima</h5><p>O valor e o prazo são atualizados automaticamente no resumo.</p></div>
-            </div>
-            <div class="pay-step">
-              <span class="ps-num">2</span>
-              <div class="pay-step-text"><h5>Chame no WhatsApp</h5><p>O botão abaixo já leva sua mensagem pronta com o plano escolhido.</p></div>
-            </div>
-            <div class="pay-step">
-              <span class="ps-num">3</span>
-              <div class="pay-step-text"><h5>Pague via Pix e ative na hora</h5><p>Confirmamos o pagamento e o Sashiro entra no seu grupo em minutos.</p></div>
-            </div>
-          </div>
-
-          <div class="pay-methods-v2">
-            <div class="pay-method-v2 active">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v6c0 5 3.8 8.7 9 9 5.2-.3 9-4 9-9V7l-9-5Z"/></svg>
-              <span>Pix</span><span class="pm-tag">Disponível</span>
-            </div>
-            <div class="pay-method-v2">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg>
-              <span>Cartão</span><span class="pm-tag">Em breve</span>
-            </div>
-            <div class="pay-method-v2">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M11 18h2"/></svg>
-              <span>Boleto</span><span class="pm-tag">Em breve</span>
-            </div>
-          </div>
-
-          <a href="#" id="whatsCta" target="_blank" rel="noopener" class="btn btn-primary pay-cta">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 20l1.1-5.4A8.5 8.5 0 1 1 21 11.5Z"/></svg>
-            <span>Alugar agora pelo WhatsApp</span>
-          </a>
-          <p class="pay-foot-note">Pagamento individual, confirmado manualmente pela nossa equipe — sem cobrança recorrente.</p>
-        </div>
-      </div>
-    </div>
+    <div class="plans-grid" id="plansGrid"></div>
   </div>
 </section>
 
@@ -534,12 +539,12 @@ footer{padding:60px 0 30px;border-top:1px solid var(--border-soft);margin-top:40
         <div class="faq-a"><div class="faq-a-inner">Sim. Cada aluguel é individual: um bot por pessoa, para um grupo ou uso privado. Não é compartilhado entre usuários.</div></div>
       </div>
       <div class="faq-item glass reveal">
-        <button class="faq-q"><h4>O pagamento é recorrente?</h4><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
-        <div class="faq-a"><div class="faq-a-inner">Não. Você escolhe o período — de 1 dia até permanente — e paga apenas por ele. Quando o tempo acabar, é só renovar se quiser continuar.</div></div>
+        <button class="faq-q"><h4>Qual a diferença entre Base e VIP?</h4><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
+        <div class="faq-a"><div class="faq-a-inner">O Base traz os 10 menus completos do Sashiro. O VIP adiciona IA premium com prioridade, nome e foto do bot personalizados, suporte prioritário e liberação antecipada de comandos novos.</div></div>
       </div>
       <div class="faq-item glass reveal">
-        <button class="faq-q"><h4>Quais menus vêm inclusos?</h4><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
-        <div class="faq-a"><div class="faq-a-inner">Todos os 10 menus do Sashiro — jogos, Free Fire, RPG, logos, coins, brincadeiras, administração, downloads, figurinhas/IA e as ferramentas de dono — já vêm liberados conforme o cargo de cada usuário no grupo.</div></div>
+        <button class="faq-q"><h4>O pagamento é recorrente?</h4><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
+        <div class="faq-a"><div class="faq-a-inner">Não. Você escolhe o período — de 1 dia até permanente — e paga apenas por ele. Quando o tempo acabar, é só renovar se quiser continuar.</div></div>
       </div>
       <div class="faq-item glass reveal">
         <button class="faq-q"><h4>Como adiciono o bot ao meu grupo?</h4><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
@@ -553,7 +558,7 @@ footer{padding:60px 0 30px;border-top:1px solid var(--border-soft);margin-top:40
   <div class="wrap">
     <div class="cta-band glass reveal">
       <div><h3>Pronto pra dar vida ao seu grupo?</h3><p>Fale com a gente agora pelo WhatsApp e ative o Sashiro Bot ainda hoje.</p></div>
-      <a href="#" id="whatsCta2" target="_blank" rel="noopener" class="btn btn-primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 20l1.1-5.4A8.5 8.5 0 1 1 21 11.5Z"/></svg><span>Falar no WhatsApp</span></a>
+      <a href="#" id="whatsCtaGeneric" target="_blank" rel="noopener" class="btn btn-primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 20l1.1-5.4A8.5 8.5 0 1 1 21 11.5Z"/></svg><span>Falar no WhatsApp</span></a>
     </div>
   </div>
 </section>
@@ -562,17 +567,19 @@ footer{padding:60px 0 30px;border-top:1px solid var(--border-soft);margin-top:40
   <div class="wrap">
     <div class="foot-top">
       <div class="foot-brand">
-        <div class="brand"><div class="brand-mark"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg></div><div class="brand-name">Sashiro<span>Bot</span></div></div>
+        <div class="brand"><div class="brand-mark"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15 3a9 9 0 1 0 6 15.6A7 7 0 0 1 15 3Z"/></svg></div><div class="brand-name">Sashiro<span>Bot</span></div></div>
         <p>Uma assistente para WhatsApp com foco em gerenciamento de grupos, downloads e comandos úteis no dia a dia.</p>
       </div>
       <div class="foot-cols">
-        <div class="foot-col"><h5>Navegação</h5><a href="#recursos">Recursos</a><a href="#menus">Menus</a><a href="#aluguel">Aluguel</a><a href="#duvidas">Dúvidas</a></div>
-        <div class="foot-col"><h5>Contato</h5><a href="#" id="whatsCta3" target="_blank" rel="noopener">WhatsApp</a><a href="#">Privacidade</a><a href="#">Termos</a></div>
+        <div class="foot-col"><h5>Navegação</h5><a href="#recursos">Recursos</a><a href="#menus">Menus</a><a href="#planos">Planos</a><a href="#duvidas">Dúvidas</a></div>
+        <div class="foot-col"><h5>Contato</h5><a href="#" id="whatsCtaFooter" target="_blank" rel="noopener">WhatsApp</a><a href="#conta">Minha conta</a><a href="#">Termos</a></div>
       </div>
     </div>
-    <div class="foot-bottom"><span>© Sashiro Bot. Todos os direitos reservados.</span><span class="made">Feito por <strong style="color:var(--purple-300)">Jonas</strong></span></div>
+    <div class="foot-bottom"><span>© Sashiro Bot. Todos os direitos reservados.</span><span class="made">Feito por <strong style="color:var(--blue-300)">Jonas</strong></span></div>
   </div>
 </footer>
+
+<div class="conta-toast" id="contaToast">Esse método de login ainda não está pronto — use o Google por enquanto 👀</div>
 
 <script>
 (function(){
@@ -611,7 +618,7 @@ footer{padding:60px 0 30px;border-top:1px solid var(--border-soft);margin-top:40
     document.querySelectorAll('.faq-item.open').forEach(o=> o.querySelector('.faq-a').style.maxHeight = o.querySelector('.faq-a').scrollHeight+'px');
   });
 
-  document.querySelectorAll('.feat-card, .cmd-card, .plan-card').forEach(card=>{
+  document.querySelectorAll('.feat-card, .cmd-card').forEach(card=>{
     card.addEventListener('mousemove', (e)=>{
       const r = card.getBoundingClientRect(); const x=(e.clientX-r.left)/r.width-.5; const y=(e.clientY-r.top)/r.height-.5;
       card.style.transform = `translateY(-6px) rotateX(${(-y*6).toFixed(2)}deg) rotateY(${(x*6).toFixed(2)}deg)`;
@@ -619,25 +626,9 @@ footer{padding:60px 0 30px;border-top:1px solid var(--border-soft);margin-top:40
     card.addEventListener('mouseleave', ()=> card.style.transform='');
   });
 
-  // ===== pricing =====
-  const durCards = document.querySelectorAll('.dur-card');
-  const summaryValue = document.getElementById('summaryValue');
-  const summaryDays = document.getElementById('summaryDays');
+  // ===== WhatsApp number (troque pelo número real do Sashiro) =====
   const whatsNumber = '5511962201934';
   function fmt(v){ return 'R$ ' + Number(v).toFixed(2).replace('.', ','); }
-  function updateSummary(activeCard){
-    const price = activeCard.dataset.price, days = activeCard.dataset.days, tipo = activeCard.dataset.tipo;
-    const label = days==='perm' ? 'Plano permanente' : days+' dias';
-    summaryValue.textContent = fmt(price);
-    summaryDays.textContent = tipo ? (label+' · '+tipo) : label;
-    const msg = encodeURIComponent(`Olá! Quero alugar o Sashiro Bot — ${label}${tipo ? ' ('+tipo+')' : ''}, valor de ${fmt(price)}.`);
-    const link = `https://wa.me/${whatsNumber}?text=${msg}`;
-    ['whatsCta','whatsCta2','whatsCta3'].forEach(id=>{ const el=document.getElementById(id); if(el) el.href=link; });
-  }
-  durCards.forEach(card=> card.addEventListener('click', ()=>{
-    durCards.forEach(c=> c.classList.remove('active')); card.classList.add('active'); updateSummary(card);
-  }));
-  updateSummary(document.querySelector('.dur-card.active'));
 
   // ===== chat mock =====
   const chatBody = document.getElementById('chatBody');
@@ -662,7 +653,7 @@ footer{padding:60px 0 30px;border-top:1px solid var(--border-soft);margin-top:40
   }
   setTimeout(runChat,700);
 
-  // ===== MENUS DATA =====
+  // ===== MENUS DATA (igual antes) =====
   const MENUS = [
     { id:'jogos', icon:'🎮', label:'Jogos', title:'Menu Jogos', desc:'Desafios clássicos pra jogar dentro do grupo.', groups:[
       {name:'Jogos', cmds:['jogodavelha @usuario','dama @usuario','forca','cacapalavras','adivinhe','quiz','Akinator','mines','ppt (pedra/papel/tesoura)']},
@@ -762,7 +753,269 @@ footer{padding:60px 0 30px;border-top:1px solid var(--border-soft);margin-top:40
     `;
     panelsEl.appendChild(panel);
   });
+
+  // ===== CONTA TABS =====
+  document.querySelectorAll('.conta-tab').forEach(tab=>{
+    tab.addEventListener('click', ()=>{
+      document.querySelectorAll('.conta-tab').forEach(t=>t.classList.remove('active'));
+      document.querySelectorAll('.conta-panel').forEach(p=>p.classList.remove('active'));
+      tab.classList.add('active');
+      document.querySelector(`.conta-panel[data-panel="${tab.dataset.tab}"]`).classList.add('active');
+    });
+  });
+
+  // Email/senha e telefone agora são tratados no script type="module" no fim do arquivo.
+
+  // ===== PLANOS (Base x VIP) =====
+  // Preços de exemplo com base no que já existia no código — ajuste os
+  // valores de cada período/faixa de membros à vontade aqui embaixo.
+  const PLANS = [
+    {
+      id:'base', vip:false, badge:'Plano Base', title:'Sashiro Base',
+      photo:'sashiro-base.png',
+      desc:'A base completa do Sashiro: downloads, administração, RPG e todos os 10 menus liberados.',
+      feats:['Sistema de moderação de grupo','Download de músicas, vídeos e reels','RPG, coins, pets e Pokémon','Figurinhas, logos e brincadeiras','10 menus, mais de 200 comandos'],
+      periods:[
+        {label:'1 dia', tag:'Teste', days:1, p99:1.00, p100:1.50},
+        {label:'7 dias', tag:'', days:7, p99:5.00, p100:7.00},
+        {label:'15 dias', tag:'Mais escolhido', days:15, p99:10.00, p100:14.00},
+        {label:'30 dias', tag:'Sugestão do criador', days:30, p99:18.00, p100:25.00},
+        {label:'Permanente', tag:'Nunca expira', days:'perm', p99:90.00, p100:130.00}
+      ]
+    },
+    {
+      id:'vip', vip:true, badge:'Plano VIP ✨', title:'Sashiro VIP',
+      photo:'sashiro-vip.png',
+      desc:'Tudo do plano Base, mais IA com prioridade, nome/foto personalizados e suporte na frente da fila.',
+      feats:['Tudo do plano Base incluso','IA premium com respostas prioritárias','Nome e foto do bot personalizados','Suporte prioritário no WhatsApp','Acesso antecipado a comandos novos'],
+      periods:[
+        {label:'1 dia', tag:'Teste', days:1, p99:2.00, p100:3.00},
+        {label:'7 dias', tag:'', days:7, p99:9.00, p100:13.00},
+        {label:'15 dias', tag:'Mais escolhido', days:15, p99:18.00, p100:25.00},
+        {label:'30 dias', tag:'Sugestão do criador', days:30, p99:32.00, p100:45.00},
+        {label:'Permanente', tag:'Nunca expira', days:'perm', p99:160.00, p100:220.00}
+      ]
+    }
+  ];
+
+  const plansGrid = document.getElementById('plansGrid');
+
+  PLANS.forEach(plan=>{
+    const card = document.createElement('div');
+    card.className = 'plan-card glass reveal' + (plan.vip ? ' vip' : '');
+
+    const periodRows = plan.periods.map((p,i)=>`
+      <div class="period-row${i===2 ? ' active' : ''}" data-days="${p.days}" data-p99="${p.p99}" data-p100="${p.p100}" data-label="${p.label}" data-tag="${p.tag}">
+        <div><span class="pr-label">${p.label}</span>${p.tag ? `<span class="pr-tag">${p.tag}</span>` : ''}</div>
+        <span class="pr-price mono">${fmt(p.p99)}</span>
+      </div>`).join('');
+
+    card.innerHTML = `
+      <div class="plan-photo"><img src="${plan.photo}" alt="${plan.title}"><span class="plan-photo-badge">${plan.badge}</span></div>
+      <div class="plan-body">
+        <h3>${plan.title}</h3>
+        <p>${plan.desc}</p>
+        <ul class="plan-feats">${plan.feats.map(f=>`<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>${f}</li>`).join('')}</ul>
+
+        <div class="tier-toggle" data-plan="${plan.id}">
+          <button class="tier-btn active" data-tier="99">Até 99 membros</button>
+          <button class="tier-btn" data-tier="100">100+ membros</button>
+        </div>
+
+        <div class="period-list" data-plan="${plan.id}">${periodRows}</div>
+
+        <div class="plan-summary">
+          <div><div class="ps-label">Total selecionado</div><div class="ps-value mono ps-value-el">—</div></div>
+          <div style="text-align:right"><div class="ps-label">Período</div><div class="ps-value mono ps-days-el" style="font-size:15px">—</div></div>
+        </div>
+
+        <a href="#" target="_blank" rel="noopener" class="btn btn-primary plan-cta">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 20l1.1-5.4A8.5 8.5 0 1 1 21 11.5Z"/></svg>
+          <span>Alugar ${plan.title} pelo WhatsApp</span>
+        </a>
+        <p class="plan-note">Pagamento via Pix, confirmado manualmente pela nossa equipe — sem cobrança recorrente.</p>
+      </div>
+    `;
+    plansGrid.appendChild(card);
+    io.observe(card);
+
+    const tierBtns = card.querySelectorAll('.tier-btn');
+    const rows = card.querySelectorAll('.period-row');
+    const summaryValue = card.querySelector('.ps-value-el');
+    const summaryDays = card.querySelector('.ps-days-el');
+    const cta = card.querySelector('.plan-cta');
+    let currentTier = '99';
+
+    function activeRow(){ return card.querySelector('.period-row.active'); }
+
+    function updateSummary(){
+      const row = activeRow();
+      const price = currentTier==='99' ? row.dataset.p99 : row.dataset.p100;
+      const tierLabel = currentTier==='99' ? 'até 99 membros' : '100+ membros';
+      summaryValue.textContent = fmt(price);
+      summaryDays.textContent = row.dataset.label + (row.dataset.tag ? ' · '+row.dataset.tag : '');
+      const msg = encodeURIComponent(`Olá! Quero alugar o ${plan.title} — ${row.dataset.label} (${tierLabel}), valor de ${fmt(price)}.`);
+      cta.href = `https://wa.me/${whatsNumber}?text=${msg}`;
+      rows.forEach(r=>{
+        r.querySelector('.pr-price').textContent = fmt(currentTier==='99' ? r.dataset.p99 : r.dataset.p100);
+      });
+    }
+
+    tierBtns.forEach(btn=> btn.addEventListener('click', ()=>{
+      tierBtns.forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      currentTier = btn.dataset.tier;
+      updateSummary();
+    }));
+    rows.forEach(row=> row.addEventListener('click', ()=>{
+      rows.forEach(r=>r.classList.remove('active'));
+      row.classList.add('active');
+      updateSummary();
+    }));
+    updateSummary();
+  });
+
+  // botões genéricos de WhatsApp (CTA final + rodapé)
+  const genericMsg = encodeURIComponent('Olá! Quero saber mais sobre os planos do Sashiro Bot.');
+  const genericLink = `https://wa.me/${whatsNumber}?text=${genericMsg}`;
+  ['whatsCtaGeneric','whatsCtaFooter'].forEach(id=>{ const el=document.getElementById(id); if(el) el.href=genericLink; });
 })();
+</script>
+
+<!-- Login com Google, e-mail/senha e telefone (Firebase Authentication) -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+  import {
+    getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut,
+    signInWithEmailAndPassword, createUserWithEmailAndPassword,
+    RecaptchaVerifier, signInWithPhoneNumber
+  } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDMLR2LZVvCTKfuyFUnjqo6fWaZxiO1NFA",
+    authDomain: "sashiro-bot.firebaseapp.com",
+    projectId: "sashiro-bot",
+    storageBucket: "sashiro-bot.firebasestorage.app",
+    messagingSenderId: "38179618790",
+    appId: "1:38179618790:web:c9f40daa3f6a198468a027"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+
+  const loggedOutBox = document.getElementById('contaLoggedOut');
+  const loggedInBox = document.getElementById('contaLoggedIn');
+  const titleEl = document.getElementById('contaTitle');
+  const photoEl = document.getElementById('contaPhoto');
+  const nameEl = document.getElementById('contaName');
+  const emailEl = document.getElementById('contaEmail');
+  const logoutBtn = document.getElementById('contaLogoutBtn');
+
+  function showLoggedIn(user){
+    loggedOutBox.classList.add('hide');
+    loggedInBox.classList.add('show');
+    titleEl.textContent = 'Sua conta';
+    photoEl.src = user.photoURL || '';
+    photoEl.style.display = user.photoURL ? '' : 'none';
+    nameEl.textContent = user.displayName || user.email || user.phoneNumber || 'Cliente Sashiro';
+    emailEl.textContent = user.email || user.phoneNumber || '';
+  }
+  function showLoggedOut(){
+    loggedOutBox.classList.remove('hide');
+    loggedInBox.classList.remove('show');
+    titleEl.textContent = 'Entrar na área do cliente';
+  }
+  onAuthStateChanged(auth, (user) => user ? showLoggedIn(user) : showLoggedOut());
+  logoutBtn.addEventListener('click', () => signOut(auth));
+
+  // ---------- Google ----------
+  const googleBtn = document.getElementById('googleLoginBtn');
+  googleBtn.addEventListener('click', async () => {
+    googleBtn.disabled = true;
+    try { await signInWithPopup(auth, new GoogleAuthProvider()); }
+    catch (err) { console.error(err); }
+    googleBtn.disabled = false;
+  });
+
+  // ---------- E-mail / senha ----------
+  // Tenta entrar; se a conta ainda não existir, cria na hora (cadastro automático).
+  const emailBtn = document.getElementById('emailLoginBtn');
+  const emailError = document.getElementById('emailError');
+  const emailInput = document.getElementById('emailInput');
+  const passwordInput = document.getElementById('passwordInput');
+
+  const EMAIL_ERROS = {
+    'auth/invalid-email': 'E-mail inválido.',
+    'auth/wrong-password': 'Senha incorreta.',
+    'auth/weak-password': 'A senha precisa ter pelo menos 6 caracteres.',
+    'auth/invalid-credential': 'E-mail ou senha incorretos.',
+    'auth/too-many-requests': 'Muitas tentativas — espera um pouco e tenta de novo.'
+  };
+
+  emailBtn.addEventListener('click', async () => {
+    emailError.textContent = '';
+    const email = emailInput.value.trim();
+    const password = passwordInput.value;
+    if (!email || !password) { emailError.textContent = 'Preenche e-mail e senha.'; return; }
+
+    emailBtn.disabled = true;
+    try {
+      await signInWithEmailAndPassword(auth, email, password);
+    } catch (err) {
+      if (err.code === 'auth/user-not-found' || err.code === 'auth/invalid-credential') {
+        try { await createUserWithEmailAndPassword(auth, email, password); }
+        catch (err2) { emailError.textContent = EMAIL_ERROS[err2.code] || 'Não foi possível entrar.'; }
+      } else {
+        emailError.textContent = EMAIL_ERROS[err.code] || 'Não foi possível entrar.';
+      }
+    }
+    emailBtn.disabled = false;
+  });
+
+  // ---------- Telefone (SMS) ----------
+  const phoneBtn = document.getElementById('phoneLoginBtn');
+  const phoneConfirmBtn = document.getElementById('phoneConfirmBtn');
+  const phoneError = document.getElementById('phoneError');
+  const phoneInput = document.getElementById('phoneInput');
+  const phoneCodeInput = document.getElementById('phoneCodeInput');
+  const phoneStep1 = document.getElementById('phoneStep1');
+  const phoneStep2 = document.getElementById('phoneStep2');
+  let confirmationResult = null;
+
+  const recaptchaVerifier = new RecaptchaVerifier(auth, 'recaptcha-container', { size: 'invisible' });
+
+  phoneBtn.addEventListener('click', async () => {
+    phoneError.textContent = '';
+    const phone = phoneInput.value.trim();
+    if (!phone.startsWith('+')) { phoneError.textContent = 'Usa o formato +55 11 9xxxx-xxxx (com código do país).'; return; }
+
+    phoneBtn.disabled = true;
+    try {
+      confirmationResult = await signInWithPhoneNumber(auth, phone, recaptchaVerifier);
+      phoneStep1.style.display = 'none';
+      phoneStep2.style.display = '';
+    } catch (err) {
+      console.error(err);
+      phoneError.textContent = 'Não foi possível enviar o SMS. Confere o número e tenta de novo.';
+    }
+    phoneBtn.disabled = false;
+  });
+
+  phoneConfirmBtn.addEventListener('click', async () => {
+    phoneError.textContent = '';
+    const code = phoneCodeInput.value.trim();
+    if (!code || !confirmationResult) { phoneError.textContent = 'Digita o código recebido por SMS.'; return; }
+
+    phoneConfirmBtn.disabled = true;
+    try { await confirmationResult.confirm(code); }
+    catch (err) { phoneError.textContent = 'Código incorreto ou expirado.'; }
+    phoneConfirmBtn.disabled = false;
+  });
+
+  /* Próximo passo opcional: ativar o Firestore no mesmo projeto Firebase
+     e, dentro de onAuthStateChanged, salvar/ler um documento por user.uid
+     com o plano alugado e a data de expiração — assim dá pra mostrar
+     "seu plano atual" aqui na área do cliente. */
 </script>
 
 </body>
