@@ -334,7 +334,10 @@ footer{padding:60px 0 30px;border-top:1px solid var(--border-soft);margin-top:40
           <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.9 19.1l1.7-1.7M17.4 6.6l1.7-1.7"/></svg>
         </button>
-        <a href="#conta" class="btn btn-ghost btn-sm">Fazer login</a>
+        <a href="#conta" class="btn btn-ghost btn-sm" id="navAccountBtn">
+          <img id="navAccountPhoto" src="" alt="" style="display:none;width:20px;height:20px;border-radius:50%;object-fit:cover;">
+          <span id="navAccountLabel">Fazer login</span>
+        </a>
         <a href="#planos" class="btn btn-primary btn-sm"><span>Quero alugar</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <button class="burger" id="burgerBtn" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
       </div>
@@ -493,7 +496,7 @@ footer{padding:60px 0 30px;border-top:1px solid var(--border-soft);margin-top:40
 
           <div class="conta-panel" data-panel="telefone">
             <div id="phoneStep1">
-              <div class="conta-field"><label>Telefone (com DDD e +55)</label><input type="tel" id="phoneInput" placeholder="+55 11 9xxxx-xxxx"></div>
+              <div class="conta-field"><label>Telefone (com DDD e +55)</label><input type="tel" id="phoneInput" placeholder="+55119xxxxxxxx"></div>
               <button class="btn btn-primary conta-submit" id="phoneLoginBtn"><span>Enviar código</span></button>
             </div>
             <div id="phoneStep2" style="display:none;">
@@ -911,6 +914,9 @@ footer{padding:60px 0 30px;border-top:1px solid var(--border-soft);margin-top:40
   const emailEl = document.getElementById('contaEmail');
   const logoutBtn = document.getElementById('contaLogoutBtn');
 
+  const navAccountPhoto = document.getElementById('navAccountPhoto');
+  const navAccountLabel = document.getElementById('navAccountLabel');
+
   function showLoggedIn(user){
     loggedOutBox.classList.add('hide');
     loggedInBox.classList.add('show');
@@ -919,11 +925,24 @@ footer{padding:60px 0 30px;border-top:1px solid var(--border-soft);margin-top:40
     photoEl.style.display = user.photoURL ? '' : 'none';
     nameEl.textContent = user.displayName || user.email || user.phoneNumber || 'Cliente Sashiro';
     emailEl.textContent = user.email || user.phoneNumber || '';
+
+    // Botão do menu vira o "chip" da conta logada
+    const shortName = (user.displayName || user.email || user.phoneNumber || 'Conta').split(' ')[0];
+    navAccountLabel.textContent = shortName;
+    if (user.photoURL){
+      navAccountPhoto.src = user.photoURL;
+      navAccountPhoto.style.display = '';
+    } else {
+      navAccountPhoto.style.display = 'none';
+    }
   }
   function showLoggedOut(){
     loggedOutBox.classList.remove('hide');
     loggedInBox.classList.remove('show');
     titleEl.textContent = 'Entrar na área do cliente';
+
+    navAccountLabel.textContent = 'Fazer login';
+    navAccountPhoto.style.display = 'none';
   }
   onAuthStateChanged(auth, (user) => user ? showLoggedIn(user) : showLoggedOut());
   logoutBtn.addEventListener('click', () => signOut(auth));
@@ -984,10 +1003,23 @@ footer{padding:60px 0 30px;border-top:1px solid var(--border-soft);margin-top:40
 
   const recaptchaVerifier = new RecaptchaVerifier(auth, 'recaptcha-container', { size: 'invisible' });
 
+  const PHONE_ERROS = {
+    'auth/invalid-phone-number': 'Número inválido. Usa o formato +55DDDNÚMERO, só números depois do +.',
+    'auth/missing-phone-number': 'Digita um número de telefone.',
+    'auth/quota-exceeded': 'Cota de SMS do projeto esgotada por hoje. Tenta novamente mais tarde.',
+    'auth/captcha-check-failed': 'Falha na verificação do reCAPTCHA. Recarrega a página e tenta de novo.',
+    'auth/too-many-requests': 'Muitas tentativas com esse número — espera um pouco e tenta de novo.',
+    'auth/operation-not-allowed': 'Login por telefone não está habilitado neste projeto Firebase.',
+    'auth/invalid-verification-code': 'Código incorreto.',
+    'auth/code-expired': 'Código expirado. Peça um novo código.'
+  };
+
   phoneBtn.addEventListener('click', async () => {
     phoneError.textContent = '';
-    const phone = phoneInput.value.trim();
-    if (!phone.startsWith('+')) { phoneError.textContent = 'Usa o formato +55 11 9xxxx-xxxx (com código do país).'; return; }
+    // Remove espaços, traços e parênteses que o usuário costuma digitar
+    // (o Firebase exige formato E.164 estrito: +DDI + número, só dígitos).
+    const phone = phoneInput.value.trim().replace(/[\s\-()]/g, '');
+    if (!phone.startsWith('+')) { phoneError.textContent = 'Usa o formato +55DDDNÚMERO (com código do país, sem espaços).'; return; }
 
     phoneBtn.disabled = true;
     try {
@@ -996,7 +1028,7 @@ footer{padding:60px 0 30px;border-top:1px solid var(--border-soft);margin-top:40
       phoneStep2.style.display = '';
     } catch (err) {
       console.error(err);
-      phoneError.textContent = 'Não foi possível enviar o SMS. Confere o número e tenta de novo.';
+      phoneError.textContent = PHONE_ERROS[err.code] || `Não foi possível enviar o SMS (${err.code || 'erro desconhecido'}).`;
     }
     phoneBtn.disabled = false;
   });
@@ -1008,7 +1040,10 @@ footer{padding:60px 0 30px;border-top:1px solid var(--border-soft);margin-top:40
 
     phoneConfirmBtn.disabled = true;
     try { await confirmationResult.confirm(code); }
-    catch (err) { phoneError.textContent = 'Código incorreto ou expirado.'; }
+    catch (err) {
+      console.error(err);
+      phoneError.textContent = PHONE_ERROS[err.code] || 'Código incorreto ou expirado.';
+    }
     phoneConfirmBtn.disabled = false;
   });
 
