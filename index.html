@@ -200,37 +200,8 @@ section{position:relative;padding:120px 0;}
 .menu-note{margin-top:18px;font-size:12.8px;color:var(--text-faint);display:flex;align-items:center;gap:8px;}
 .menu-note svg{width:15px;height:15px;color:var(--blue-400);flex-shrink:0;}
 
-/* ===== CONTA / LOGIN ===== */
-.conta-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center;}
-.conta-copy .section-title{margin-bottom:16px;}
-.conta-card{padding:38px 34px;}
-.conta-avatar{width:64px;height:64px;border-radius:20px;background:var(--grad-1);display:flex;align-items:center;justify-content:center;margin:0 auto 18px;box-shadow:0 10px 30px -8px rgba(127,179,255,.6);}
-.conta-avatar svg{width:30px;height:30px;color:#12203f;}
-.conta-card h3{text-align:center;font-size:21px;font-weight:800;margin-bottom:22px;}
-.conta-tabs{display:flex;gap:6px;padding:5px;border-radius:100px;background:var(--surface-strong);border:1px solid var(--border-soft);margin-bottom:24px;}
-.conta-tab{flex:1;text-align:center;padding:9px 8px;border-radius:100px;font-size:12.8px;font-weight:700;color:var(--text-faint);transition:all .3s cubic-bezier(.2,.8,.2,1);}
-.conta-tab.active{background:var(--grad-1);color:#12203f;box-shadow:0 8px 20px -10px rgba(127,179,255,.7);}
-.conta-panel{display:none;flex-direction:column;gap:12px;}
-.conta-panel.active{display:flex;}
-.conta-field label{display:block;font-size:12px;font-weight:700;color:var(--text-faint);margin-bottom:7px;text-transform:uppercase;letter-spacing:.04em;}
-.conta-field input{width:100%;padding:13px 15px;border-radius:14px;background:var(--surface-strong);border:1px solid var(--border-soft);font-size:14px;transition:border-color .25s ease;}
-.conta-field input:focus{outline:none;border-color:var(--blue-400);}
-.google-btn{width:100%;justify-content:center;background:var(--surface-strong);border:1px solid var(--border);color:var(--text);gap:10px;}
-.google-btn:hover{border-color:var(--blue-400);transform:translateY(-2px);}
-.google-btn svg{width:17px;height:17px;}
-.conta-submit{width:100%;justify-content:center;margin-top:4px;}
-.conta-soon{display:inline-flex;align-self:center;font-size:11px;font-weight:700;color:var(--warn);background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.3);padding:5px 11px;border-radius:100px;margin:2px auto 0;}
-.conta-terms{margin-top:20px;font-size:12px;color:var(--text-faint);text-align:center;line-height:1.6;}
-.conta-terms a{color:var(--blue-400);font-weight:600;}
-#contaLoggedOut.hide{display:none;}
-.conta-profile{display:none;flex-direction:column;align-items:center;text-align:center;}
-.conta-profile.show{display:flex;}
-.conta-photo{width:78px;height:78px;border-radius:50%;object-fit:cover;border:2px solid var(--border);margin-bottom:12px;background:var(--surface-strong);}
-.conta-name{font-size:16px;font-weight:800;}
-.conta-email{font-size:12.5px;color:var(--text-faint);margin-bottom:20px;}
-.conta-error{display:block;font-size:12px;color:#ff8a8a;text-align:center;min-height:16px;margin-top:2px;}
-.conta-toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,140%);padding:13px 22px;border-radius:100px;background:var(--surface-stronger);border:1px solid var(--border);font-size:13px;font-weight:600;z-index:1200;transition:transform .4s cubic-bezier(.2,.8,.2,1);backdrop-filter:blur(16px);box-shadow:0 20px 40px -20px rgba(var(--shadow-color),.7);}
-.conta-toast.show{transform:translate(-50%,0);}
+/* A UI de login foi movida para login.html (página dedicada). */
+
 
 /* ===== PLANOS ===== */
 .plans-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start;}
@@ -334,7 +305,7 @@ footer{padding:60px 0 30px;border-top:1px solid var(--border-soft);margin-top:40
           <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.9 19.1l1.7-1.7M17.4 6.6l1.7-1.7"/></svg>
         </button>
-        <a href="#conta" class="btn btn-ghost btn-sm" id="navAccountBtn">
+        <a href="login.html" class="btn btn-ghost btn-sm" id="navAccountBtn">
           <img id="navAccountPhoto" src="" alt="" style="display:none;width:20px;height:20px;border-radius:50%;object-fit:cover;">
           <span id="navAccountLabel">Fazer login</span>
         </a>
@@ -351,7 +322,7 @@ footer{padding:60px 0 30px;border-top:1px solid var(--border-soft);margin-top:40
     <a href="#menus">Menus</a>
     <a href="#comandos">Comandos</a>
     <a href="#planos">Planos</a>
-    <a href="#conta">Minha conta</a>
+    <a href="login.html">Minha conta</a>
     <a href="#duvidas">Dúvidas</a>
     <a href="#planos" class="btn btn-primary">Quero alugar</a>
   </div>
@@ -460,68 +431,7 @@ footer{padding:60px 0 30px;border-top:1px solid var(--border-soft);margin-top:40
 </section>
 
 <!-- CONTA / LOGIN -->
-<section id="conta">
-  <div class="wrap">
-    <div class="conta-grid">
-      <div class="conta-copy reveal">
-        <div class="eyebrow">// Minha conta</div>
-        <h2 class="section-title">Aluguéis, planos e histórico<br>numa conta só.</h2>
-        <p class="section-sub">Entre com o Google, e-mail ou telefone para acompanhar seu aluguel ativo, renovar rapidinho e falar direto com o suporte.</p>
-      </div>
 
-      <div class="conta-card glass reveal-scale">
-        <div class="conta-avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3a9 9 0 1 0 6 15.6A7 7 0 0 1 15 3Z"/></svg></div>
-        <h3 id="contaTitle">Entrar na área do cliente</h3>
-
-        <div id="contaLoggedOut">
-          <div class="conta-tabs" id="contaTabs">
-            <button class="conta-tab active" data-tab="google">Google</button>
-            <button class="conta-tab" data-tab="email">Email</button>
-            <button class="conta-tab" data-tab="telefone">Telefone</button>
-          </div>
-
-          <div class="conta-panel active" data-panel="google">
-            <button class="btn google-btn" id="googleLoginBtn">
-              <svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.07 5.07 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.99.66-2.25 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.84 14.09A6.6 6.6 0 0 1 5.5 12c0-.73.12-1.43.34-2.09V7.07H2.18A11 11 0 0 0 1 12c0 1.77.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
-              <span>Continuar com o Google</span>
-            </button>
-          </div>
-
-          <div class="conta-panel" data-panel="email">
-            <div class="conta-field"><label>E-mail</label><input type="email" id="emailInput" placeholder="voce@email.com"></div>
-            <div class="conta-field"><label>Senha</label><input type="password" id="passwordInput" placeholder="mínimo 6 caracteres"></div>
-            <button class="btn btn-primary conta-submit" id="emailLoginBtn"><span>Entrar ou criar conta</span></button>
-            <span class="conta-error" id="emailError"></span>
-          </div>
-
-          <div class="conta-panel" data-panel="telefone">
-            <div id="phoneStep1">
-              <div class="conta-field"><label>Telefone (com DDD e +55)</label><input type="tel" id="phoneInput" placeholder="+55119xxxxxxxx"></div>
-              <button class="btn btn-primary conta-submit" id="phoneLoginBtn"><span>Enviar código</span></button>
-            </div>
-            <div id="phoneStep2" style="display:none;">
-              <div class="conta-field"><label>Código recebido por SMS</label><input type="text" inputmode="numeric" id="phoneCodeInput" placeholder="123456"></div>
-              <button class="btn btn-primary conta-submit" id="phoneConfirmBtn"><span>Confirmar código</span></button>
-            </div>
-            <span class="conta-error" id="phoneError"></span>
-            <div id="recaptcha-container"></div>
-          </div>
-
-          <p class="conta-terms">Ao continuar, você concorda com os <a href="#">Termos de Uso</a> e a <a href="#">Política de Privacidade</a>.</p>
-        </div>
-
-        <div class="conta-profile" id="contaLoggedIn">
-          <img class="conta-photo" id="contaPhoto" src="" alt="Foto de perfil">
-          <div class="conta-name" id="contaName"></div>
-          <div class="conta-email" id="contaEmail"></div>
-          <button class="btn btn-ghost conta-submit" id="contaLogoutBtn">Sair da conta</button>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- PLANOS -->
 <section id="planos">
   <div class="wrap">
     <div class="section-head reveal">
@@ -575,20 +485,22 @@ footer{padding:60px 0 30px;border-top:1px solid var(--border-soft);margin-top:40
       </div>
       <div class="foot-cols">
         <div class="foot-col"><h5>Navegação</h5><a href="#recursos">Recursos</a><a href="#menus">Menus</a><a href="#planos">Planos</a><a href="#duvidas">Dúvidas</a></div>
-        <div class="foot-col"><h5>Contato</h5><a href="#" id="whatsCtaFooter" target="_blank" rel="noopener">WhatsApp</a><a href="#conta">Minha conta</a><a href="#">Termos</a></div>
+        <div class="foot-col"><h5>Contato</h5><a href="#" id="whatsCtaFooter" target="_blank" rel="noopener">WhatsApp</a><a href="login.html">Minha conta</a><a href="#">Termos</a></div>
       </div>
     </div>
     <div class="foot-bottom"><span>© Sashiro Bot. Todos os direitos reservados.</span><span class="made">Feito por <strong style="color:var(--blue-300)">Jonas</strong></span></div>
   </div>
 </footer>
 
-<div class="conta-toast" id="contaToast">Esse método de login ainda não está pronto — use o Google por enquanto 👀</div>
-
 <script>
 (function(){
   const html = document.documentElement;
+  const savedTheme = localStorage.getItem('sashiro-theme');
+  if (savedTheme) html.setAttribute('data-theme', savedTheme);
   document.getElementById('themeBtn').addEventListener('click', ()=>{
-    html.setAttribute('data-theme', html.getAttribute('data-theme')==='dark' ? 'light' : 'dark');
+    const next = html.getAttribute('data-theme')==='dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    localStorage.setItem('sashiro-theme', next);
   });
 
   const header = document.getElementById('siteHeader');
@@ -757,17 +669,8 @@ footer{padding:60px 0 30px;border-top:1px solid var(--border-soft);margin-top:40
     panelsEl.appendChild(panel);
   });
 
-  // ===== CONTA TABS =====
-  document.querySelectorAll('.conta-tab').forEach(tab=>{
-    tab.addEventListener('click', ()=>{
-      document.querySelectorAll('.conta-tab').forEach(t=>t.classList.remove('active'));
-      document.querySelectorAll('.conta-panel').forEach(p=>p.classList.remove('active'));
-      tab.classList.add('active');
-      document.querySelector(`.conta-panel[data-panel="${tab.dataset.tab}"]`).classList.add('active');
-    });
-  });
-
-  // Email/senha e telefone agora são tratados no script type="module" no fim do arquivo.
+  // Login agora fica numa página dedicada: login.html
+  // (o script que sincroniza o chip da conta no menu está no fim do arquivo).
 
   // ===== PLANOS (Base x VIP) =====
   // Preços de exemplo com base no que já existia no código — ajuste os
@@ -885,14 +788,10 @@ footer{padding:60px 0 30px;border-top:1px solid var(--border-soft);margin-top:40
 })();
 </script>
 
-<!-- Login com Google, e-mail/senha e telefone (Firebase Authentication) -->
+<!-- Sincroniza o chip da conta no menu (o login em si acontece em login.html) -->
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
-  import {
-    getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut,
-    signInWithEmailAndPassword, createUserWithEmailAndPassword,
-    RecaptchaVerifier, signInWithPhoneNumber
-  } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+  import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
 
   const firebaseConfig = {
     apiKey: "AIzaSyDMLR2LZVvCTKfuyFUnjqo6fWaZxiO1NFA",
@@ -906,160 +805,20 @@ footer{padding:60px 0 30px;border-top:1px solid var(--border-soft);margin-top:40
   const app = initializeApp(firebaseConfig);
   const auth = getAuth(app);
 
-  const loggedOutBox = document.getElementById('contaLoggedOut');
-  const loggedInBox = document.getElementById('contaLoggedIn');
-  const titleEl = document.getElementById('contaTitle');
-  const photoEl = document.getElementById('contaPhoto');
-  const nameEl = document.getElementById('contaName');
-  const emailEl = document.getElementById('contaEmail');
-  const logoutBtn = document.getElementById('contaLogoutBtn');
-
   const navAccountPhoto = document.getElementById('navAccountPhoto');
   const navAccountLabel = document.getElementById('navAccountLabel');
 
-  function showLoggedIn(user){
-    loggedOutBox.classList.add('hide');
-    loggedInBox.classList.add('show');
-    titleEl.textContent = 'Sua conta';
-    photoEl.src = user.photoURL || '';
-    photoEl.style.display = user.photoURL ? '' : 'none';
-    nameEl.textContent = user.displayName || user.email || user.phoneNumber || 'Cliente Sashiro';
-    emailEl.textContent = user.email || user.phoneNumber || '';
-
-    // Botão do menu vira o "chip" da conta logada
-    const shortName = (user.displayName || user.email || user.phoneNumber || 'Conta').split(' ')[0];
-    navAccountLabel.textContent = shortName;
-    if (user.photoURL){
-      navAccountPhoto.src = user.photoURL;
-      navAccountPhoto.style.display = '';
+  onAuthStateChanged(auth, (user) => {
+    if (user) {
+      const shortName = (user.displayName || user.email || user.phoneNumber || 'Conta').split(' ')[0];
+      navAccountLabel.textContent = shortName;
+      if (user.photoURL) { navAccountPhoto.src = user.photoURL; navAccountPhoto.style.display = ''; }
+      else { navAccountPhoto.style.display = 'none'; }
     } else {
+      navAccountLabel.textContent = 'Fazer login';
       navAccountPhoto.style.display = 'none';
     }
-  }
-  function showLoggedOut(){
-    loggedOutBox.classList.remove('hide');
-    loggedInBox.classList.remove('show');
-    titleEl.textContent = 'Entrar na área do cliente';
-
-    navAccountLabel.textContent = 'Fazer login';
-    navAccountPhoto.style.display = 'none';
-  }
-  onAuthStateChanged(auth, (user) => user ? showLoggedIn(user) : showLoggedOut());
-  logoutBtn.addEventListener('click', () => signOut(auth));
-
-  // ---------- Google ----------
-  const googleBtn = document.getElementById('googleLoginBtn');
-  googleBtn.addEventListener('click', async () => {
-    googleBtn.disabled = true;
-    try { await signInWithPopup(auth, new GoogleAuthProvider()); }
-    catch (err) { console.error(err); }
-    googleBtn.disabled = false;
   });
-
-  // ---------- E-mail / senha ----------
-  // Tenta entrar; se a conta ainda não existir, cria na hora (cadastro automático).
-  const emailBtn = document.getElementById('emailLoginBtn');
-  const emailError = document.getElementById('emailError');
-  const emailInput = document.getElementById('emailInput');
-  const passwordInput = document.getElementById('passwordInput');
-
-  const EMAIL_ERROS = {
-    'auth/invalid-email': 'E-mail inválido.',
-    'auth/wrong-password': 'Senha incorreta.',
-    'auth/weak-password': 'A senha precisa ter pelo menos 6 caracteres.',
-    'auth/invalid-credential': 'E-mail ou senha incorretos.',
-    'auth/too-many-requests': 'Muitas tentativas — espera um pouco e tenta de novo.',
-    'auth/operation-not-allowed': 'Login por e-mail/senha não está habilitado neste projeto Firebase (ative em Authentication → Sign-in method).',
-    'auth/network-request-failed': 'Falha de rede ao falar com o Firebase. Confere sua conexão.',
-    'auth/unauthorized-domain': 'Este domínio não está autorizado no Firebase (Authentication → Settings → Authorized domains).',
-    'auth/api-key-not-valid.-please-pass-a-valid-api-key.': 'Chave de API do Firebase inválida ou restrita.',
-    'auth/internal-error': 'Erro interno do Firebase — geralmente chave de API restrita ou domínio bloqueado.'
-  };
-
-  emailBtn.addEventListener('click', async () => {
-    emailError.textContent = '';
-    const email = emailInput.value.trim();
-    const password = passwordInput.value;
-    if (!email || !password) { emailError.textContent = 'Preenche e-mail e senha.'; return; }
-
-    emailBtn.disabled = true;
-    try {
-      await signInWithEmailAndPassword(auth, email, password);
-    } catch (err) {
-      console.error(err);
-      if (err.code === 'auth/user-not-found' || err.code === 'auth/invalid-credential') {
-        try { await createUserWithEmailAndPassword(auth, email, password); }
-        catch (err2) {
-          console.error(err2);
-          emailError.textContent = EMAIL_ERROS[err2.code] || `Não foi possível entrar (${err2.code || err2.message}).`;
-        }
-      } else {
-        emailError.textContent = EMAIL_ERROS[err.code] || `Não foi possível entrar (${err.code || err.message}).`;
-      }
-    }
-    emailBtn.disabled = false;
-  });
-
-  // ---------- Telefone (SMS) ----------
-  const phoneBtn = document.getElementById('phoneLoginBtn');
-  const phoneConfirmBtn = document.getElementById('phoneConfirmBtn');
-  const phoneError = document.getElementById('phoneError');
-  const phoneInput = document.getElementById('phoneInput');
-  const phoneCodeInput = document.getElementById('phoneCodeInput');
-  const phoneStep1 = document.getElementById('phoneStep1');
-  const phoneStep2 = document.getElementById('phoneStep2');
-  let confirmationResult = null;
-
-  const recaptchaVerifier = new RecaptchaVerifier(auth, 'recaptcha-container', { size: 'invisible' });
-
-  const PHONE_ERROS = {
-    'auth/invalid-phone-number': 'Número inválido. Usa o formato +55DDDNÚMERO, só números depois do +.',
-    'auth/missing-phone-number': 'Digita um número de telefone.',
-    'auth/quota-exceeded': 'Cota de SMS do projeto esgotada por hoje. Tenta novamente mais tarde.',
-    'auth/captcha-check-failed': 'Falha na verificação do reCAPTCHA. Recarrega a página e tenta de novo.',
-    'auth/too-many-requests': 'Muitas tentativas com esse número — espera um pouco e tenta de novo.',
-    'auth/operation-not-allowed': 'Login por telefone não está habilitado neste projeto Firebase.',
-    'auth/invalid-verification-code': 'Código incorreto.',
-    'auth/code-expired': 'Código expirado. Peça um novo código.'
-  };
-
-  phoneBtn.addEventListener('click', async () => {
-    phoneError.textContent = '';
-    // Remove espaços, traços e parênteses que o usuário costuma digitar
-    // (o Firebase exige formato E.164 estrito: +DDI + número, só dígitos).
-    const phone = phoneInput.value.trim().replace(/[\s\-()]/g, '');
-    if (!phone.startsWith('+')) { phoneError.textContent = 'Usa o formato +55DDDNÚMERO (com código do país, sem espaços).'; return; }
-
-    phoneBtn.disabled = true;
-    try {
-      confirmationResult = await signInWithPhoneNumber(auth, phone, recaptchaVerifier);
-      phoneStep1.style.display = 'none';
-      phoneStep2.style.display = '';
-    } catch (err) {
-      console.error(err);
-      phoneError.textContent = PHONE_ERROS[err.code] || `Não foi possível enviar o SMS (${err.code || 'erro desconhecido'}).`;
-    }
-    phoneBtn.disabled = false;
-  });
-
-  phoneConfirmBtn.addEventListener('click', async () => {
-    phoneError.textContent = '';
-    const code = phoneCodeInput.value.trim();
-    if (!code || !confirmationResult) { phoneError.textContent = 'Digita o código recebido por SMS.'; return; }
-
-    phoneConfirmBtn.disabled = true;
-    try { await confirmationResult.confirm(code); }
-    catch (err) {
-      console.error(err);
-      phoneError.textContent = PHONE_ERROS[err.code] || 'Código incorreto ou expirado.';
-    }
-    phoneConfirmBtn.disabled = false;
-  });
-
-  /* Próximo passo opcional: ativar o Firestore no mesmo projeto Firebase
-     e, dentro de onAuthStateChanged, salvar/ler um documento por user.uid
-     com o plano alugado e a data de expiração — assim dá pra mostrar
-     "seu plano atual" aqui na área do cliente. */
 </script>
 
 </body>
