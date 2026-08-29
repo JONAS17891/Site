@@ -968,7 +968,12 @@ footer{padding:60px 0 30px;border-top:1px solid var(--border-soft);margin-top:40
     'auth/wrong-password': 'Senha incorreta.',
     'auth/weak-password': 'A senha precisa ter pelo menos 6 caracteres.',
     'auth/invalid-credential': 'E-mail ou senha incorretos.',
-    'auth/too-many-requests': 'Muitas tentativas — espera um pouco e tenta de novo.'
+    'auth/too-many-requests': 'Muitas tentativas — espera um pouco e tenta de novo.',
+    'auth/operation-not-allowed': 'Login por e-mail/senha não está habilitado neste projeto Firebase (ative em Authentication → Sign-in method).',
+    'auth/network-request-failed': 'Falha de rede ao falar com o Firebase. Confere sua conexão.',
+    'auth/unauthorized-domain': 'Este domínio não está autorizado no Firebase (Authentication → Settings → Authorized domains).',
+    'auth/api-key-not-valid.-please-pass-a-valid-api-key.': 'Chave de API do Firebase inválida ou restrita.',
+    'auth/internal-error': 'Erro interno do Firebase — geralmente chave de API restrita ou domínio bloqueado.'
   };
 
   emailBtn.addEventListener('click', async () => {
@@ -981,11 +986,15 @@ footer{padding:60px 0 30px;border-top:1px solid var(--border-soft);margin-top:40
     try {
       await signInWithEmailAndPassword(auth, email, password);
     } catch (err) {
+      console.error(err);
       if (err.code === 'auth/user-not-found' || err.code === 'auth/invalid-credential') {
         try { await createUserWithEmailAndPassword(auth, email, password); }
-        catch (err2) { emailError.textContent = EMAIL_ERROS[err2.code] || 'Não foi possível entrar.'; }
+        catch (err2) {
+          console.error(err2);
+          emailError.textContent = EMAIL_ERROS[err2.code] || `Não foi possível entrar (${err2.code || err2.message}).`;
+        }
       } else {
-        emailError.textContent = EMAIL_ERROS[err.code] || 'Não foi possível entrar.';
+        emailError.textContent = EMAIL_ERROS[err.code] || `Não foi possível entrar (${err.code || err.message}).`;
       }
     }
     emailBtn.disabled = false;
