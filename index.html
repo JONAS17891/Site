@@ -23,6 +23,7 @@
   --noise-op:.035; color-scheme: dark;
   --liquid:cubic-bezier(.16,1,.3,1); --spring:cubic-bezier(.22,1.61,.36,1);
   --mx:30%; --my:20%;
+  --glass-blur:26px;
 }
 html[data-theme="light"]{
   --bg:#f2f6fc; --bg-soft:#e8f0fb; --bg-elevated:#ffffff;
@@ -35,7 +36,7 @@ html[data-theme="light"]{
 }
 *{box-sizing:border-box;margin:0;padding:0;}
 html{scroll-behavior:smooth;}
-body{background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:hidden;transition:background .8s var(--liquid),color .8s var(--liquid);position:relative;}
+body{background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:hidden;transition:background .8s var(--liquid),color .8s var(--liquid);position:relative;padding-bottom:92px;}
 ::selection{background:var(--blue-500);color:#fff;}
 body::before{content:'';position:fixed;inset:0;background-image:radial-gradient(rgba(255,255,255,.9) .6px,transparent .6px);background-size:3px 3px;opacity:var(--noise-op);pointer-events:none;z-index:2000;mix-blend-mode:overlay;}
 a{color:inherit;text-decoration:none;} ul{list-style:none;} img{max-width:100%;display:block;} button{font-family:inherit;cursor:pointer;background:none;border:none;color:inherit;}
@@ -58,30 +59,26 @@ html[data-theme="light"] .blob{opacity:.28;filter:blur(110px);}
   box-shadow:0 0 120px 40px rgba(127,179,255,.15);opacity:.55;}
 html[data-theme="light"] .moon-orb{opacity:.3;}
 
-.glass{position:relative;background:radial-gradient(480px circle at var(--mx) var(--my),rgba(255,255,255,.16),transparent 62%),linear-gradient(160deg,var(--surface-strong),var(--surface));border:1px solid var(--border);border-radius:26px;backdrop-filter:blur(26px) saturate(180%);-webkit-backdrop-filter:blur(26px) saturate(180%);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 0 40px -20px rgba(255,255,255,.15),0 30px 70px -30px rgba(var(--shadow-color),.6);overflow:hidden;isolation:isolate;transition:box-shadow .6s var(--liquid),border-color .6s var(--liquid),transform .6s var(--spring),background .6s var(--liquid);}
+.glass{position:relative;background:radial-gradient(480px circle at var(--mx) var(--my),rgba(255,255,255,.16),transparent 62%),linear-gradient(160deg,var(--surface-strong),var(--surface));border:1px solid var(--border);border-radius:26px;backdrop-filter:blur(var(--glass-blur)) saturate(180%);-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(180%);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 0 40px -20px rgba(255,255,255,.15),0 30px 70px -30px rgba(var(--shadow-color),.6);overflow:hidden;isolation:isolate;transition:box-shadow .6s var(--liquid),border-color .6s var(--liquid),transform .6s var(--spring),background .6s var(--liquid);}
 .glass::before{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.22) 48%,rgba(127,221,255,.12) 54%,transparent 68%);transform:translateX(-160%);transition:transform 1.6s var(--liquid);pointer-events:none;z-index:1;}
 .glass:hover::before{transform:translateX(160%);}
 .glass::after{content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(160deg,rgba(255,255,255,.4),rgba(255,255,255,0) 40%,rgba(127,221,255,.3) 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;animation:liquid-edge 9s ease-in-out infinite;}
 @keyframes liquid-edge{0%,100%{opacity:.85;}50%{opacity:1;}}
 .glass:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 0 50px -18px rgba(255,255,255,.22),0 40px 90px -30px rgba(var(--shadow-color),.68);}
 
-header{position:fixed;top:0;left:0;right:0;z-index:900;padding:18px 0;transition:padding .5s var(--liquid);}
-header.scrolled{padding:10px 0;}
-.nav-inner{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:100px;background:linear-gradient(160deg,var(--surface-strong),var(--surface));border:1px solid var(--border);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 20px 40px -25px rgba(var(--shadow-color),.6);}
-.brand{display:flex;align-items:center;gap:11px;padding-left:4px;}
-.brand-mark{width:38px;height:38px;border-radius:12px;overflow:hidden;flex-shrink:0;background:var(--grad-1);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 3px rgba(127,179,255,.15),0 4px 16px -4px rgba(127,179,255,.6);}
-.brand-mark svg{width:19px;height:19px;color:#12203f;}
-.brand-name{font-family:'Unbounded',sans-serif;font-size:16.5px;font-weight:700;letter-spacing:-.01em;}
+/* ===== HEADER (compacto: logo, tema, login, ver planos) ===== */
+header{position:fixed;top:0;left:0;right:0;z-index:900;padding:12px 0;transition:padding .5s var(--liquid);}
+header.scrolled{padding:7px 0;}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;padding:7px 8px 7px 16px;border-radius:100px;background:linear-gradient(160deg,var(--surface-strong),var(--surface));border:1px solid var(--border);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 16px 34px -22px rgba(var(--shadow-color),.6);}
+.brand{display:flex;align-items:center;gap:10px;}
+.brand-mark{width:32px;height:32px;border-radius:10px;overflow:hidden;flex-shrink:0;background:var(--grad-1);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 3px rgba(127,179,255,.15),0 4px 16px -4px rgba(127,179,255,.6);}
+.brand-mark svg{width:16px;height:16px;color:#12203f;}
+.brand-name{font-family:'Unbounded',sans-serif;font-size:14.5px;font-weight:700;letter-spacing:-.01em;}
 .brand-name span{color:var(--blue-400);}
-.nav-links{display:flex;align-items:center;gap:2px;}
-.nav-links a{font-size:13.5px;font-weight:600;color:var(--text-dim);padding:9px 14px;border-radius:100px;position:relative;transition:color .4s var(--liquid);}
-.nav-links a:hover{color:var(--text);}
-.nav-links a::after{content:'';position:absolute;left:14px;right:14px;bottom:5px;height:1.5px;background:var(--grad-text);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--liquid);}
-.nav-links a:hover::after{transform:scaleX(1);}
-.nav-right{display:flex;align-items:center;gap:10px;}
-.theme-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--text);display:flex;align-items:center;justify-content:center;transition:transform .6s var(--spring),background .4s var(--liquid),border-color .4s var(--liquid);}
+.nav-right{display:flex;align-items:center;gap:8px;}
+.theme-btn{width:34px;height:34px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--text);display:flex;align-items:center;justify-content:center;transition:transform .6s var(--spring),background .4s var(--liquid),border-color .4s var(--liquid);flex-shrink:0;}
 .theme-btn:hover{transform:rotate(-22deg) scale(1.1);border-color:var(--blue-400);}
-.theme-btn svg{width:17px;height:17px;}
+.theme-btn svg{width:16px;height:16px;}
 .icon-sun{display:none;} html[data-theme="light"] .icon-moon{display:none;} html[data-theme="light"] .icon-sun{display:block;}
 .btn{font-weight:700;font-size:14px;padding:11px 22px;border-radius:100px;border:none;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;position:relative;overflow:hidden;transition:transform .55s var(--spring),box-shadow .55s var(--liquid),filter .4s var(--liquid);}
 .btn-primary{background:var(--grad-1);background-size:180% 180%;color:#0d1730;box-shadow:0 10px 30px -8px rgba(127,179,255,.65);animation:gradshift 8s ease-in-out infinite;}
@@ -89,18 +86,10 @@ header.scrolled{padding:10px 0;}
 @keyframes gradshift{0%,100%{background-position:0% 50%;}50%{background-position:100% 50%;}}
 .btn-ghost{background:var(--surface);color:var(--text);border:1px solid var(--border);}
 .btn-ghost:hover{transform:translateY(-3px);border-color:var(--blue-400);background:var(--surface-strong);}
-.btn-sm{padding:9px 16px;font-size:13px;} .btn svg{width:15px;height:15px;}
-.btn:disabled{opacity:.55;cursor:not-allowed;transform:none !important;}
+.btn-sm{padding:8px 15px;font-size:12.5px;} .btn svg{width:15px;height:15px;}
+.btn:disabled,.btn[disabled]{opacity:.55;cursor:not-allowed;transform:none !important;animation:none !important;}
 .btn-ripple{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.55),rgba(255,255,255,0) 70%);transform:scale(0);pointer-events:none;animation:ripple-fx 1s var(--liquid) forwards;}
 @keyframes ripple-fx{to{transform:scale(2.6);opacity:0;}}
-.burger{display:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--border);background:var(--surface);align-items:center;justify-content:center;}
-.burger svg{width:18px;height:18px;}
-.mobile-sheet{position:fixed;inset:0;z-index:950;display:none;background:rgba(2,6,14,.6);backdrop-filter:blur(6px);opacity:0;transition:opacity .5s var(--liquid);}
-.mobile-sheet.open{display:block;opacity:1;}
-.mobile-panel{position:absolute;top:14px;right:14px;left:14px;padding:22px;display:flex;flex-direction:column;gap:6px;transform:translateY(-20px) scale(.97);opacity:0;transition:all .55s var(--liquid);}
-.mobile-sheet.open .mobile-panel{transform:translateY(0) scale(1);opacity:1;}
-.mobile-panel a{padding:14px 10px;font-weight:700;font-size:16px;border-bottom:1px solid var(--border-soft);}
-.mobile-panel .btn{margin-top:12px;justify-content:center;}
 
 section{position:relative;padding:120px 0;}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:600;color:var(--blue-400);letter-spacing:.12em;text-transform:uppercase;margin-bottom:18px;}
@@ -114,7 +103,7 @@ section{position:relative;padding:120px 0;}
 .reveal-scale{opacity:0;transform:scale(.9);filter:blur(4px);transition:opacity 1.3s var(--liquid),transform 1.3s var(--liquid),filter 1.3s var(--liquid);}
 .reveal-scale.in{opacity:1;transform:scale(1);filter:blur(0);}
 
-.hero{padding:168px 0 90px;position:relative;}
+.hero{padding:150px 0 90px;position:relative;}
 .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center;}
 .hero-badge{display:inline-flex;align-items:center;gap:9px;padding:8px 16px 8px 8px;border-radius:100px;font-size:12.5px;font-weight:700;margin-bottom:28px;color:var(--text-dim);}
 .hero-badge .dot-ring{width:22px;height:22px;border-radius:50%;background:var(--grad-1);display:flex;align-items:center;justify-content:center;}
@@ -179,12 +168,23 @@ section{position:relative;padding:120px 0;}
 .cmd-card h4::before{content:'/';color:var(--blue-400);}
 .cmd-card p{font-size:12.8px;color:var(--text-faint);line-height:1.55;}
 
+/* ===== BETA / NOVIDADES ===== */
+.beta-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.beta-card{padding:30px 28px;display:flex;flex-direction:column;}
+.beta-card-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;}
+.beta-card-head h3{margin-bottom:0;font-size:19px;font-weight:700;}
+.beta-tag{font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:700;letter-spacing:.06em;padding:5px 11px;border-radius:100px;background:linear-gradient(135deg,var(--cyan),var(--blue-600));color:#08101f;flex-shrink:0;}
+.beta-card p{font-size:14.5px;color:var(--text-dim);line-height:1.65;margin-bottom:22px;}
+.beta-btn{margin-top:auto;align-self:flex-start;}
+.beta-preview{border-radius:16px;border:1px solid var(--border-soft);background:var(--surface-strong);padding:14px 16px;margin-bottom:20px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text-faint);display:flex;align-items:center;gap:10px;}
+.beta-preview span.dot{width:7px;height:7px;border-radius:50%;background:var(--text-faint);flex-shrink:0;}
+
 /* ===== MENUS SECTION ===== */
 .menus-shell{display:flex;flex-direction:column;gap:26px;}
 .menu-tabs{display:flex;gap:10px;overflow-x:auto;padding:4px 4px 10px;scrollbar-width:thin;}
 .menu-tabs::-webkit-scrollbar{height:6px;}
 .menu-tabs::-webkit-scrollbar-thumb{background:var(--border);border-radius:10px;}
-.menu-tab{flex:0 0 auto;display:flex;align-items:center;gap:9px;padding:12px 18px;border-radius:16px;background:var(--surface);border:1px solid var(--border);font-weight:700;font-size:13px;color:var(--text-dim);white-space:nowrap;transition:all .3s cubic-bezier(.2,.8,.2,1);}
+.menu-tab{flex:0 0 auto;display:flex;align-items:center;gap:9px;padding:12px 20px;border-radius:100px;background:var(--surface);border:1px solid var(--border);font-weight:700;font-size:13px;color:var(--text-dim);white-space:nowrap;transition:all .3s cubic-bezier(.2,.8,.2,1);}
 .menu-tab:hover{border-color:rgba(127,179,255,.45);color:var(--text);}
 .menu-tab .mt-ico{font-size:16px;line-height:1;}
 .menu-tab.active{background:var(--grad-1);color:#12203f;border-color:transparent;box-shadow:0 12px 26px -12px rgba(127,179,255,.8);transform:translateY(-2px);}
@@ -206,9 +206,6 @@ section{position:relative;padding:120px 0;}
 .menu-note{margin-top:18px;font-size:12.8px;color:var(--text-faint);display:flex;align-items:center;gap:8px;}
 .menu-note svg{width:15px;height:15px;color:var(--blue-400);flex-shrink:0;}
 
-/* A UI de login foi movida para login.html (página dedicada). */
-
-
 /* ===== PLANOS ===== */
 .plans-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start;}
 .plan-card{overflow:hidden;display:flex;flex-direction:column;}
@@ -225,10 +222,12 @@ section{position:relative;padding:120px 0;}
 .plan-feats svg{width:15px;height:15px;color:var(--success);flex-shrink:0;margin-top:2px;}
 .plan-card.vip .plan-feats svg{color:var(--cyan);}
 
-.tier-toggle{display:flex;gap:6px;padding:5px;border-radius:100px;background:var(--surface-strong);border:1px solid var(--border-soft);margin-bottom:16px;}
-.tier-btn{flex:1;text-align:center;padding:9px 6px;border-radius:100px;font-size:11.8px;font-weight:700;color:var(--text-faint);transition:all .3s cubic-bezier(.2,.8,.2,1);}
-.tier-btn.active{background:var(--grad-1);color:#12203f;}
-.plan-card.vip .tier-btn.active{background:linear-gradient(135deg,var(--cyan),var(--blue-600));color:#08101f;}
+.tier-toggle{position:relative;display:flex;gap:6px;padding:5px;border-radius:100px;background:var(--surface-strong);border:1px solid var(--border-soft);margin-bottom:16px;}
+.tier-thumb{position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 8px);border-radius:100px;background:var(--grad-1);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 18px -8px rgba(127,179,255,.7);transition:transform .5s var(--spring);z-index:1;}
+.plan-card.vip .tier-thumb{background:linear-gradient(135deg,var(--cyan),var(--blue-600));}
+.tier-toggle.is-100 .tier-thumb{transform:translateX(100%);}
+.tier-btn{position:relative;z-index:2;flex:1;text-align:center;padding:9px 6px;border-radius:100px;font-size:11.8px;font-weight:700;color:var(--text-faint);transition:color .3s cubic-bezier(.2,.8,.2,1);}
+.tier-btn.active{color:#12203f;}
 
 .period-list{display:flex;flex-direction:column;gap:8px;margin-bottom:18px;}
 .period-row{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:14px;border:1px solid var(--border-soft);background:var(--surface);cursor:pointer;transition:all .25s ease;}
@@ -270,18 +269,57 @@ footer{padding:60px 0 30px;border-top:1px solid var(--border-soft);margin-top:40
 .foot-bottom{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:26px;border-top:1px solid var(--border-soft);font-size:12.8px;color:var(--text-faint);}
 .foot-bottom .made{display:flex;align-items:center;gap:6px;}
 
+/* ===== BOTTOM LIQUID GLASS NAV ===== */
+.bottom-nav{position:fixed;left:0;right:0;bottom:16px;z-index:920;display:flex;justify-content:center;pointer-events:none;padding:0 14px;transition:transform .5s var(--liquid),opacity .4s var(--liquid);}
+.bottom-nav.bn-hidden{transform:translateY(140%);opacity:0;}
+.bn-inner{position:relative;display:flex;align-items:stretch;gap:2px;padding:6px;border-radius:100px;pointer-events:auto;max-width:96vw;overflow-x:auto;scroll-padding-inline:20px;scrollbar-width:none;backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);}
+.bn-inner::-webkit-scrollbar{display:none;}
+.bn-thumb{position:absolute;top:6px;bottom:6px;left:6px;width:52px;border-radius:100px;background:linear-gradient(160deg,var(--surface-stronger),var(--surface-strong));border:1px solid var(--border);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 10px 22px -10px rgba(var(--shadow-color),.75);transition:transform .32s cubic-bezier(.3,0,.2,1),width .32s cubic-bezier(.3,0,.2,1);z-index:1;}
+.bn-item{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:6px;padding:11px 13px;border-radius:100px;font-size:12px;font-weight:700;color:var(--text-faint);flex-shrink:0;transition:color .32s cubic-bezier(.3,0,.2,1);}
+.bn-item svg{width:19px;height:19px;flex-shrink:0;transition:transform .45s var(--spring);}
+.bn-item .bn-label{white-space:nowrap;opacity:.6;transition:opacity .35s var(--liquid);}
+.bn-item.active{color:var(--text);}
+.bn-item.active svg{transform:translateY(-1px) scale(1.08);}
+.bn-item.active .bn-label{opacity:1;}
+
 @media (max-width:980px){
   .hero-grid{grid-template-columns:1fr;} .phone-stage{order:-1;margin-bottom:10px;}
   .grid-features{grid-template-columns:1fr 1fr;} .comandos-wrap{grid-template-columns:1fr;}
-  .grid-cmds{grid-template-columns:1fr 1fr;} .conta-grid{grid-template-columns:1fr;}
+  .grid-cmds{grid-template-columns:1fr 1fr;}
   .plans-grid{grid-template-columns:1fr;}
-  .nav-links{display:none;} .burger{display:flex;}
 }
 @media (max-width:640px){
   .wrap{padding:0 18px;} section{padding:80px 0;}
   .grid-features{grid-template-columns:1fr;} .grid-cmds{grid-template-columns:1fr;}
+  .beta-grid{grid-template-columns:1fr;}
   .cta-band{flex-direction:column;align-items:flex-start;} .foot-cols{gap:34px;}
-  .menu-groups{grid-template-columns:1fr;} .conta-card{padding:28px 20px;}
+  .menu-groups{grid-template-columns:1fr;}
+  .btn-sm span{display:none;}
+  .btn-sm svg{margin:0;}
+  body{padding-bottom:82px;}
+  .bottom-nav{bottom:12px;}
+  .bn-item{padding:10px 12px;}
+}
+/* Modo compacto da pílula: alternado via JS (não por breakpoint fixo),
+   porque a largura em que os 6 rótulos deixam de caber depende da
+   fonte carregada e varia entre janelas (ex: navegador ocupando só
+   metade da tela). Com esta classe, só o item ativo mostra o texto —
+   os demais ficam só com o ícone — então a pílula nunca mais precisa
+   rolar horizontalmente e cortar rótulos como "Recursos"/"Menus" na
+   borda.  */
+.bn-inner.bn-compact .bn-item:not(.active) .bn-label{display:none;}
+/* Salvaguarda para telas realmente minúsculas, caso o JS não rode a tempo. */
+@media (max-width:360px){
+  .bn-item:not(.active) .bn-label{display:none;}
+}
+/* Custo de blur reduzido em telas pequenas: evita travamentos no celular */
+@media (max-width:760px){
+  :root{--glass-blur:13px;}
+  .nav-inner{backdrop-filter:blur(11px) saturate(150%);-webkit-backdrop-filter:blur(11px) saturate(150%);}
+  .bn-inner{backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);}
+  .blob{filter:blur(46px);}
+  .blob-a,.blob-b,.blob-c{width:60vw;height:60vw;}
+  .glass::after{animation:none;}
 }
 @media (prefers-reduced-motion:reduce){*{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;}}
 :focus-visible{outline:2px solid var(--blue-400);outline-offset:3px;border-radius:6px;}
@@ -299,13 +337,6 @@ footer{padding:60px 0 30px;border-top:1px solid var(--border-soft);margin-top:40
         <div class="brand-mark"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15 3a9 9 0 1 0 6 15.6A7 7 0 0 1 15 3Z"/></svg></div>
         <div class="brand-name">Sashiro<span>Bot</span></div>
       </div>
-      <nav class="nav-links">
-        <a href="#recursos">Recursos</a>
-        <a href="#menus">Menus</a>
-        <a href="#comandos">Comandos</a>
-        <a href="#planos">Planos</a>
-        <a href="#duvidas">Dúvidas</a>
-      </nav>
       <div class="nav-right">
         <button class="theme-btn" id="themeBtn" aria-label="Alternar tema">
           <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
@@ -315,24 +346,11 @@ footer{padding:60px 0 30px;border-top:1px solid var(--border-soft);margin-top:40
           <img id="navAccountPhoto" src="" alt="" style="display:none;width:20px;height:20px;border-radius:50%;object-fit:cover;">
           <span id="navAccountLabel">Fazer login</span>
         </a>
-        <a href="#planos" class="btn btn-primary btn-sm"><span>Quero alugar</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <button class="burger" id="burgerBtn" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+        <a href="#planos" class="btn btn-primary btn-sm"><span>Ver planos</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
     </div>
   </div>
 </header>
-
-<div class="mobile-sheet" id="mobileSheet">
-  <div class="mobile-panel glass">
-    <a href="#recursos">Recursos</a>
-    <a href="#menus">Menus</a>
-    <a href="#comandos">Comandos</a>
-    <a href="#planos">Planos</a>
-    <a href="login.html">Minha conta</a>
-    <a href="#duvidas">Dúvidas</a>
-    <a href="#planos" class="btn btn-primary">Quero alugar</a>
-  </div>
-</div>
 
 <!-- HERO -->
 <section class="hero">
@@ -436,7 +454,29 @@ footer{padding:60px 0 30px;border-top:1px solid var(--border-soft);margin-top:40
   </div>
 </section>
 
-<!-- CONTA / LOGIN -->
+<!-- NOVIDADES / BETA -->
+<section id="novidades">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div><div class="eyebrow">// Em construção</div><h2 class="section-title">O que vem por aí no Sashiro.</h2></div>
+      <p class="section-sub">Duas novidades já em desenvolvimento. A interface abaixo é um preview de como vai funcionar — os recursos ainda não estão liberados.</p>
+    </div>
+    <div class="beta-grid">
+      <div class="beta-card glass reveal">
+        <div class="beta-card-head"><h3>Painel Web do Sashiro</h3><span class="beta-tag">Beta</span></div>
+        <p>Configure boas-vindas, permissões, antis e prefixos do seu grupo direto de um painel no navegador, sem digitar comando nenhum no WhatsApp.</p>
+        <div class="beta-preview"><span class="dot"></span>painel.sashiro • pré-visualização das configurações do grupo</div>
+        <button class="btn btn-ghost btn-sm beta-btn" disabled>Em breve</button>
+      </div>
+      <div class="beta-card glass reveal">
+        <div class="beta-card-head"><h3>Loja de Itens</h3><span class="beta-tag">Beta</span></div>
+        <p>Troque N-Coins por skins de pets, molduras de perfil e itens exclusivos, direto dentro do menu de RPG do grupo.</p>
+        <div class="beta-preview"><span class="dot"></span>lojasashiro • catálogo de itens em preparação</div>
+        <button class="btn btn-ghost btn-sm beta-btn" disabled>Em breve</button>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section id="planos">
   <div class="wrap">
@@ -473,7 +513,7 @@ footer{padding:60px 0 30px;border-top:1px solid var(--border-soft);margin-top:40
   </div>
 </section>
 
-<section style="padding-top:0;">
+<section style="padding-top:0;" id="finalCta">
   <div class="wrap">
     <div class="cta-band glass reveal">
       <div><h3>Pronto pra dar vida ao seu grupo?</h3><p>Fale com a gente agora pelo WhatsApp e ative o Sashiro Bot ainda hoje.</p></div>
@@ -482,7 +522,7 @@ footer{padding:60px 0 30px;border-top:1px solid var(--border-soft);margin-top:40
   </div>
 </section>
 
-<footer>
+<footer id="siteFooter">
   <div class="wrap">
     <div class="foot-top">
       <div class="foot-brand">
@@ -490,13 +530,44 @@ footer{padding:60px 0 30px;border-top:1px solid var(--border-soft);margin-top:40
         <p>Uma assistente para WhatsApp com foco em gerenciamento de grupos, downloads e comandos úteis no dia a dia.</p>
       </div>
       <div class="foot-cols">
-        <div class="foot-col"><h5>Navegação</h5><a href="#recursos">Recursos</a><a href="#menus">Menus</a><a href="#planos">Planos</a><a href="#duvidas">Dúvidas</a></div>
+        <div class="foot-col"><h5>Navegação</h5><a href="#recursos">Recursos</a><a href="#menus">Menus</a><a href="#novidades">Novidades</a><a href="#planos">Planos</a><a href="#duvidas">Dúvidas</a></div>
         <div class="foot-col"><h5>Contato</h5><a href="#" id="whatsCtaFooter" target="_blank" rel="noopener">WhatsApp</a><a href="login.html">Minha conta</a><a href="#">Termos</a></div>
       </div>
     </div>
     <div class="foot-bottom"><span>© Sashiro Bot. Todos os direitos reservados.</span><span class="made">Feito por <strong style="color:var(--blue-300)">Jonas</strong></span></div>
   </div>
 </footer>
+
+<!-- ===== NAVEGAÇÃO INFERIOR (liquid glass, flutuante) ===== -->
+<nav class="bottom-nav" id="bottomNav" aria-label="Navegação de seções">
+  <div class="bn-inner glass" id="bnInner">
+    <span class="bn-thumb" id="bnThumb"></span>
+    <a href="#recursos" class="bn-item active" data-section="recursos" aria-label="Recursos">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2L12 3Z"/></svg>
+      <span class="bn-label">Recursos</span>
+    </a>
+    <a href="#menus" class="bn-item" data-section="menus" aria-label="Menus">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/></svg>
+      <span class="bn-label">Menus</span>
+    </a>
+    <a href="#comandos" class="bn-item" data-section="comandos" aria-label="Comandos">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3.5"/><path d="m7.5 9.5 3.5 2.5-3.5 2.5"/><path d="M13 15h4"/></svg>
+      <span class="bn-label">Comandos</span>
+    </a>
+    <a href="#novidades" class="bn-item" data-section="novidades" aria-label="Novidades (beta)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v6.3L4.6 18a2 2 0 0 0 1.8 3h11.2a2 2 0 0 0 1.8-3L14 8.3V2"/><path d="M8.5 2h7"/><path d="M7.3 15h9.4"/></svg>
+      <span class="bn-label">Novidades</span>
+    </a>
+    <a href="#planos" class="bn-item" data-section="planos" aria-label="Planos">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 12.6 12.7 20.5a2 2 0 0 1-2.8 0l-7.1-7.1a2 2 0 0 1-.6-1.4V4.7c0-1 .8-1.8 1.8-1.8h7.3c.5 0 1 .2 1.4.6l7.9 7.9a2 2 0 0 1 0 2.2Z"/><circle cx="7.6" cy="7.6" r="1.3" fill="currentColor" stroke="none"/></svg>
+      <span class="bn-label">Planos</span>
+    </a>
+    <a href="#duvidas" class="bn-item" data-section="duvidas" aria-label="Dúvidas">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.4 9a2.6 2.6 0 1 1 3.4 2.4c-.9.35-1.4 1-1.4 2"/><path d="M12 17h.01"/></svg>
+      <span class="bn-label">Dúvidas</span>
+    </a>
+  </div>
+</nav>
 
 <script>
 (function(){
@@ -509,18 +580,32 @@ footer{padding:60px 0 30px;border-top:1px solid var(--border-soft);margin-top:40
     localStorage.setItem('sashiro-theme', next);
   });
 
-  // ===== Liquid glass: highlight que segue o cursor =====
-  document.querySelectorAll('.glass').forEach(el=>{
-    el.addEventListener('pointermove', (e)=>{
-      const r = el.getBoundingClientRect();
-      el.style.setProperty('--mx', ((e.clientX-r.left)/r.width*100)+'%');
-      el.style.setProperty('--my', ((e.clientY-r.top)/r.height*100)+'%');
+  // Interações "caras" (rastreio de cursor, tilt 3D) só em dispositivos com
+  // mouse de verdade — em touch elas só custavam desempenho sem ajudar em nada,
+  // que era uma das causas de travamento no celular.
+  const finePointer = window.matchMedia('(pointer:fine)').matches;
+
+  if (finePointer){
+    document.querySelectorAll('.glass').forEach(el=>{
+      el.addEventListener('pointermove', (e)=>{
+        const r = el.getBoundingClientRect();
+        el.style.setProperty('--mx', ((e.clientX-r.left)/r.width*100)+'%');
+        el.style.setProperty('--my', ((e.clientY-r.top)/r.height*100)+'%');
+      });
     });
-  });
+    document.querySelectorAll('.feat-card, .cmd-card').forEach(card=>{
+      card.addEventListener('mousemove', (e)=>{
+        const r = card.getBoundingClientRect(); const x=(e.clientX-r.left)/r.width-.5; const y=(e.clientY-r.top)/r.height-.5;
+        card.style.transform = `translateY(-6px) rotateX(${(-y*6).toFixed(2)}deg) rotateY(${(x*6).toFixed(2)}deg)`;
+      });
+      card.addEventListener('mouseleave', ()=> card.style.transform='');
+    });
+  }
 
   // ===== Ripple líquido nos botões =====
   document.querySelectorAll('.btn').forEach(btn=>{
     btn.addEventListener('click', (e)=>{
+      if (btn.hasAttribute('disabled')) return;
       const r = btn.getBoundingClientRect();
       const size = Math.max(r.width, r.height) * 1.4;
       const ripple = document.createElement('span');
@@ -536,16 +621,11 @@ footer{padding:60px 0 30px;border-top:1px solid var(--border-soft);margin-top:40
   const header = document.getElementById('siteHeader');
   window.addEventListener('scroll', ()=> header.classList.toggle('scrolled', window.scrollY>30), {passive:true});
 
-  const burger = document.getElementById('burgerBtn');
-  const sheet = document.getElementById('mobileSheet');
-  burger.addEventListener('click', ()=> sheet.classList.add('open'));
-  sheet.addEventListener('click', (e)=>{ if(e.target===sheet || e.target.tagName==='A') sheet.classList.remove('open'); });
-
   const io = new IntersectionObserver((entries)=>{
     entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
   }, {threshold:.14, rootMargin:'0px 0px -60px 0px'});
   document.querySelectorAll('.reveal, .reveal-scale').forEach(el=> io.observe(el));
-  document.querySelectorAll('.grid-features, .grid-cmds').forEach(grid=>{
+  document.querySelectorAll('.grid-features, .grid-cmds, .beta-grid').forEach(grid=>{
     [...grid.children].forEach((child,i)=>{ child.classList.add('reveal'); child.style.transitionDelay=(i*70)+'ms'; io.observe(child); });
   });
 
@@ -561,14 +641,6 @@ footer{padding:60px 0 30px;border-top:1px solid var(--border-soft);margin-top:40
   });
   window.addEventListener('resize', ()=>{
     document.querySelectorAll('.faq-item.open').forEach(o=> o.querySelector('.faq-a').style.maxHeight = o.querySelector('.faq-a').scrollHeight+'px');
-  });
-
-  document.querySelectorAll('.feat-card, .cmd-card').forEach(card=>{
-    card.addEventListener('mousemove', (e)=>{
-      const r = card.getBoundingClientRect(); const x=(e.clientX-r.left)/r.width-.5; const y=(e.clientY-r.top)/r.height-.5;
-      card.style.transform = `translateY(-6px) rotateX(${(-y*6).toFixed(2)}deg) rotateY(${(x*6).toFixed(2)}deg)`;
-    });
-    card.addEventListener('mouseleave', ()=> card.style.transform='');
   });
 
   // ===== WhatsApp number (troque pelo número real do Sashiro) =====
@@ -699,12 +771,7 @@ footer{padding:60px 0 30px;border-top:1px solid var(--border-soft);margin-top:40
     panelsEl.appendChild(panel);
   });
 
-  // Login agora fica numa página dedicada: login.html
-  // (o script que sincroniza o chip da conta no menu está no fim do arquivo).
-
   // ===== PLANOS (Base x VIP) =====
-  // Preços de exemplo com base no que já existia no código — ajuste os
-  // valores de cada período/faixa de membros à vontade aqui embaixo.
   const PLANS = [
     {
       id:'base', vip:false, badge:'Plano Base', title:'Sashiro Base',
@@ -722,7 +789,7 @@ footer{padding:60px 0 30px;border-top:1px solid var(--border-soft);margin-top:40
     {
       id:'vip', vip:true, badge:'Plano VIP ✨', title:'Sashiro VIP',
       photo:'sashiro-vip.png',
-      desc:'Tudo do plano Base, mais IA com prioridade, nome/foto personalizados e suporte na frente da fila.',
+      desc:'Tudo do plano Base, mais IA com prioridade, nome e foto personalizados e suporte na frente da fila.',
       feats:['Tudo do plano Base incluso','IA premium com respostas prioritárias','Nome e foto do bot personalizados','Suporte prioritário no WhatsApp','Acesso antecipado a comandos novos'],
       periods:[
         {label:'1 dia', tag:'Teste', days:1, p99:2.00, p100:3.00},
@@ -754,6 +821,7 @@ footer{padding:60px 0 30px;border-top:1px solid var(--border-soft);margin-top:40
         <ul class="plan-feats">${plan.feats.map(f=>`<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>${f}</li>`).join('')}</ul>
 
         <div class="tier-toggle" data-plan="${plan.id}">
+          <span class="tier-thumb"></span>
           <button class="tier-btn active" data-tier="99">Até 99 membros</button>
           <button class="tier-btn" data-tier="100">100+ membros</button>
         </div>
@@ -775,6 +843,7 @@ footer{padding:60px 0 30px;border-top:1px solid var(--border-soft);margin-top:40
     plansGrid.appendChild(card);
     io.observe(card);
 
+    const tierToggle = card.querySelector('.tier-toggle');
     const tierBtns = card.querySelectorAll('.tier-btn');
     const rows = card.querySelectorAll('.period-row');
     const summaryValue = card.querySelector('.ps-value-el');
@@ -801,6 +870,7 @@ footer{padding:60px 0 30px;border-top:1px solid var(--border-soft);margin-top:40
       tierBtns.forEach(b=>b.classList.remove('active'));
       btn.classList.add('active');
       currentTier = btn.dataset.tier;
+      tierToggle.classList.toggle('is-100', currentTier==='100');
       updateSummary();
     }));
     rows.forEach(row=> row.addEventListener('click', ()=>{
@@ -815,6 +885,95 @@ footer{padding:60px 0 30px;border-top:1px solid var(--border-soft);margin-top:40
   const genericMsg = encodeURIComponent('Olá! Quero saber mais sobre os planos do Sashiro Bot.');
   const genericLink = `https://wa.me/${whatsNumber}?text=${genericMsg}`;
   ['whatsCtaGeneric','whatsCtaFooter'].forEach(id=>{ const el=document.getElementById(id); if(el) el.href=genericLink; });
+
+  // ===== NAVEGAÇÃO INFERIOR: pílula liquid glass que desliza para a seção ativa =====
+  const bnInner = document.getElementById('bnInner');
+  const bnThumb = document.getElementById('bnThumb');
+  const bottomNav = document.getElementById('bottomNav');
+  const bnItems = [...document.querySelectorAll('.bn-item')];
+  const sectionIds = ['recursos','menus','comandos','novidades','planos','duvidas'];
+  const sectionEls = sectionIds.map(id=>document.getElementById(id)).filter(Boolean);
+
+  let currentActiveId = 'recursos';
+
+  function moveThumb(target){
+    if(!target) return;
+    const ir = bnInner.getBoundingClientRect();
+    const r = target.getBoundingClientRect();
+    bnThumb.style.width = r.width+'px';
+    bnThumb.style.transform = `translateX(${r.left - ir.left - 6}px)`;
+  }
+  function setActiveNav(id){
+    // Evita reprocessar e reiniciar a animação/scroll quando a aba
+    // já é a ativa — isso era o que fazia a pílula "travar" atrás
+    // do rótulo em destaque durante o scroll da página.
+    if(id === currentActiveId) return;
+    currentActiveId = id;
+
+    let target = null;
+    bnItems.forEach(item=>{
+      const isMatch = item.dataset.section===id;
+      item.classList.toggle('active', isMatch);
+      if(isMatch) target = item;
+    });
+    if(target){
+      target.scrollIntoView({block:'nearest', inline:'center', behavior:'smooth'});
+      moveThumb(target);
+    }
+  }
+  bnItems.forEach(item=> item.addEventListener('click', ()=> setActiveNav(item.dataset.section)));
+
+  // Mede se os 6 rótulos cabem de verdade no espaço disponível (em vez
+  // de assumir um breakpoint fixo de largura, que não cobre todos os
+  // tamanhos de janela — ex: navegador ocupando metade da tela). Se não
+  // couber, ativa o modo compacto (só o item ativo mostra o texto).
+  function checkNavFit(){
+    bnInner.classList.remove('bn-compact');
+    // scrollWidth > clientWidth com uma pequena margem de segurança:
+    // os rótulos completos não cabem sem rolagem horizontal.
+    if (bnInner.scrollWidth > bnInner.clientWidth + 1){
+      bnInner.classList.add('bn-compact');
+    }
+    bnInner.scrollLeft = 0;
+    moveThumb(document.querySelector('.bn-item.active'));
+  }
+
+  const navSpy = new IntersectionObserver((entries)=>{
+    entries.forEach(en=>{ if(en.isIntersecting) setActiveNav(en.target.id); });
+  }, {rootMargin:'-42% 0px -50% 0px', threshold:0});
+  sectionEls.forEach(s=> navSpy.observe(s));
+
+  // O scrollIntoView() acima é assíncrono/animado, mas a pílula (thumb)
+  // media a posição do alvo uma única vez, logo em seguida — antes do
+  // scroll terminar. Isso fazia a pílula "sobrar" numa posição errada,
+  // sobrepondo o rótulo vizinho enquanto o scroll ainda acontecia.
+  // Reacompanhar a posição a cada evento de scroll do próprio pill
+  // mantém a pílula sempre alinhada ao item ativo.
+  bnInner.addEventListener('scroll', ()=> moveThumb(document.querySelector('.bn-item.active')), {passive:true});
+
+  // Esconde a navbar flutuante perto do CTA final / rodapé, para que
+  // ela não fique sobreposta ao botão "Falar no WhatsApp" e ao texto
+  // da última seção.
+  const finalCta = document.getElementById('finalCta');
+  const siteFooter = document.getElementById('siteFooter');
+  if (bottomNav && (finalCta || siteFooter)) {
+    const hideNavObserver = new IntersectionObserver((entries)=>{
+      const anyVisible = entries.some(en=> en.isIntersecting);
+      bottomNav.classList.toggle('bn-hidden', anyVisible);
+    }, {rootMargin:'0px 0px -15% 0px', threshold:0});
+    [finalCta, siteFooter].filter(Boolean).forEach(el=> hideNavObserver.observe(el));
+  }
+
+  window.addEventListener('resize', checkNavFit);
+  setTimeout(checkNavFit, 80);
+  // A fonte (Unbounded/Plus Jakarta Sans) carrega de forma assíncrona.
+  // Se ela terminar de carregar depois desses 80ms, a largura dos
+  // rótulos muda (e pode passar a não caber mais) — por isso
+  // reavaliamos o encaixe assim que as fontes estiverem prontas.
+  if (document.fonts && document.fonts.ready){
+    document.fonts.ready.then(checkNavFit);
+  }
+  window.addEventListener('load', checkNavFit);
 })();
 </script>
 
