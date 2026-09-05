@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prévia — Loja de Itens do Sashiro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#050b16; --bg-soft:#081020; --bg-elevated:#0d1830;
+  --surface:rgba(255,255,255,.045); --surface-strong:rgba(255,255,255,.08); --surface-stronger:rgba(255,255,255,.12);
+  --border:rgba(255,255,255,.1); --border-soft:rgba(255,255,255,.06);
+  --text:#eef4ff; --text-dim:#a9bddc; --text-faint:#6f85ab;
+  --blue-300:#bcd9ff; --blue-400:#8fbcff; --blue-500:#5b8def; --blue-600:#3f6fd1; --blue-700:#2c4f9e; --blue-glow:#7fd3ff;
+  --cyan:#7fe3ff; --shadow-color:2,8,20; --success:#3ddc97; --warn:#fbbf24; --danger:#ff6b7a;
+  --grad-1:linear-gradient(135deg,#dcecff 0%,#8fbcff 45%,#3f6fd1 75%,#7fe3ff 100%);
+  --grad-2:linear-gradient(135deg,#8fbcff,#2c4f9e);
+  --liquid:cubic-bezier(.16,1,.3,1); --spring:cubic-bezier(.22,1.61,.36,1);
+  color-scheme: dark;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:hidden;min-height:100vh;}
+a{color:inherit;text-decoration:none;} ul{list-style:none;} img{max-width:100%;display:block;} button{font-family:inherit;cursor:pointer;background:none;border:none;color:inherit;}
+input,textarea,select{font-family:inherit;color:var(--text);}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px;}
+h1,h2,h3,h4{font-family:'Unbounded',sans-serif;letter-spacing:-.01em;line-height:1.12;}
+.mono{font-family:'JetBrains Mono',monospace;}
+
+.moon-field{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none;}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;}
+.blob-a{width:520px;height:520px;left:-120px;top:-80px;background:radial-gradient(circle at 30% 30%,var(--blue-500),transparent 70%);}
+.blob-b{width:480px;height:480px;right:-140px;top:120px;background:radial-gradient(circle at 60% 40%,var(--cyan),transparent 70%);}
+.blob-c{width:600px;height:600px;left:30%;bottom:-260px;background:radial-gradient(circle at 50% 50%,var(--blue-700),transparent 70%);}
+
+.glass{position:relative;background:linear-gradient(160deg,var(--surface-strong),var(--surface));border:1px solid var(--border);border-radius:22px;backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 30px 70px -30px rgba(var(--shadow-color),.6);}
+
+.btn{font-weight:700;font-size:14px;padding:11px 20px;border-radius:100px;border:none;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;transition:transform .4s var(--spring),box-shadow .4s var(--liquid),filter .3s var(--liquid);}
+.btn-primary{background:var(--grad-1);color:#0d1730;box-shadow:0 10px 30px -8px rgba(127,179,255,.55);}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 36px -10px rgba(127,179,255,.75);}
+.btn-ghost{background:var(--surface);color:var(--text);border:1px solid var(--border);}
+.btn-ghost:hover{transform:translateY(-2px);border-color:var(--blue-400);}
+.btn-sm{padding:8px 14px;font-size:12.5px;}
+.btn svg{width:15px;height:15px;}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none !important;}
+
+.top-badge{display:inline-flex;align-items:center;gap:9px;padding:8px 16px;border-radius:100px;font-size:12.5px;font-weight:700;color:var(--text-dim);}
+.top-badge::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--blue-500);box-shadow:0 0 12px 2px var(--blue-glow);}
+.preview-banner{display:flex;align-items:center;gap:12px;padding:14px 18px;border-radius:16px;background:linear-gradient(135deg,rgba(251,191,36,.14),rgba(251,191,36,.04));border:1px solid rgba(251,191,36,.3);color:#f4d38a;font-size:13px;font-weight:600;margin-bottom:26px;}
+.preview-banner svg{width:18px;height:18px;flex-shrink:0;color:#fbbf24;}
+
+.brand{display:flex;align-items:center;gap:10px;}
+.brand-mark{width:32px;height:32px;border-radius:10px;overflow:hidden;flex-shrink:0;background:var(--grad-1);display:flex;align-items:center;justify-content:center;}
+.brand-mark svg{width:16px;height:16px;color:#12203f;}
+.brand-name{font-family:'Unbounded',sans-serif;font-size:14.5px;font-weight:700;}
+.brand-name span{color:var(--blue-400);}
+
+.top-header{display:flex;align-items:center;justify-content:space-between;padding:18px 0;flex-wrap:wrap;gap:12px;}
+.beta-tag{font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:700;letter-spacing:.06em;padding:5px 11px;border-radius:100px;background:linear-gradient(135deg,var(--cyan),var(--blue-600));color:#08101f;}
+
+
+.coins-chip{display:flex;align-items:center;gap:9px;padding:9px 16px;border-radius:100px;font-weight:800;font-size:14px;}
+.coins-chip .coin-ico{width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#ffe08a,#f5b942);display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;}
+
+.shop-tabs{display:flex;gap:10px;overflow-x:auto;padding:4px 4px 24px;}
+.shop-tab{flex:0 0 auto;display:flex;align-items:center;gap:9px;padding:12px 20px;border-radius:100px;background:var(--surface);border:1px solid var(--border);font-weight:700;font-size:13px;color:var(--text-dim);white-space:nowrap;transition:all .3s;}
+.shop-tab.active{background:var(--grad-1);color:#12203f;border-color:transparent;}
+
+.shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px;}
+.shop-panel{display:none;}
+.shop-panel.active{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px;}
+.item-card{padding:20px;display:flex;flex-direction:column;gap:10px;transition:transform .35s var(--spring);}
+.item-card:hover{transform:translateY(-6px);}
+.item-art{height:110px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:44px;background:linear-gradient(150deg,rgba(127,179,255,.24),rgba(127,227,255,.06));border:1px solid rgba(127,179,255,.22);}
+.item-name{font-weight:700;font-size:14.5px;}
+.item-desc{font-size:12px;color:var(--text-faint);line-height:1.5;min-height:32px;}
+.item-foot{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:10px;border-top:1px solid var(--border-soft);}
+.item-price{display:flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:13px;color:#f5c94f;}
+.item-price .coin-ico{width:15px;height:15px;font-size:9px;}
+.item-rarity{position:absolute;top:14px;right:14px;font-size:9.5px;font-weight:700;padding:3px 9px;border-radius:100px;text-transform:uppercase;letter-spacing:.04em;}
+.item-card{position:relative;}
+.rarity-raro{background:rgba(127,179,255,.2);color:var(--blue-300);}
+.rarity-epico{background:rgba(180,127,255,.2);color:#c9a8ff;}
+.rarity-lendario{background:rgba(255,180,64,.2);color:#ffcf7a;}
+</style>
+</head>
+<body>
+
+<div class="moon-field"><div class="blob blob-a"></div><div class="blob blob-b"></div><div class="blob blob-c"></div></div>
+
+<div class="wrap" style="padding-bottom:60px;">
+  <div class="top-header">
+    <div class="brand">
+      <div class="brand-mark"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15 3a9 9 0 1 0 6 15.6A7 7 0 0 1 15 3Z"/></svg></div>
+      <div class="brand-name">Sashiro<span>Bot</span> · Loja</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <span class="beta-tag">Beta</span>
+      <a href="index.html" class="btn btn-ghost btn-sm">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 19 4 12l7-7M4 12h16"/></svg>
+        Voltar ao site
+      </a>
+    </div>
+  </div>
+
+  <div class="preview-banner">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+    Catálogo de exemplo — os preços e itens finais podem mudar, e as compras ainda não estão liberadas.
+  </div>
+
+  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-bottom:22px;">
+    <div>
+      <h2 style="font-size:22px;font-weight:800;margin-bottom:6px;">Loja de Itens</h2>
+      <p style="font-size:13.5px;color:var(--text-faint);">Troque N-Coins ganhas dentro do grupo por itens visuais para o seu perfil.</p>
+    </div>
+    <div class="coins-chip glass"><span class="coin-ico">$</span>2.450 N-Coins</div>
+  </div>
+
+  <div class="shop-tabs">
+    <button class="shop-tab active" data-panel="pets">🐾 Skins de Pets</button>
+    <button class="shop-tab" data-panel="molduras">🖼️ Molduras de Perfil</button>
+    <button class="shop-tab" data-panel="exclusivos">✨ Itens Exclusivos</button>
+  </div>
+
+  <div class="shop-panel active" id="panel-pets">
+    <div class="item-card glass"><span class="item-rarity rarity-raro">Raro</span><div class="item-art">🐶</div><div class="item-name">Pet Shiba Dourado</div><div class="item-desc">Variação dourada do Shiba clássico.</div><div class="item-foot"><span class="item-price"><span class="coin-ico">$</span>350</span><button class="btn btn-ghost btn-sm" disabled>Em breve</button></div></div>
+    <div class="item-card glass"><span class="item-rarity rarity-epico">Épico</span><div class="item-art">🐉</div><div class="item-name">Pet Dragão Filhote</div><div class="item-desc">Companheiro raro com efeito de fogo.</div><div class="item-foot"><span class="item-price"><span class="coin-ico">$</span>780</span><button class="btn btn-ghost btn-sm" disabled>Em breve</button></div></div>
+    <div class="item-card glass"><span class="item-rarity rarity-raro">Raro</span><div class="item-art">🐱</div><div class="item-name">Pet Gato Astronauta</div><div class="item-desc">Traje espacial exclusivo para gatos.</div><div class="item-foot"><span class="item-price"><span class="coin-ico">$</span>420</span><button class="btn btn-ghost btn-sm" disabled>Em breve</button></div></div>
+    <div class="item-card glass"><span class="item-rarity rarity-lendario">Lendário</span><div class="item-art">🦊</div><div class="item-name">Pet Raposa Celestial</div><div class="item-desc">Skin animada com brilho de estrelas.</div><div class="item-foot"><span class="item-price"><span class="coin-ico">$</span>1.500</span><button class="btn btn-ghost btn-sm" disabled>Em breve</button></div></div>
+  </div>
+
+  <div class="shop-panel" id="panel-molduras">
+    <div class="item-card glass"><span class="item-rarity rarity-raro">Raro</span><div class="item-art">🔵</div><div class="item-name">Moldura Aurora Azul</div><div class="item-desc">Borda animada nas cores do grupo.</div><div class="item-foot"><span class="item-price"><span class="coin-ico">$</span>300</span><button class="btn btn-ghost btn-sm" disabled>Em breve</button></div></div>
+    <div class="item-card glass"><span class="item-rarity rarity-epico">Épico</span><div class="item-art">🟣</div><div class="item-name">Moldura Nebulosa</div><div class="item-desc">Efeito de partículas roxas ao redor da foto.</div><div class="item-foot"><span class="item-price"><span class="coin-ico">$</span>650</span><button class="btn btn-ghost btn-sm" disabled>Em breve</button></div></div>
+    <div class="item-card glass"><span class="item-rarity rarity-lendario">Lendário</span><div class="item-art">🟡</div><div class="item-name">Moldura Coroa Dourada</div><div class="item-desc">Reservada pra quem está no topo do ranking.</div><div class="item-foot"><span class="item-price"><span class="coin-ico">$</span>1.200</span><button class="btn btn-ghost btn-sm" disabled>Em breve</button></div></div>
+  </div>
+
+  <div class="shop-panel" id="panel-exclusivos">
+    <div class="item-card glass"><span class="item-rarity rarity-epico">Épico</span><div class="item-art">🏷️</div><div class="item-name">Título "Lenda do Grupo"</div><div class="item-desc">Aparece ao lado do seu nome no ranking.</div><div class="item-foot"><span class="item-price"><span class="coin-ico">$</span>900</span><button class="btn btn-ghost btn-sm" disabled>Em breve</button></div></div>
+    <div class="item-card glass"><span class="item-rarity rarity-raro">Raro</span><div class="item-art">🎨</div><div class="item-name">Cor de Nome Personalizada</div><div class="item-desc">Escolha uma cor pro seu nome no menu.</div><div class="item-foot"><span class="item-price"><span class="coin-ico">$</span>500</span><button class="btn btn-ghost btn-sm" disabled>Em breve</button></div></div>
+    <div class="item-card glass"><span class="item-rarity rarity-lendario">Lendário</span><div class="item-art">🚀</div><div class="item-name">Boost de XP 2x (7 dias)</div><div class="item-desc">Dobra o XP ganho no RPG por uma semana.</div><div class="item-foot"><span class="item-price"><span class="coin-ico">$</span>1.100</span><button class="btn btn-ghost btn-sm" disabled>Em breve</button></div></div>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll('.shop-tab').forEach(tab=>{
+    tab.addEventListener('click', ()=>{
+      document.querySelectorAll('.shop-tab').forEach(t=>t.classList.remove('active'));
+      document.querySelectorAll('.shop-panel').forEach(p=>p.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById('panel-'+tab.dataset.panel).classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
