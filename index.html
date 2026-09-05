@@ -298,20 +298,16 @@ footer{padding:60px 0 30px;border-top:1px solid var(--border-soft);margin-top:40
   .btn-sm svg{margin:0;}
   body{padding-bottom:82px;}
   .bottom-nav{bottom:12px;}
-  .bn-item{padding:10px 12px;}
+  .bn-item{padding:9px 10px;gap:4px;}
+  .bn-item svg{width:17px;height:17px;}
 }
-/* Modo compacto da pílula: alternado via JS (não por breakpoint fixo),
-   porque a largura em que os 6 rótulos deixam de caber depende da
-   fonte carregada e varia entre janelas (ex: navegador ocupando só
-   metade da tela). Com esta classe, só o item ativo mostra o texto —
-   os demais ficam só com o ícone — então a pílula nunca mais precisa
-   rolar horizontalmente e cortar rótulos como "Recursos"/"Menus" na
-   borda.  */
-.bn-inner.bn-compact .bn-item:not(.active) .bn-label{display:none;}
-/* Salvaguarda para telas realmente minúsculas, caso o JS não rode a tempo. */
-@media (max-width:360px){
-  .bn-item:not(.active) .bn-label{display:none;}
-}
+/* A pílula sempre mostra o texto só do item ativo — os demais ficam
+   só com o ícone — em QUALQUER largura de tela (não depende de medir
+   a fonte carregada nem de um breakpoint específico). Isso garante
+   que a largura total da pílula nunca chegue perto de precisar
+   rolar/cortar rótulos como "Recursos"/"Menus"/"Comandos" na borda,
+   não importa a janela, o zoom ou o quão larga a fonte real fica. */
+.bn-item:not(.active) .bn-label{display:none;}
 /* Custo de blur reduzido em telas pequenas: evita travamentos no celular */
 @media (max-width:760px){
   :root{--glass-blur:13px;}
@@ -923,21 +919,6 @@ footer{padding:60px 0 30px;border-top:1px solid var(--border-soft);margin-top:40
   }
   bnItems.forEach(item=> item.addEventListener('click', ()=> setActiveNav(item.dataset.section)));
 
-  // Mede se os 6 rótulos cabem de verdade no espaço disponível (em vez
-  // de assumir um breakpoint fixo de largura, que não cobre todos os
-  // tamanhos de janela — ex: navegador ocupando metade da tela). Se não
-  // couber, ativa o modo compacto (só o item ativo mostra o texto).
-  function checkNavFit(){
-    bnInner.classList.remove('bn-compact');
-    // scrollWidth > clientWidth com uma pequena margem de segurança:
-    // os rótulos completos não cabem sem rolagem horizontal.
-    if (bnInner.scrollWidth > bnInner.clientWidth + 1){
-      bnInner.classList.add('bn-compact');
-    }
-    bnInner.scrollLeft = 0;
-    moveThumb(document.querySelector('.bn-item.active'));
-  }
-
   const navSpy = new IntersectionObserver((entries)=>{
     entries.forEach(en=>{ if(en.isIntersecting) setActiveNav(en.target.id); });
   }, {rootMargin:'-42% 0px -50% 0px', threshold:0});
@@ -964,16 +945,16 @@ footer{padding:60px 0 30px;border-top:1px solid var(--border-soft);margin-top:40
     [finalCta, siteFooter].filter(Boolean).forEach(el=> hideNavObserver.observe(el));
   }
 
-  window.addEventListener('resize', checkNavFit);
-  setTimeout(checkNavFit, 80);
+  window.addEventListener('resize', ()=> moveThumb(document.querySelector('.bn-item.active')));
+  setTimeout(()=> moveThumb(document.querySelector('.bn-item.active')), 80);
   // A fonte (Unbounded/Plus Jakarta Sans) carrega de forma assíncrona.
-  // Se ela terminar de carregar depois desses 80ms, a largura dos
-  // rótulos muda (e pode passar a não caber mais) — por isso
-  // reavaliamos o encaixe assim que as fontes estiverem prontas.
+  // Se ela terminar de carregar depois desses 80ms, a largura do
+  // rótulo ativo muda e a pílula calculada antes fica desalinhada —
+  // por isso recalculamos assim que as fontes estiverem prontas.
   if (document.fonts && document.fonts.ready){
-    document.fonts.ready.then(checkNavFit);
+    document.fonts.ready.then(()=> moveThumb(document.querySelector('.bn-item.active')));
   }
-  window.addEventListener('load', checkNavFit);
+  window.addEventListener('load', ()=> moveThumb(document.querySelector('.bn-item.active')));
 })();
 </script>
 
