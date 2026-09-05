@@ -60,14 +60,12 @@ h1 .grad{background:var(--grad-text);background-size:200% auto;-webkit-backgroun
 .status-pill .dot{width:8px;height:8px;border-radius:50%;background:var(--warn);box-shadow:0 0 10px var(--warn);animation:pulse-dot 1.6s ease infinite;}
 
 .load-block{margin-top:28px;max-width:340px;}
-.load-track{position:relative;width:100%;height:5px;border-radius:100px;background:var(--surface-strong);border:1px solid var(--border-soft);overflow:hidden;}
-.load-bar{position:absolute;top:0;bottom:0;width:38%;border-radius:100px;background:var(--grad-1);box-shadow:0 0 14px 1px rgba(127,179,255,.6);animation:pixel-load 1.6s cubic-bezier(.45,0,.55,1) infinite;}
-@keyframes pixel-load{
-  0%{left:-38%;}
-  55%{left:100%;}
-  100%{left:100%;}
-}
+.load-track{position:relative;width:100%;height:7px;border-radius:100px;background:var(--surface-strong);border:1px solid var(--border-soft);overflow:hidden;}
+.load-bar{position:absolute;top:0;bottom:0;left:0;width:0%;border-radius:100px;background:var(--grad-1);box-shadow:0 0 14px 1px rgba(127,179,255,.6);transition:width 1s linear;}
+.load-bar::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);width:60px;transform:translateX(-60px);animation:shine 1.8s ease-in-out infinite;}
+@keyframes shine{to{transform:translateX(340px);}}
 .load-meta{display:flex;align-items:center;justify-content:space-between;margin-top:12px;font-size:12.5px;color:var(--text-faint);}
+.load-meta .pct{font-family:'JetBrains Mono',monospace;color:var(--blue-300);font-weight:700;}
 .load-meta .eta{color:var(--text);font-weight:700;}
 .load-meta .eta .mono{color:var(--blue-300);}
 
@@ -110,10 +108,10 @@ h1 .grad{background:var(--grad-text);background-size:200% auto;-webkit-backgroun
     <div class="status-pill glass"><span class="dot"></span>Manutenção em andamento</div>
 
     <div class="load-block">
-      <div class="load-track"><span class="load-bar"></span></div>
+      <div class="load-track"><span class="load-bar" id="loadBar"></span></div>
       <div class="load-meta">
-        <span>Carregando atualizações…</span>
-        <span class="eta">Previsão: <span class="mono">11:30</span></span>
+        <span>Carregando atualizações… <span class="pct" id="loadPct">0%</span></span>
+        <span class="eta">Previsão: <span class="mono">11:00</span></span>
       </div>
     </div>
   </div>
@@ -155,6 +153,42 @@ h1 .grad{background:var(--grad-text);background-size:200% auto;-webkit-backgroun
     </div>
   </div>
 </div>
+
+<script>
+(function(){
+  // ===== Barra de progresso baseada no horário real =====
+  // Ajuste aqui o início e o fim previsto da manutenção.
+  const START_HOUR = 8,  START_MIN = 0;   // quando a manutenção começou
+  const END_HOUR   = 11, END_MIN   = 0;   // previsão de término (11:00)
+
+  const bar = document.getElementById('loadBar');
+  const pctEl = document.getElementById('loadPct');
+
+  function todayAt(h, m){
+    const d = new Date();
+    d.setHours(h, m, 0, 0);
+    return d;
+  }
+
+  function update(){
+    const now = new Date();
+    const start = todayAt(START_HOUR, START_MIN);
+    const end = todayAt(END_HOUR, END_MIN);
+
+    let pct;
+    if (now <= start) pct = 0;
+    else if (now >= end) pct = 100;
+    else pct = ((now - start) / (end - start)) * 100;
+
+    pct = Math.max(0, Math.min(100, pct));
+    bar.style.width = pct.toFixed(1) + '%';
+    pctEl.textContent = Math.round(pct) + '%';
+  }
+
+  update();
+  setInterval(update, 1000);
+})();
+</script>
 
 </body>
 </html>
