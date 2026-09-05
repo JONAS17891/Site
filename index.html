@@ -309,24 +309,29 @@ footer{padding:60px 0 30px;border-top:1px solid var(--border-soft);margin-top:40
 .foot-bottom .made{display:flex;align-items:center;gap:6px;}
 
 /* ===== BOTTOM LIQUID GLASS NAV =====
-   Design à prova de estouro: os itens inativos têm largura FIXA em
-   pixels (não dependem de fonte/texto carregando, então nunca variam),
-   e o rótulo do item ativo tem um teto rígido de largura com
-   reticências. Com isso, a largura total da pílula é uma conta fixa
-   e previsível — nunca precisa rolar nem cortar texto na borda,
-   em nenhuma tela, fonte ou zoom. */
+   Itens inativos com largura fixa em pixels, e o rótulo do item ativo
+   com teto rígido de largura + reticências — a largura total da
+   pílula é previsível e nunca precisa rolar nem cortar texto. */
 .bottom-nav{position:fixed;left:0;right:0;bottom:16px;z-index:920;display:flex;justify-content:center;pointer-events:none;padding:0 14px;transition:transform .5s var(--liquid),opacity .4s var(--liquid);}
 .bottom-nav.bn-hidden{transform:translateY(140%);opacity:0;}
-.bn-inner{position:relative;display:flex;align-items:center;gap:2px;padding:6px;border-radius:100px;pointer-events:auto;max-width:96vw;overflow-x:auto;scrollbar-width:none;background:rgba(8,14,28,.55);backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);}
+.bn-inner{position:relative;display:flex;align-items:center;gap:2px;padding:6px;border-radius:100px;pointer-events:auto;max-width:96vw;overflow-x:auto;scrollbar-width:none;background:rgba(8,14,28,.55);backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);touch-action:pan-y;}
 html[data-theme="light"] .bn-inner{background:rgba(255,255,255,.6);}
 .bn-inner::-webkit-scrollbar{display:none;}
-.bn-thumb{position:absolute;top:6px;bottom:6px;left:6px;width:52px;border-radius:100px;background:linear-gradient(160deg,var(--surface-stronger),var(--surface-strong));border:1px solid var(--border);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 10px 22px -10px rgba(var(--shadow-color),.75);transition:transform .32s cubic-bezier(.3,0,.2,1),width .32s cubic-bezier(.3,0,.2,1);z-index:1;}
+.bn-inner.dragging{cursor:grabbing;}
+
+/* Pílula líquida: gradiente azul → roxo com glow, estilo iOS 26 */
+.bn-thumb{position:absolute;top:6px;bottom:6px;left:6px;width:52px;border-radius:100px;
+  background:linear-gradient(180deg,#cfe6ff 0%,#8fb0ff 35%,#8b5cf6 70%,#c084fc 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 0 18px 2px rgba(140,120,255,.55),0 10px 22px -10px rgba(var(--shadow-color),.75);
+  transition:transform .28s cubic-bezier(.3,0,.2,1),width .28s cubic-bezier(.3,0,.2,1),box-shadow .3s ease;
+  z-index:1;filter:saturate(1.15);}
+.bn-thumb.dragging{transition:transform .06s linear,width .18s ease;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 0 26px 4px rgba(140,120,255,.75),0 10px 26px -8px rgba(var(--shadow-color),.85);}
+
 .bn-item{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:5px;border-radius:100px;font-size:12px;font-weight:700;color:var(--nav-icon-idle);flex-shrink:0;transition:color .32s cubic-bezier(.3,0,.2,1);
-  /* item inativo: quadrado fixo de 34px, só o ícone */
-  width:34px;height:34px;padding:0;}
-.bn-item svg{width:18px;height:18px;flex-shrink:0;transition:transform .45s var(--spring);}
+  width:34px;height:34px;padding:0;user-select:none;-webkit-user-select:none;}
+.bn-item svg{width:18px;height:18px;flex-shrink:0;transition:transform .45s var(--spring);pointer-events:none;}
 .bn-item .bn-label{display:none;white-space:nowrap;opacity:.6;transition:opacity .35s var(--liquid);
-  max-width:88px;overflow:hidden;text-overflow:ellipsis;}
+  max-width:88px;overflow:hidden;text-overflow:ellipsis;pointer-events:none;}
 .bn-item.active{color:var(--text);width:auto;height:auto;padding:11px 14px 11px 12px;}
 .bn-item.active svg{transform:translateY(-1px) scale(1.08);}
 .bn-item.active .bn-label{display:inline-block;opacity:1;}
@@ -628,7 +633,7 @@ html[data-theme="light"] .bn-inner{background:rgba(255,255,255,.6);}
   </div>
 </footer>
 
-<!-- ===== NAVEGAÇÃO INFERIOR (liquid glass, flutuante) ===== -->
+<!-- ===== NAVEGAÇÃO INFERIOR (liquid glass, flutuante, com arrastar-e-segurar) ===== -->
 <nav class="bottom-nav" id="bottomNav" aria-label="Navegação de seções">
   <div class="bn-inner glass" id="bnInner">
     <span class="bn-thumb" id="bnThumb"></span>
@@ -674,9 +679,6 @@ html[data-theme="light"] .bn-inner{background:rgba(255,255,255,.6);}
     localStorage.setItem('sashiro-theme', next);
   });
 
-  // Interações "caras" (rastreio de cursor, tilt 3D) só em dispositivos com
-  // mouse de verdade — em touch elas só custavam desempenho sem ajudar em nada,
-  // que era uma das causas de travamento no celular.
   const finePointer = window.matchMedia('(pointer:fine)').matches;
 
   if (finePointer){
@@ -696,7 +698,6 @@ html[data-theme="light"] .bn-inner{background:rgba(255,255,255,.6);}
     });
   }
 
-  // ===== Ripple líquido nos botões =====
   document.querySelectorAll('.btn').forEach(btn=>{
     btn.addEventListener('click', (e)=>{
       if (btn.hasAttribute('disabled')) return;
@@ -737,11 +738,9 @@ html[data-theme="light"] .bn-inner{background:rgba(255,255,255,.6);}
     document.querySelectorAll('.faq-item.open').forEach(o=> o.querySelector('.faq-a').style.maxHeight = o.querySelector('.faq-a').scrollHeight+'px');
   });
 
-  // ===== WhatsApp number (troque pelo número real do Sashiro) =====
   const whatsNumber = '5511962201934';
   function fmt(v){ return 'R$ ' + Number(v).toFixed(2).replace('.', ','); }
 
-  // ===== chat mock =====
   const chatBody = document.getElementById('chatBody');
   const sequence = [
     {who:'me', text:'/tiktok https://tiktok.com/@user/video'},
@@ -764,7 +763,6 @@ html[data-theme="light"] .bn-inner{background:rgba(255,255,255,.6);}
   }
   setTimeout(runChat,700);
 
-  // ===== MENUS DATA (igual antes) =====
   const MENUS = [
     { id:'jogos', icon:'🎮', label:'Jogos', title:'Menu Jogos', desc:'Desafios clássicos pra jogar dentro do grupo.', groups:[
       {name:'Jogos', cmds:['jogodavelha @usuario','dama @usuario','forca','cacapalavras','adivinhe','quiz','Akinator','mines','ppt (pedra/papel/tesoura)']},
@@ -865,7 +863,6 @@ html[data-theme="light"] .bn-inner{background:rgba(255,255,255,.6);}
     panelsEl.appendChild(panel);
   });
 
-  // ===== PLANOS (Base x VIP) =====
   const PLANS = [
     {
       id:'base', vip:false, badge:'Plano Base', title:'Sashiro Base',
@@ -975,12 +972,13 @@ html[data-theme="light"] .bn-inner{background:rgba(255,255,255,.6);}
     updateSummary();
   });
 
-  // botões genéricos de WhatsApp (CTA final + rodapé)
   const genericMsg = encodeURIComponent('Olá! Quero saber mais sobre os planos do Sashiro Bot.');
   const genericLink = `https://wa.me/${whatsNumber}?text=${genericMsg}`;
   ['whatsCtaGeneric','whatsCtaFooter'].forEach(id=>{ const el=document.getElementById(id); if(el) el.href=genericLink; });
 
-  // ===== NAVEGAÇÃO INFERIOR: pílula liquid glass que desliza para a seção ativa =====
+  // ===== NAVEGAÇÃO INFERIOR: pílula liquid glass que segue o clique/scroll,
+  // OU que pode ser arrastada e segurada, deslizando entre as seções
+  // (estilo iOS 26 / liquid glass) =====
   const bnInner = document.getElementById('bnInner');
   const bnThumb = document.getElementById('bnThumb');
   const bottomNav = document.getElementById('bottomNav');
@@ -989,6 +987,8 @@ html[data-theme="light"] .bn-inner{background:rgba(255,255,255,.6);}
   const sectionEls = sectionIds.map(id=>document.getElementById(id)).filter(Boolean);
 
   let currentActiveId = 'recursos';
+  let isDragging = false;
+  let suppressSpy = false; // enquanto arrasta, ignora o IntersectionObserver
 
   function moveThumb(target){
     if(!target) return;
@@ -997,45 +997,95 @@ html[data-theme="light"] .bn-inner{background:rgba(255,255,255,.6);}
     bnThumb.style.width = r.width+'px';
     bnThumb.style.transform = `translateX(${r.left - ir.left - 6}px)`;
   }
-  function setActiveNav(id){
-    // Evita reprocessar e reiniciar a animação quando a aba já é a
-    // ativa — isso era o que fazia a pílula "travar" atrás do rótulo
-    // em destaque durante o scroll da página.
-    if(id === currentActiveId) return;
-    currentActiveId = id;
 
+  function setActiveNav(id, {scroll=true}={}){
+    if(id === currentActiveId && !isDragging) return;
+    currentActiveId = id;
     let target = null;
     bnItems.forEach(item=>{
       const isMatch = item.dataset.section===id;
       item.classList.toggle('active', isMatch);
       if(isMatch) target = item;
     });
-    // Sem scrollIntoView aqui de propósito: a pílula nunca precisa
-    // rolar horizontalmente (os itens inativos têm largura fixa e
-    // sempre cabem), e chamar scrollIntoView num elemento dentro de
-    // um ancestral position:fixed é conhecido por, em alguns
-    // navegadores, rolar a PÁGINA inteira por engano bem no momento
-    // do clique — era isso que causava o bug visual ao trocar de aba.
     if(target) moveThumb(target);
+    if(scroll && target){
+      const el = document.getElementById(id);
+      if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+    }
   }
-  bnItems.forEach(item=> item.addEventListener('click', ()=> setActiveNav(item.dataset.section)));
+
+  // clique/toque simples continua funcionando normalmente
+  bnItems.forEach(item=> item.addEventListener('click', (e)=>{
+    e.preventDefault();
+    setActiveNav(item.dataset.section, {scroll:true});
+  }));
+
+  // ===== Arrastar e segurar (liquid drag) =====
+  function itemAtPoint(x){
+    let closest = null, closestDist = Infinity;
+    bnItems.forEach(item=>{
+      const r = item.getBoundingClientRect();
+      const cx = r.left + r.width/2;
+      const dist = Math.abs(x - cx);
+      if(dist < closestDist){ closestDist = dist; closest = item; }
+    });
+    return closest;
+  }
+
+  let dragMoved = false;
+  let startX = 0;
+
+  bnInner.addEventListener('pointerdown', (e)=>{
+    isDragging = true;
+    dragMoved = false;
+    startX = e.clientX;
+    suppressSpy = true;
+    bnInner.classList.add('dragging');
+    bnThumb.classList.add('dragging');
+    bnInner.setPointerCapture(e.pointerId);
+  });
+
+  bnInner.addEventListener('pointermove', (e)=>{
+    if(!isDragging) return;
+    if(Math.abs(e.clientX - startX) > 4) dragMoved = true;
+    if(!dragMoved) return;
+
+    const ir = bnInner.getBoundingClientRect();
+    const item = itemAtPoint(e.clientX);
+    if(item){
+      const r = item.getBoundingClientRect();
+      bnThumb.style.width = r.width+'px';
+      bnThumb.style.transform = `translateX(${r.left - ir.left - 6}px)`;
+      if(item.dataset.section !== currentActiveId){
+        bnItems.forEach(i=>i.classList.toggle('active', i===item));
+        currentActiveId = item.dataset.section;
+      }
+    }
+  });
+
+  function endDrag(e){
+    if(!isDragging) return;
+    isDragging = false;
+    bnInner.classList.remove('dragging');
+    bnThumb.classList.remove('dragging');
+
+    if(dragMoved){
+      const item = itemAtPoint(e.clientX);
+      if(item) setActiveNav(item.dataset.section, {scroll:true});
+    }
+    setTimeout(()=>{ suppressSpy = false; }, 500);
+  }
+  bnInner.addEventListener('pointerup', endDrag);
+  bnInner.addEventListener('pointercancel', endDrag);
 
   const navSpy = new IntersectionObserver((entries)=>{
-    entries.forEach(en=>{ if(en.isIntersecting) setActiveNav(en.target.id); });
+    if(suppressSpy) return;
+    entries.forEach(en=>{ if(en.isIntersecting) setActiveNav(en.target.id, {scroll:false}); });
   }, {rootMargin:'-42% 0px -50% 0px', threshold:0});
   sectionEls.forEach(s=> navSpy.observe(s));
 
-  // O scrollIntoView() acima é assíncrono/animado, mas a pílula (thumb)
-  // media a posição do alvo uma única vez, logo em seguida — antes do
-  // scroll terminar. Isso fazia a pílula "sobrar" numa posição errada,
-  // sobrepondo o rótulo vizinho enquanto o scroll ainda acontecia.
-  // Reacompanhar a posição a cada evento de scroll do próprio pill
-  // mantém a pílula sempre alinhada ao item ativo.
   bnInner.addEventListener('scroll', ()=> moveThumb(document.querySelector('.bn-item.active')), {passive:true});
 
-  // Esconde a navbar flutuante perto do CTA final / rodapé, para que
-  // ela não fique sobreposta ao botão "Falar no WhatsApp" e ao texto
-  // da última seção.
   const finalCta = document.getElementById('finalCta');
   const siteFooter = document.getElementById('siteFooter');
   if (bottomNav && (finalCta || siteFooter)) {
@@ -1048,10 +1098,6 @@ html[data-theme="light"] .bn-inner{background:rgba(255,255,255,.6);}
 
   window.addEventListener('resize', ()=> moveThumb(document.querySelector('.bn-item.active')));
   setTimeout(()=> moveThumb(document.querySelector('.bn-item.active')), 80);
-  // A fonte (Unbounded/Plus Jakarta Sans) carrega de forma assíncrona.
-  // Se ela terminar de carregar depois desses 80ms, a largura do
-  // rótulo ativo muda e a pílula calculada antes fica desalinhada —
-  // por isso recalculamos assim que as fontes estiverem prontas.
   if (document.fonts && document.fonts.ready){
     document.fonts.ready.then(()=> moveThumb(document.querySelector('.bn-item.active')));
   }
@@ -1059,9 +1105,6 @@ html[data-theme="light"] .bn-inner{background:rgba(255,255,255,.6);}
 })();
 </script>
 
-<!-- Sincroniza o chip da conta no menu (o login em si acontece em login.html)
-     e alimenta a seção de Avaliações (Firestore: leitura ao vivo + escrita
-     só permitida a quem estiver logado com Google). -->
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
   import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
@@ -1096,7 +1139,6 @@ html[data-theme="light"] .bn-inner{background:rgba(255,255,255,.6);}
     }
   });
 
-  // ===== AVALIAÇÕES (Google login + Firestore) =====
   const revLoggedIn = document.getElementById('reviewFormLoggedIn');
   const revLoggedOut = document.getElementById('reviewFormLoggedOut');
   const revSignInBtn = document.getElementById('revSignInBtn');
@@ -1153,8 +1195,6 @@ html[data-theme="light"] .bn-inner{background:rgba(255,255,255,.6);}
     revSubmitBtn.disabled = true;
     revStatus.textContent = 'Publicando…';
     try {
-      // O documento usa o UID do usuário como ID: cada pessoa tem sempre
-      // uma única avaliação, e reenviar apenas atualiza a existente.
       await setDoc(doc(db, 'reviews', currentUser.uid), {
         name: currentUser.displayName || 'Usuário',
         photo: currentUser.photoURL || '',
@@ -1184,8 +1224,6 @@ html[data-theme="light"] .bn-inner{background:rgba(255,255,255,.6);}
 
   if (reviewsList) {
     const reviewsQuery = query(collection(db, 'reviews'), orderBy('createdAt', 'desc'));
-    // onSnapshot mantém a lista sempre sincronizada: assim que alguém
-    // publica uma avaliação, ela aparece pra todo mundo sem recarregar a página.
     onSnapshot(reviewsQuery, (snap) => {
       if (snap.empty) {
         reviewsList.innerHTML = '<div class="reviews-empty glass">Ainda não há avaliações. Seja a primeira pessoa a avaliar!</div>';
