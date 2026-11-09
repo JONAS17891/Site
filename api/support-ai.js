@@ -16,7 +16,7 @@ if (!admin.apps.length) {
 const db = admin.firestore();
 const FV = admin.firestore.FieldValue;
 
-const MODEL = process.env.GROQ_MODEL || 'llama-3.1-8b-instant';
+const MODEL = process.env.GROQ_MODEL || 'openai/gpt-oss-20b';
 const MAX_AI_REPLIES = 6;      // depois disso, transfere para humano automaticamente
 const MIN_TYPING_MS = 1600;    // tempo mínimo "digitando..." para parecer natural
 const sleep = ms => new Promise(r => setTimeout(r, ms));
