@@ -1200,7 +1200,7 @@ html[data-theme="light"] .bn-inner{background:rgba(255,255,255,.6);}
 
   const plansGrid = document.getElementById('plansGrid');
 
-  PLANS.forEach(plan=>{
+  function renderPlans(list){ plansGrid.innerHTML=''; list.forEach(plan=>{
     const card = document.createElement('div');
     card.className = 'plan-card glass reveal' + (plan.vip ? ' vip' : '');
 
@@ -1277,6 +1277,9 @@ html[data-theme="light"] .bn-inner{background:rgba(255,255,255,.6);}
     }));
     updateSummary();
   });
+  }
+  window.renderPlans = renderPlans;
+  renderPlans(PLANS);
 
   // botões genéricos de WhatsApp (CTA final + rodapé) — o texto/valor é
   // definido dentro de applyBrand(), que já roda no carregamento.
@@ -1523,5 +1526,6 @@ html[data-theme="light"] .bn-inner{background:rgba(255,255,255,.6);}
   }
 </script>
 
+<script type="module" src="site-extras.js"></script>
 </body>
 </html>
