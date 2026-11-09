@@ -4,7 +4,7 @@ service cloud.firestore {
 
     // Troque pelo UID do seu usuário admin (Authentication > Users > "UID do usuário")
     function isAdmin() {
-      return request.auth != null && request.auth.uid == "COLE_SEU_UID_AQUI";
+      return request.auth != null && request.auth.uid == "hkwwCZqku0co3L3zs0yLenKOaSf2";
     }
 
     // Avisos / updates: todos leem, só o admin escreve
