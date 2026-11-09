@@ -493,6 +493,14 @@ textarea.tk-in{resize:none;min-height:46px;max-height:130px}
 .tk-gate{margin:auto;text-align:center;padding:40px 24px;max-width:380px}
 .tk-gate p{color:var(--text-dim);margin-bottom:18px;line-height:1.6}
 .tk-back{display:none}
+.tk-m.ai{align-self:flex-start;background:var(--surface-strong);border:1px solid var(--border);border-bottom-left-radius:6px}
+.tk-m.ai b{display:block;font-size:11.5px;color:var(--cyan);margin-bottom:3px}
+.tk-sys{align-self:center;font-size:11.5px;color:var(--text-faint);padding:4px 12px;border-radius:99px;border:1px dashed var(--border);text-align:center}
+.tk-typwrap{display:flex;flex-direction:column;margin-top:12px}
+.tk-typing{align-self:flex-start;display:inline-flex;gap:4px;align-items:center;padding:13px 16px;border-radius:18px;border-bottom-left-radius:6px;background:var(--surface-strong);border:1px solid var(--border);animation:tkIn .4s var(--liquid) both}
+.tk-typing span{width:7px;height:7px;border-radius:50%;background:var(--text-faint);animation:tkDot 1.1s ease infinite}
+.tk-typing span:nth-child(2){animation-delay:.15s}.tk-typing span:nth-child(3){animation-delay:.3s}
+@keyframes tkDot{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-5px);opacity:1}}
 @media(max-width:860px){
   #tkView{padding:12px}
   .tk-shell{grid-template-columns:1fr}
@@ -1693,7 +1701,7 @@ textarea.tk-in{resize:none;min-height:46px;max-height:130px}
           const now = serverTimestamp();
           const ref = await addDoc(collection(db, 'tickets'), { uid: user.uid, name: user.displayName || 'Usuário', email: user.email || '', photo: user.photoURL || '', subject: sub, category: cat, status: 'aberto', lastText: txt.slice(0, 140), lastFrom: 'user', unreadAdmin: true, unreadUser: false, createdAt: now, updatedAt: now });
           await addDoc(collection(db, 'tickets', ref.id, 'messages'), { from: 'user', name: user.displayName || 'Usuário', text: txt, createdAt: now });
-          openTicket(ref.id);
+          openTicket(ref.id); askAI(ref.id);
         } catch (e) { console.error(e); st.textContent = 'Não deu pra enviar agora. Tente de novo.'; $('#nfSend').disabled = false; }
       };
     }
@@ -1705,7 +1713,7 @@ textarea.tk-in{resize:none;min-height:46px;max-height:130px}
     document.querySelectorAll('.tk-item').forEach(x => x.classList.toggle('on', x.dataset.id === id));
     const t0 = tickets.find(t => t.id === id); if (t0?.unreadUser) updateDoc(doc(db, 'tickets', id), { unreadUser: false }).catch(() => {});
     thread.innerHTML = `<div class="tk-ph"><button class="btn btn-ghost btn-sm tk-back" id="tkBk" type="button">Voltar</button><b id="tkTitle"></b><span style="display:flex;gap:8px"><button class="btn btn-ghost btn-sm" id="tkCloseT" type="button"></button></span></div>
-      <div class="tk-scroll" id="tkMsgs"><div class="tk-msgs"></div></div>
+      <div class="tk-scroll" id="tkMsgs"><div class="tk-msgs"></div><div class="tk-typwrap" id="tkTyp"></div></div>
       <div class="tk-foot" id="tkFoot"><textarea class="tk-in" id="tkTxt" maxlength="1000" rows="1" placeholder="Escreva uma resposta…"></textarea><button class="btn btn-primary" id="tkSend" type="button">Enviar</button></div>`;
     $('#tkBk').onclick = () => { selId = null; unsubM && unsubM(); render(); };
     $('#tkSend').onclick = send;
@@ -1716,17 +1724,42 @@ textarea.tk-in{resize:none;min-height:46px;max-height:130px}
     };
     unsubM = onSnapshot(query(collection(db, 'tickets', id, 'messages'), orderBy('createdAt', 'asc')), snap => {
       const box = $('#tkMsgs .tk-msgs'); if (!box) return;
-      box.innerHTML = snap.docs.map(d => { const m = d.data(), u = m.from === 'user';
-        return `<div class="tk-m ${u ? 'u' : 'a'}">${u ? '' : '<b>Suporte Sashiro</b>'}${esc(m.text)}<small>${fd(m.createdAt)}</small></div>`; }).join('');
+      box.innerHTML = snap.docs.map(d => { const m = d.data();
+        if (m.from === 'system') return `<div class="tk-sys">${esc(m.text)}</div>`;
+        if (m.from === 'user') return `<div class="tk-m u">${esc(m.text)}<small>${fd(m.createdAt)}</small></div>`;
+        if (m.from === 'ai') return `<div class="tk-m ai"><b>Sashiro IA · assistente virtual</b>${esc(m.text)}<small>${fd(m.createdAt)}</small></div>`;
+        return `<div class="tk-m a"><b>Suporte Sashiro</b>${esc(m.text)}<small>${fd(m.createdAt)}</small></div>`; }).join('');
       const sc = $('#tkMsgs'); sc.scrollTop = sc.scrollHeight; head();
     }, err => console.error(err));
     head();
   }
+  /* ----- IA de suporte + bolinhas de digitando ----- */
+  const aiBusy = new Set();
+  async function askAI(id) {
+    aiBusy.add(id); typing();
+    try {
+      const tk = await auth.currentUser.getIdToken();
+      await fetch('/api/support-ai', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tk }, body: JSON.stringify({ ticketId: id }) });
+    } catch (e) { console.error('IA:', e); }
+    aiBusy.delete(id); typing();
+  }
+  function typing() {
+    const box = $('#tkTyp'); if (!box) return;
+    const t = tickets.find(x => x.id === selId);
+    const ms = v => v?.toMillis ? v.toMillis() : 0;
+    const on = aiBusy.has(selId) || (t && ((t.aiTyping && Date.now() - ms(t.aiTypingAt) < 45000) || (t.adminTypingAt && Date.now() - ms(t.adminTypingAt) < 5000)));
+    const has = !!box.firstChild;
+    if (on && !has) { box.innerHTML = '<div class="tk-typing"><span></span><span></span><span></span></div>'; const sc = $('#tkMsgs'); sc.scrollTop = sc.scrollHeight; }
+    else if (!on && has) box.innerHTML = '';
+  }
+  setInterval(typing, 1000);
+
   function head() {
     const t = tickets.find(x => x.id === selId); if (!t || !$('#tkTitle')) return;
     $('#tkTitle').textContent = t.subject;
     $('#tkCloseT').textContent = t.status === 'fechado' ? 'Reabrir' : 'Encerrar';
     $('#tkFoot').style.display = t.status === 'fechado' ? 'none' : '';
+    typing();
   }
   async function send() {
     const el = $('#tkTxt'), txt = el.value.trim(); if (!txt || !selId) return;
@@ -1737,6 +1770,8 @@ textarea.tk-in{resize:none;min-height:46px;max-height:130px}
       await updateDoc(doc(db, 'tickets', selId), { status: 'aberto', lastText: txt.slice(0, 140), lastFrom: 'user', unreadAdmin: true, updatedAt: now });
     } catch (e) { console.error(e); el.value = txt; }
     $('#tkSend').disabled = false; el.focus();
+    const cur = tickets.find(x => x.id === selId);
+    if (!cur || !cur.handoff) askAI(selId);
   }
 </script>
 
