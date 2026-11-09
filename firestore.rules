@@ -1,0 +1,49 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Troque pelo UID do seu usuário admin (Authentication > Users > "UID do usuário")
+    function isAdmin() {
+      return request.auth != null && request.auth.uid == "COLE_SEU_UID_AQUI";
+    }
+
+    // Avisos / updates: todos leem, só o admin escreve
+    match /updates/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Planos e preços: todos leem, só o admin escreve
+    match /config/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Avaliações: cada pessoa só escreve a própria (id = uid); admin pode apagar/editar tudo
+    match /reviews/{uid} {
+      allow read: if true;
+      allow create, update: if request.auth != null
+        && request.auth.uid == uid
+        && request.resource.data.rating is int
+        && request.resource.data.rating >= 1
+        && request.resource.data.rating <= 5
+        && request.resource.data.text is string
+        && request.resource.data.text.size() <= 400;
+      allow update, delete: if isAdmin();
+    }
+
+    // Contas: o usuário NÃO consegue mexer no plano; só o admin
+    match /users/{uid} {
+      allow read: if isAdmin() || (request.auth != null && request.auth.uid == uid);
+      allow create: if request.auth != null
+        && request.auth.uid == uid
+        && !('plan' in request.resource.data)
+        && !('planExpires' in request.resource.data);
+      allow update: if isAdmin()
+        || (request.auth != null && request.auth.uid == uid
+            && request.resource.data.diff(resource.data).affectedKeys()
+               .hasOnly(['name', 'email', 'photo', 'createdAt', 'lastLogin']));
+      allow delete: if isAdmin();
+    }
+  }
+}
