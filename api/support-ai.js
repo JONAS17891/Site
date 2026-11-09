@@ -1,4 +1,3 @@
-
 // Responde chamados de suporte com Groq e transfere para o humano quando necessário.
 //
 // Variáveis de ambiente na Vercel (Settings > Environment Variables):
@@ -16,7 +15,8 @@ if (!admin.apps.length) {
 const db = admin.firestore();
 const FV = admin.firestore.FieldValue;
 
-const MODEL = process.env.GROQ_MODEL || 'openai/gpt-oss-20b';
+const MODEL = (process.env.GROQ_MODEL || 'llama-3.3-70b-versatile').trim().replace(/^["']|["']$/g, '');
+const GROQ_KEY = (process.env.GROQ_API_KEY || '').trim().replace(/^["']|["']$/g, '');
 const MAX_AI_REPLIES = 6;      // depois disso, transfere para humano automaticamente
 const MIN_TYPING_MS = 1600;    // tempo mínimo "digitando..." para parecer natural
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -111,11 +111,14 @@ module.exports = async (req, res) => {
     const r = await fetch('https://api.groq.com/openai/v1/chat/completions', {
       method: 'POST',
       signal: ctrl.signal,
-      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + process.env.GROQ_API_KEY },
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + GROQ_KEY },
       body: JSON.stringify({ model: MODEL, messages: chat, temperature: 0.3, max_tokens: 400, response_format: { type: 'json_object' } })
     });
     clearTimeout(to);
-    if (!r.ok) throw new Error('groq ' + r.status);
+    if (!r.ok) {
+      const body = await r.text().catch(() => '');
+      throw new Error(`groq ${r.status} | modelo="${MODEL}" | key=${GROQ_KEY ? GROQ_KEY.slice(0, 4) + '…(' + GROQ_KEY.length + ' chars)' : 'VAZIA'} | ${body.slice(0, 400)}`);
+    }
     const data = await r.json();
     const out = JSON.parse(data.choices[0].message.content);
     reply = String(out.reply || '').trim().slice(0, 900);
