@@ -447,6 +447,60 @@ html[data-theme="light"] .bn-inner{background:rgba(255,255,255,.6);}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;}}
 :focus-visible{outline:2px solid var(--blue-400);outline-offset:3px;border-radius:6px;}
 </style>
+<style>
+/* ===== SUPORTE (tickets) — área separada em tela cheia ===== */
+.tk-btn{position:relative}
+.tk-badge{position:absolute;top:-3px;right:-3px;min-width:16px;height:16px;padding:0 4px;border-radius:99px;background:#ef4444;color:#fff;font-size:10px;font-weight:800;display:none;align-items:center;justify-content:center}
+.tk-badge.on{display:flex}
+.foot-col .tk-link{display:block;font-size:14px;color:var(--text-dim);margin-bottom:11px;background:none;border:0;padding:0;text-align:left;font-family:inherit;transition:color .25s ease}
+.foot-col .tk-link:hover{color:var(--blue-300)}
+#tkView{position:fixed;inset:0;z-index:1100;background:var(--bg);opacity:0;visibility:hidden;transform:translateY(24px) scale(.985);transition:opacity .45s var(--liquid),transform .55s var(--liquid),visibility 0s .55s;display:flex;flex-direction:column;padding:18px}
+#tkView.open{opacity:1;visibility:visible;transform:none;transition:opacity .45s var(--liquid),transform .55s var(--liquid)}
+html.tk-lock,html.tk-lock body{overflow:hidden}
+.tk-top{display:flex;align-items:center;justify-content:space-between;gap:14px;max-width:1180px;width:100%;margin:0 auto 16px}
+.tk-top h2{font-family:'Unbounded',sans-serif;font-size:clamp(18px,2.6vw,26px);font-weight:700;margin-top:4px}
+.tk-shell{flex:1;min-height:0;max-width:1180px;width:100%;margin:0 auto;display:grid;grid-template-columns:340px 1fr;gap:16px}
+.tk-panel{display:flex;flex-direction:column;min-height:0;padding:0;border-radius:22px}
+.tk-ph{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 18px;border-bottom:1px solid var(--border-soft)}
+.tk-ph b{font-size:14px}
+.tk-scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:10px}
+.tk-item{display:block;width:100%;text-align:left;background:none;border:1px solid transparent;border-radius:16px;padding:12px 14px;margin-bottom:6px;color:var(--text);font-family:inherit;transition:background .3s var(--liquid),border-color .3s var(--liquid),transform .4s var(--spring)}
+.tk-item:hover{background:var(--surface);transform:translateX(3px)}
+.tk-item.on{background:var(--surface-strong);border-color:var(--border)}
+.tk-item b{display:flex;align-items:center;gap:8px;font-size:13.5px;line-height:1.35}
+.tk-item small{display:block;color:var(--text-faint);font-size:12px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tk-dot{width:8px;height:8px;border-radius:50%;background:var(--blue-500);box-shadow:0 0 10px var(--blue-glow);flex:none}
+.tk-st{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;padding:2px 9px;border-radius:99px;border:1px solid var(--border);color:var(--text-dim);margin-left:auto;flex:none}
+.tk-st.respondido{color:var(--success);border-color:rgba(61,220,151,.4)}
+.tk-st.fechado{color:var(--text-faint)}
+.tk-empty{color:var(--text-faint);text-align:center;padding:40px 22px;font-size:13.5px;line-height:1.6}
+.tk-msgs{display:flex;flex-direction:column;gap:12px}
+.tk-m{max-width:78%;padding:11px 15px;border-radius:18px;font-size:14px;line-height:1.55;white-space:pre-wrap;word-break:break-word;animation:tkIn .5s var(--liquid) both}
+.tk-m small{display:block;font-size:11px;opacity:.65;margin-top:5px}
+.tk-m.u{align-self:flex-end;background:linear-gradient(160deg,var(--blue-600),var(--blue-700));color:#fff;border-bottom-right-radius:6px}
+.tk-m.a{align-self:flex-start;background:var(--surface-strong);border:1px solid var(--border);border-bottom-left-radius:6px}
+.tk-m.a b{display:block;font-size:11.5px;color:var(--blue-300);margin-bottom:3px}
+@keyframes tkIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.tk-foot{padding:14px;border-top:1px solid var(--border-soft);display:flex;gap:10px;align-items:flex-end}
+.tk-in{width:100%;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:11px 14px;font:inherit;font-size:13.5px;color:var(--text);line-height:1.5;transition:border-color .3s}
+.tk-in:focus{outline:none;border-color:var(--blue-400)}
+textarea.tk-in{resize:none;min-height:46px;max-height:130px}
+.tk-form{padding:20px;display:grid;gap:12px;overflow-y:auto}
+.tk-form label{font-size:12px;font-weight:700;color:var(--text-dim);display:grid;gap:6px}
+.tk-cats{display:flex;gap:8px;flex-wrap:wrap}
+.tk-cat{padding:8px 14px;border-radius:99px;border:1px solid var(--border);background:var(--surface);color:var(--text-dim);font:inherit;font-size:12.5px;font-weight:700;transition:all .3s var(--liquid)}
+.tk-cat.on{background:var(--grad-1);color:#0d1730;border-color:transparent}
+.tk-gate{margin:auto;text-align:center;padding:40px 24px;max-width:380px}
+.tk-gate p{color:var(--text-dim);margin-bottom:18px;line-height:1.6}
+.tk-back{display:none}
+@media(max-width:860px){
+  #tkView{padding:12px}
+  .tk-shell{grid-template-columns:1fr}
+  .tk-shell.sel #tkList{display:none}.tk-shell:not(.sel) #tkThread{display:none}
+  .tk-back{display:inline-flex}.tk-m{max-width:90%}
+}
+@media(prefers-reduced-motion:reduce){#tkView,.tk-m{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+</style>
 </head>
 <body>
 
@@ -468,6 +522,10 @@ html[data-theme="light"] .bn-inner{background:rgba(255,255,255,.6);}
         <button class="theme-btn" id="themeBtn" aria-label="Alternar tema">
           <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.9 19.1l1.7-1.7M17.4 6.6l1.7-1.7"/></svg>
+        </button>
+        <button class="theme-btn tk-btn" id="tkOpenBtn" type="button" aria-label="Suporte e chamados" title="Suporte">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 18 0v4a2 2 0 0 1-2 2h-1v-6h3M3 12v0M6 18H5a2 2 0 0 1-2-2v-4h3v6ZM15 21h-3"/></svg>
+          <span class="tk-badge" id="tkBadge">0</span>
         </button>
         <a href="login.html" class="btn btn-ghost btn-sm" id="navAccountBtn">
           <img id="navAccountPhoto" src="" alt="Foto do perfil da conta do Sashiro Bot" style="display:none;width:20px;height:20px;border-radius:50%;object-fit:cover;">
@@ -803,7 +861,7 @@ html[data-theme="light"] .bn-inner{background:rgba(255,255,255,.6);}
       </div>
       <div class="foot-cols">
         <div class="foot-col"><h5>Navegação</h5><a href="#recursos">Recursos</a><a href="#menus">Menus</a><a href="#novidades">Novidades</a><a href="#avaliacoes">Avaliações</a><a href="#planos">Planos</a><a href="#duvidas">Dúvidas</a></div>
-        <div class="foot-col"><h5>Contato</h5><a href="#" id="whatsCtaFooter" target="_blank" rel="noopener">WhatsApp</a><a href="login.html">Minha conta</a><a href="#">Termos</a></div>
+        <div class="foot-col"><h5>Contato</h5><a href="#" id="whatsCtaFooter" target="_blank" rel="noopener">WhatsApp</a><button type="button" class="tk-link" data-open-ticket>Suporte (chamados)</button><a href="login.html">Minha conta</a><a href="#">Termos</a></div>
       </div>
     </div>
     <div class="foot-bottom"><span>© Sashiro Bot. Todos os direitos reservados.</span><span class="made">Feito por <strong style="color:var(--blue-300)">Jonas</strong></span></div>
@@ -1527,5 +1585,160 @@ html[data-theme="light"] .bn-inner{background:rgba(255,255,255,.6);}
 </script>
 
 <script type="module" src="site-extras.js"></script>
+
+<!-- ===== SUPORTE (tickets) ===== -->
+<div id="tkView" role="dialog" aria-modal="true" aria-label="Suporte">
+  <div class="tk-top">
+    <div><div class="eyebrow">// Suporte</div><h2>Seus chamados</h2></div>
+    <button class="btn btn-ghost btn-sm" id="tkClose" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Voltar ao site</span></button>
+  </div>
+  <div class="tk-shell" id="tkShell">
+    <div class="tk-panel glass" id="tkList">
+      <div class="tk-ph"><b>Meus chamados</b><button class="btn btn-primary btn-sm" id="tkNew" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span>Novo</span></button></div>
+      <div class="tk-scroll" id="tkItems"></div>
+    </div>
+    <div class="tk-panel glass" id="tkThread"></div>
+  </div>
+</div>
+
+<script type="module">
+  import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+  import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+  import { getFirestore, collection, doc, addDoc, updateDoc, query, where, orderBy, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+  const cfg = { apiKey:"AIzaSyDMLR2LZVvCTKfuyFUnjqo6fWaZxiO1NFA", authDomain:"sashiro-bot.firebaseapp.com", projectId:"sashiro-bot", storageBucket:"sashiro-bot.firebasestorage.app", messagingSenderId:"38179618790", appId:"1:38179618790:web:c9f40daa3f6a198468a027" };
+  const app = getApps().length ? getApp() : initializeApp(cfg);
+  const auth = getAuth(app), db = getFirestore(app);
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  const fd = t => t?.toDate ? t.toDate().toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}) : '';
+  const CATS = ['Dúvida','Problema com o bot','Pagamento','Outro'];
+  const view = $('#tkView'), shell = $('#tkShell'), thread = $('#tkThread');
+
+  let user = null, tickets = [], selId = null, unsubT = null, unsubM = null, cat = CATS[0];
+
+  /* abrir / fechar */
+  function openView() {
+    view.classList.add('open'); document.documentElement.classList.add('tk-lock');
+    if (location.hash !== '#suporte') history.pushState(null, '', '#suporte');
+    render();
+  }
+  function closeView() {
+    view.classList.remove('open'); document.documentElement.classList.remove('tk-lock');
+    if (location.hash === '#suporte') history.pushState(null, '', location.pathname + location.search);
+  }
+  $('#tkOpenBtn').onclick = openView; $('#tkClose').onclick = closeView;
+  document.querySelectorAll('[data-open-ticket]').forEach(b => b.onclick = openView);
+  addEventListener('keydown', e => { if (e.key === 'Escape' && view.classList.contains('open')) closeView(); });
+  addEventListener('hashchange', () => { if (location.hash === '#suporte') openView(); else if (view.classList.contains('open')) closeView(); });
+  if (location.hash === '#suporte') setTimeout(openView, 50);
+
+  /* login / dados */
+  onAuthStateChanged(auth, u => {
+    user = u; unsubT && unsubT(); unsubM && unsubM(); tickets = []; selId = null;
+    if (u) unsubT = onSnapshot(query(collection(db, 'tickets'), where('uid', '==', u.uid)),
+      snap => { tickets = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.updatedAt?.toMillis?.() || 0) - (a.updatedAt?.toMillis?.() || 0)); badge();
+        if (selId && !tickets.some(t => t.id === selId)) { selId = null; unsubM && unsubM(); }
+        render();
+        const cur = tickets.find(t => t.id === selId);
+        if (cur) { head(); if (cur.unreadUser && view.classList.contains('open')) updateDoc(doc(db, 'tickets', selId), { unreadUser: false }).catch(() => {}); }
+      },
+      err => console.error('Tickets:', err));
+    else { badge(); render(); }
+  });
+  function badge() {
+    const n = tickets.filter(t => t.unreadUser).length, b = $('#tkBadge');
+    b.textContent = n; b.classList.toggle('on', n > 0);
+  }
+
+  /* lista */
+  function render() {
+    if (!view.classList.contains('open')) return;
+    $('#tkNew').style.display = user ? '' : 'none';
+    if (!user) {
+      $('#tkItems').innerHTML = '<div class="tk-empty">Entre com sua conta para ver seus chamados.</div>';
+      thread.innerHTML = `<div class="tk-gate"><h3 style="font-family:Unbounded,sans-serif;margin-bottom:12px">Fale com a gente</h3><p>Entre com sua conta Google para abrir um chamado e acompanhar a resposta aqui mesmo.</p><button class="btn btn-primary" id="tkLogin" type="button">Entrar com Google</button></div>`;
+      $('#tkLogin').onclick = () => signInWithPopup(auth, new GoogleAuthProvider()).catch(e => console.error(e));
+      return;
+    }
+    $('#tkItems').innerHTML = tickets.length ? tickets.map(t => `<button class="tk-item ${t.id === selId ? 'on' : ''}" data-id="${t.id}">
+      <b>${t.unreadUser ? '<i class="tk-dot"></i>' : ''}${esc(t.subject)}<span class="tk-st ${esc(t.status)}">${esc(t.status)}</span></b>
+      <small>${esc(t.lastText || '')}</small></button>`).join('') : '<div class="tk-empty">Você ainda não abriu nenhum chamado.<br>Toque em <b>Novo</b> para começar.</div>';
+    if (!selId) showWelcome();
+  }
+  $('#tkItems').onclick = e => { const b = e.target.closest('[data-id]'); if (b) openTicket(b.dataset.id); };
+  function showWelcome() {
+    shell.classList.remove('sel');
+    thread.innerHTML = '<div class="tk-gate"><p>Selecione um chamado na lista ou abra um novo. Respondemos por aqui mesmo.</p></div>';
+  }
+
+  /* novo chamado */
+  $('#tkNew').onclick = () => {
+    selId = null; unsubM && unsubM(); shell.classList.add('sel'); render0();
+    function render0() {
+      thread.innerHTML = `<div class="tk-ph"><button class="btn btn-ghost btn-sm tk-back" id="tkBk" type="button">Voltar</button><b>Novo chamado</b></div>
+      <div class="tk-form tk-scroll">
+        <label>Assunto<input class="tk-in" id="nfSub" maxlength="90" placeholder="Resuma o problema em poucas palavras"></label>
+        <label>Categoria<div class="tk-cats">${CATS.map(c => `<button type="button" class="tk-cat ${c === cat ? 'on' : ''}" data-c="${c}">${c}</button>`).join('')}</div></label>
+        <label>Mensagem<textarea class="tk-in" id="nfTxt" maxlength="1000" style="min-height:140px" placeholder="Explique com detalhes. Se for sobre pagamento, informe seu número de WhatsApp."></textarea></label>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span class="review-note" id="nfSt"></span><button class="btn btn-primary" id="nfSend" type="button">Enviar chamado</button></div>
+      </div>`;
+      $('#tkBk').onclick = () => { shell.classList.remove('sel'); showWelcome(); };
+      thread.querySelectorAll('.tk-cat').forEach(b => b.onclick = () => { cat = b.dataset.c; thread.querySelectorAll('.tk-cat').forEach(x => x.classList.toggle('on', x === b)); });
+      $('#nfSend').onclick = async () => {
+        const sub = $('#nfSub').value.trim(), txt = $('#nfTxt').value.trim(), st = $('#nfSt');
+        if (!sub || !txt) { st.textContent = 'Preencha assunto e mensagem.'; return; }
+        $('#nfSend').disabled = true; st.textContent = 'Enviando…';
+        try {
+          const now = serverTimestamp();
+          const ref = await addDoc(collection(db, 'tickets'), { uid: user.uid, name: user.displayName || 'Usuário', email: user.email || '', photo: user.photoURL || '', subject: sub, category: cat, status: 'aberto', lastText: txt.slice(0, 140), lastFrom: 'user', unreadAdmin: true, unreadUser: false, createdAt: now, updatedAt: now });
+          await addDoc(collection(db, 'tickets', ref.id, 'messages'), { from: 'user', name: user.displayName || 'Usuário', text: txt, createdAt: now });
+          openTicket(ref.id);
+        } catch (e) { console.error(e); st.textContent = 'Não deu pra enviar agora. Tente de novo.'; $('#nfSend').disabled = false; }
+      };
+    }
+  };
+
+  /* conversa */
+  function openTicket(id) {
+    selId = id; shell.classList.add('sel'); unsubM && unsubM();
+    document.querySelectorAll('.tk-item').forEach(x => x.classList.toggle('on', x.dataset.id === id));
+    const t0 = tickets.find(t => t.id === id); if (t0?.unreadUser) updateDoc(doc(db, 'tickets', id), { unreadUser: false }).catch(() => {});
+    thread.innerHTML = `<div class="tk-ph"><button class="btn btn-ghost btn-sm tk-back" id="tkBk" type="button">Voltar</button><b id="tkTitle"></b><span style="display:flex;gap:8px"><button class="btn btn-ghost btn-sm" id="tkCloseT" type="button"></button></span></div>
+      <div class="tk-scroll" id="tkMsgs"><div class="tk-msgs"></div></div>
+      <div class="tk-foot" id="tkFoot"><textarea class="tk-in" id="tkTxt" maxlength="1000" rows="1" placeholder="Escreva uma resposta…"></textarea><button class="btn btn-primary" id="tkSend" type="button">Enviar</button></div>`;
+    $('#tkBk').onclick = () => { selId = null; unsubM && unsubM(); render(); };
+    $('#tkSend').onclick = send;
+    $('#tkTxt').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); } });
+    $('#tkCloseT').onclick = async () => {
+      const t = tickets.find(x => x.id === selId); if (!t) return;
+      await updateDoc(doc(db, 'tickets', selId), { status: t.status === 'fechado' ? 'aberto' : 'fechado', updatedAt: serverTimestamp() }).catch(console.error);
+    };
+    unsubM = onSnapshot(query(collection(db, 'tickets', id, 'messages'), orderBy('createdAt', 'asc')), snap => {
+      const box = $('#tkMsgs .tk-msgs'); if (!box) return;
+      box.innerHTML = snap.docs.map(d => { const m = d.data(), u = m.from === 'user';
+        return `<div class="tk-m ${u ? 'u' : 'a'}">${u ? '' : '<b>Suporte Sashiro</b>'}${esc(m.text)}<small>${fd(m.createdAt)}</small></div>`; }).join('');
+      const sc = $('#tkMsgs'); sc.scrollTop = sc.scrollHeight; head();
+    }, err => console.error(err));
+    head();
+  }
+  function head() {
+    const t = tickets.find(x => x.id === selId); if (!t || !$('#tkTitle')) return;
+    $('#tkTitle').textContent = t.subject;
+    $('#tkCloseT').textContent = t.status === 'fechado' ? 'Reabrir' : 'Encerrar';
+    $('#tkFoot').style.display = t.status === 'fechado' ? 'none' : '';
+  }
+  async function send() {
+    const el = $('#tkTxt'), txt = el.value.trim(); if (!txt || !selId) return;
+    el.value = ''; $('#tkSend').disabled = true;
+    try {
+      const now = serverTimestamp();
+      await addDoc(collection(db, 'tickets', selId, 'messages'), { from: 'user', name: user.displayName || 'Usuário', text: txt, createdAt: now });
+      await updateDoc(doc(db, 'tickets', selId), { status: 'aberto', lastText: txt.slice(0, 140), lastFrom: 'user', unreadAdmin: true, updatedAt: now });
+    } catch (e) { console.error(e); el.value = txt; }
+    $('#tkSend').disabled = false; el.focus();
+  }
+</script>
+
 </body>
 </html>
