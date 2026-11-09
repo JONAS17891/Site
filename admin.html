@@ -112,6 +112,15 @@ h1{font-size:28px;font-weight:600;letter-spacing:-.025em;margin:4px 0 28px}
 .tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .tools select{width:auto;margin:0;height:36px;padding:0 10px}
 .back{display:none}
+.mb.ai{align-self:flex-end;background:#ecebfb;color:var(--ink);border:1px solid #d9d6f5;border-bottom-right-radius:4px}
+.mb.sys{align-self:center;max-width:90%;background:none;border:1px dashed var(--line2);color:var(--ink2);font-size:12px;padding:4px 12px;border-radius:99px}
+.mb.sys small{display:none}
+.st.humano{background:#fff3d6;color:#8a5a00}
+.typ{align-self:flex-start;display:none;gap:4px;padding:12px 15px;border-radius:14px;border-bottom-left-radius:4px;background:#f1efe9}
+.typ.on{display:inline-flex}
+.typ span{width:7px;height:7px;border-radius:50%;background:#9a978d;animation:tdot 1.1s ease infinite}
+.typ span:nth-child(2){animation-delay:.15s}.typ span:nth-child(3){animation-delay:.3s}
+@keyframes tdot{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-5px);opacity:1}}
 @media(max-width:860px){.sup{grid-template-columns:1fr;height:auto}.sup.sel #sList{display:none}.sup:not(.sel) #sThread{display:none}.sup-p{min-height:70vh}.back{display:inline-block}.mb{max-width:92%}}
 @media(max-width:860px){
 #app{grid-template-columns:1fr}
@@ -453,9 +462,11 @@ $('#btnResetPlans').onclick = async () => {
 };
 
 /* ---------- Suporte (tickets) ---------- */
+let lastTyp = 0;
 let tks = [], supF = 'all', supSel = null, unsubM = null;
 const QUICK = ['Recebi seu chamado e já estou verificando.', 'Pode me enviar mais detalhes ou um print do problema?', 'Resolvido! Se precisar de algo mais, é só abrir outro chamado.'];
 function watchTickets() {
+  setInterval(headSup, 2000);
   onSnapshot(query(collection(db, 'tickets'), orderBy('updatedAt', 'desc')), snap => {
     tks = snap.docs.map(d => ({ id: d.id, ...d.data() }));
     const n = tks.filter(t => t.unreadAdmin).length, b = $('#supBadge');
@@ -469,7 +480,7 @@ function drawSup() {
   const q = $('#supSearch').value.toLowerCase();
   const list = tks.filter(t => (supF === 'all' || t.status === supF) && (t.subject + ' ' + t.name + ' ' + t.email).toLowerCase().includes(q));
   $('#supItems').innerHTML = list.map(t => `<button class="ti ${t.id === supSel ? 'on' : ''}" data-id="${esc(t.id)}">
-    <b>${t.unreadAdmin ? '<i class="dot"></i>' : ''}${esc(t.subject)}<span class="st ${esc(t.status)}">${esc(t.status)}</span></b>
+    <b>${t.unreadAdmin ? '<i class="dot"></i>' : ''}${esc(t.subject)}${t.handoff && t.status === 'aberto' ? '<span class="st humano" style="margin-left:auto">precisa de você</span>' : ''}<span class="st ${esc(t.status)}"${t.handoff && t.status === 'aberto' ? ' style="margin-left:6px"' : ''}>${esc(t.status)}</span></b>
     <small>${esc(t.name)} · ${esc(t.category || '')} · ${fdate(t.updatedAt)}</small><small>${esc(t.lastText || '')}</small></button>`).join('') || '<div class="empty">Nenhum chamado.</div>';
   stag($('#supItems'));
 }
@@ -483,19 +494,22 @@ function openSup(id) {
   if (t?.unreadAdmin) updateDoc(doc(db, 'tickets', id), { unreadAdmin: false }).catch(() => {});
   $('#sThread').innerHTML = `<div class="sup-h"><div class="inline" style="justify-content:space-between;align-items:flex-start;gap:10px">
       <div><button class="btn back" id="sBack" style="margin-bottom:8px">Voltar</button><div style="font-weight:600;font-size:15px" id="sTitle"></div><div class="sm" id="sMeta"></div></div>
-      <div class="tools"><select id="sStatus"><option value="aberto">Aberto</option><option value="respondido">Respondido</option><option value="fechado">Fechado</option></select><button class="btn danger" id="sDel">Excluir</button></div></div></div>
-    <div class="sup-s" id="sMsgs"><div class="msgs"></div></div>
+      <div class="tools"><select id="sStatus"><option value="aberto">Aberto</option><option value="respondido">Respondido</option><option value="fechado">Fechado</option></select><button class="btn" id="sAi" title="Alterna entre IA e atendimento humano"></button><button class="btn danger" id="sDel">Excluir</button></div></div></div>
+    <div class="sup-s" id="sMsgs"><div class="msgs"></div><div class="msgs" style="margin-top:10px"><div class="typ" id="sTyp"><span></span><span></span><span></span></div></div></div>
     <div class="sup-f"><div class="chips" id="sQuick">${QUICK.map((q, i) => `<button class="chip" data-q="${i}">${esc(q.slice(0, 30))}…</button>`).join('')}</div>
       <textarea id="sTxt" maxlength="1000" placeholder="Escreva a resposta…"></textarea>
       <div class="inline" style="justify-content:flex-end"><button class="btn pri" id="sSend">Responder</button></div></div>`;
   $('#sBack').onclick = () => { supSel = null; unsubM && unsubM(); showEmpty(); drawSup(); };
   $('#sQuick').onclick = e => { const b = e.target.closest('[data-q]'); if (b) { $('#sTxt').value = QUICK[b.dataset.q]; $('#sTxt').focus(); } };
   $('#sStatus').onchange = e => updateDoc(doc(db, 'tickets', supSel), { status: e.target.value, updatedAt: serverTimestamp() }).then(() => say('Status atualizado.')).catch(fail);
+  $('#sAi').onclick = () => { const t = tks.find(x => x.id === supSel); if (!t) return;
+    updateDoc(doc(db, 'tickets', supSel), { handoff: !t.handoff, aiCount: 0, updatedAt: serverTimestamp() }).then(() => say(t.handoff ? 'IA reativada neste chamado.' : 'Você assumiu o chamado.')).catch(fail); };
+  $('#sTxt').addEventListener('input', () => { const n = Date.now(); if (n - lastTyp > 2500) { lastTyp = n; updateDoc(doc(db, 'tickets', supSel), { adminTypingAt: serverTimestamp() }).catch(() => {}); } });
   $('#sSend').onclick = sendReply;
   $('#sDel').onclick = delTicket;
   unsubM = onSnapshot(query(collection(db, 'tickets', id, 'messages'), orderBy('createdAt', 'asc')), snap => {
     const box = $('#sMsgs .msgs'); if (!box) return;
-    box.innerHTML = snap.docs.map(d => { const m = d.data(); return `<div class="mb ${m.from === 'admin' ? 'a' : 'u'}">${esc(m.text)}<small>${esc(m.name || '')} · ${fdate(m.createdAt)}</small></div>`; }).join('');
+    box.innerHTML = snap.docs.map(d => { const m = d.data(); const c = m.from === 'admin' ? 'a' : m.from === 'ai' ? 'ai' : m.from === 'system' ? 'sys' : 'u'; return `<div class="mb ${c}">${esc(m.text)}<small>${esc(m.name || '')} · ${fdate(m.createdAt)}</small></div>`; }).join('');
     $('#sMsgs').scrollTop = $('#sMsgs').scrollHeight;
   }, e => fail(e));
   headSup();
@@ -504,6 +518,10 @@ function headSup() {
   const t = tks.find(x => x.id === supSel); if (!t || !$('#sTitle')) return;
   $('#sTitle').textContent = t.subject; $('#sMeta').textContent = `${t.name} · ${t.email || 'sem e-mail'} · ${t.category || ''}`;
   $('#sStatus').value = t.status;
+  $('#sMeta').textContent += t.handoff ? ' · atendimento humano' + (t.handoffReason ? ' (' + t.handoffReason + ')' : '') : ' · IA respondendo';
+  $('#sAi').textContent = t.handoff ? 'Devolver para IA' : 'Assumir chamado';
+  const ms = v => v?.toMillis ? v.toMillis() : 0;
+  $('#sTyp')?.classList.toggle('on', !!(t.aiTyping && Date.now() - ms(t.aiTypingAt) < 45000));
 }
 async function sendReply() {
   const el = $('#sTxt'), txt = el.value.trim(); if (!txt || !supSel) return;
@@ -511,7 +529,7 @@ async function sendReply() {
   try {
     const now = serverTimestamp();
     await addDoc(collection(db, 'tickets', supSel, 'messages'), { from: 'admin', name: 'Suporte Sashiro', text: txt, createdAt: now });
-    await updateDoc(doc(db, 'tickets', supSel), { status: 'respondido', lastText: txt.slice(0, 140), lastFrom: 'admin', unreadUser: true, unreadAdmin: false, updatedAt: now });
+    await updateDoc(doc(db, 'tickets', supSel), { status: 'respondido', handoff: true, adminTypingAt: null, lastText: txt.slice(0, 140), lastFrom: 'admin', unreadUser: true, unreadAdmin: false, updatedAt: now });
     el.value = ''; say('Resposta enviada.');
   } catch (e) { fail(e); }
   $('#sSend').disabled = false;
