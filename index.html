@@ -39,6 +39,7 @@
   var lite=coarse||cores<=4||mem<=4||!!save||calm;
   try{var f=localStorage.getItem('sashiro-fx');if(f==='full')lite=false;if(f==='lite')lite=true;}catch(e){}
   d.classList.add(lite?'lite':'full');
+  if(!calm){d.classList.add('fx-pre');setTimeout(function(){d.classList.remove('fx-pre');},5000);}
 })();
 </script>
 <style>
@@ -503,7 +504,6 @@ textarea.tk-in{resize:none;min-height:46px;max-height:130px}
 <style id="perf">
 /* ===== PERFORMANCE ===== */
 /* seções abaixo da dobra só são renderizadas quando chegam perto da tela */
-#menus,#comandos,#avaliacoes,#planos,#duvidas{content-visibility:auto;contain-intrinsic-size:auto 900px;}
 /* pausa a animação do celular quando ele sai da tela */
 .phone-stage.off .iphone,.phone-stage.off .glow-ring{animation-play-state:paused;}
 
@@ -519,11 +519,22 @@ html.lite body::before{display:none;}
 html.lite .blob,html.lite .btn-primary,html.lite .hero h1 .grad,html.lite .eyebrow::before,html.lite .glow-ring{animation:none !important;will-change:auto;}
 html.lite .reveal{transition-duration:.7s;}
 html.lite .btn-primary:hover{transform:none;}
+/* ===== SCROLL SUAVE + ANIMAÇÕES (GSAP / ScrollTrigger / Lenis) ===== */
+html.lenis,html.lenis body{height:auto;}
+.lenis.lenis-smooth{scroll-behavior:auto !important;}
+.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain;}
+.lenis.lenis-stopped{overflow:hidden;}
+/* esconde o hero só até a timeline começar (e some sozinho se o JS falhar) */
+html.fx-pre .hero-badge,html.fx-pre .hero h1,html.fx-pre .hero p.lede,html.fx-pre .hero-ctas,html.fx-pre .hero-tags,html.fx-pre .phone-stage{opacity:0;}
+/* camadas de parallax (só transform) */
+.moon-field .px{position:absolute;inset:0;pointer-events:none;}
+.px{will-change:transform;}
+html.lite .px{will-change:auto;}
 </style>
 </head>
 <body>
 
-<div class="moon-field"><div class="blob blob-a"></div><div class="blob blob-b"></div><div class="blob blob-c"></div></div>
+<div class="moon-field"><div class="px" data-parallax="0.06"><div class="blob blob-a"></div></div><div class="px" data-parallax="0.12"><div class="blob blob-b"></div></div><div class="px" data-parallax="0.09"><div class="blob blob-c"></div></div></div>
 <div class="moon-orb"></div>
 
 <header id="siteHeader">
@@ -589,6 +600,7 @@ html.lite .btn-primary:hover{transform:none;}
 
       <div class="phone-stage reveal-scale in">
         <div class="glow-ring"></div>
+        <div class="px" data-parallax="0.1">
         <div class="iphone">
           <div class="iphone-frame">
             <span class="iphone-btn mute"></span>
@@ -632,6 +644,7 @@ html.lite .btn-primary:hover{transform:none;}
             <div class="home-indicator"></div>
           </div>
         </div>
+        </div>
       </div>
     </div>
   </div>
@@ -664,11 +677,11 @@ html.lite .btn-primary:hover{transform:none;}
 <section id="recursos">
   <div class="wrap">
     <div class="section-head reveal brand-bot">
-      <div><div class="eyebrow">// Recursos</div><h2 class="section-title">O que o Sashiro Bot faz pelo seu grupo.</h2></div>
+      <div><div class="eyebrow">// Recursos</div><h2 data-parallax="0.05" class="section-title">O que o Sashiro Bot faz pelo seu grupo.</h2></div>
       <p class="section-sub">Tudo o que uma comunidade precisa, sem precisar mexer em painel ou configuração técnica.</p>
     </div>
     <div class="section-head reveal brand-sms" style="display:none;">
-      <div><div class="eyebrow">// Recursos</div><h2 class="section-title">O que o Sashiro SMS faz por você.</h2></div>
+      <div><div class="eyebrow">// Recursos</div><h2 data-parallax="0.05" class="section-title">O que o Sashiro SMS faz por você.</h2></div>
       <p class="section-sub">Tudo o que você precisa pra verificar contas e ativar apps, sem sair da conversa.</p>
     </div>
 
@@ -696,11 +709,11 @@ html.lite .btn-primary:hover{transform:none;}
 <section id="menus">
   <div class="wrap">
     <div class="section-head reveal">
-      <div><div class="eyebrow">// Todos os menus</div><h2 class="section-title">10 menus, um comando de distância.</h2></div>
+      <div><div class="eyebrow">// Todos os menus</div><h2 data-parallax="0.05" class="section-title">10 menus, um comando de distância.</h2></div>
       <p class="section-sub">Cada categoria do Sashiro tem seu próprio menu dentro do WhatsApp. Aqui embaixo estão todos eles, com os comandos reais que você vai encontrar no grupo.</p>
     </div>
     <div class="menus-shell reveal">
-      <div class="menu-tabs" id="menuTabs"></div>
+      <div class="menu-tabs" id="menuTabs" data-lenis-prevent></div>
       <div id="menuPanels"></div>
     </div>
   </div>
@@ -712,8 +725,8 @@ html.lite .btn-primary:hover{transform:none;}
     <div class="comandos-wrap">
       <div class="cmd-copy reveal">
         <div class="eyebrow">// Destaques</div>
-        <h2 class="section-title brand-bot" style="font-size:clamp(28px,3.6vw,42px)">Os comandos mais usados do dia a dia.</h2>
-        <h2 class="section-title brand-sms" style="font-size:clamp(28px,3.6vw,42px);display:none;">As opções mais usadas na hora de gerar um número.</h2>
+        <h2 data-parallax="0.05" class="section-title brand-bot" style="font-size:clamp(28px,3.6vw,42px)">Os comandos mais usados do dia a dia.</h2>
+        <h2 data-parallax="0.05" class="section-title brand-sms" style="font-size:clamp(28px,3.6vw,42px);display:none;">As opções mais usadas na hora de gerar um número.</h2>
         <p class="brand-bot">Sashiro reúne funções úteis em menus claros: mídia, administração, figurinhas, brincadeiras e consultas — tudo pensado para não complicar a conversa.</p>
         <p class="brand-sms" style="display:none;">Sashiro SMS reúne tudo num menu simples: escolher país, gerar número, acompanhar saldo e ver o histórico — tudo dentro da mesma conversa.</p>
         <a href="#menus" class="btn btn-ghost"><span>Ver todos os menus</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -742,7 +755,7 @@ html.lite .btn-primary:hover{transform:none;}
 <section id="avaliacoes">
   <div class="wrap">
     <div class="section-head reveal">
-      <div><div class="eyebrow">// Avaliações</div><h2 class="section-title">O que quem usa o Sashiro diz.</h2></div>
+      <div><div class="eyebrow">// Avaliações</div><h2 data-parallax="0.05" class="section-title">O que quem usa o Sashiro diz.</h2></div>
       <p class="section-sub">Avaliações reais de quem já tem o bot no grupo. Entre com sua conta Google pra deixar a sua.</p>
     </div>
     <div class="reviews-shell">
@@ -766,7 +779,7 @@ html.lite .btn-primary:hover{transform:none;}
               <button type="button" data-v="4" aria-label="4 estrelas"><svg viewBox="0 0 24 24"><path d="m12 2.5 2.9 6.4 6.9.7-5.2 4.7 1.5 6.9L12 17.8l-6.1 3.4 1.5-6.9L2.2 9.6l6.9-.7L12 2.5Z"/></svg></button>
               <button type="button" data-v="5" aria-label="5 estrelas"><svg viewBox="0 0 24 24"><path d="m12 2.5 2.9 6.4 6.9.7-5.2 4.7 1.5 6.9L12 17.8l-6.1 3.4 1.5-6.9L2.2 9.6l6.9-.7L12 2.5Z"/></svg></button>
             </div>
-            <textarea id="revText" maxlength="1000" placeholder="Conte rapidamente por que essa nota, o que o Sashiro resolveu no seu grupo…"></textarea>
+            <textarea id="revText" data-lenis-prevent maxlength="1000" placeholder="Conte rapidamente por que essa nota, o que o Sashiro resolveu no seu grupo…"></textarea>
             <div class="review-note" id="revCounter" style="text-align:right;margin:-8px 0 12px">0 / 1000</div>
             <div class="review-form-foot">
               <span class="review-note" id="revStatus">Escolha as estrelas e escreva o motivo antes de publicar.</span>
@@ -781,7 +794,7 @@ html.lite .btn-primary:hover{transform:none;}
             </button>
           </div>
         </div>
-        <div class="reviews-list" id="reviewsList">
+        <div class="reviews-list" id="reviewsList" data-lenis-prevent>
           <div class="reviews-empty glass">Carregando avaliações…</div>
         </div>
       </div>
@@ -792,7 +805,7 @@ html.lite .btn-primary:hover{transform:none;}
 <section id="planos">
   <div class="wrap">
     <div class="section-head reveal">
-      <div><div class="eyebrow">// Planos</div><h2 class="section-title">Sashiro no seu grupo, do seu jeito.</h2></div>
+      <div><div class="eyebrow">// Planos</div><h2 data-parallax="0.05" class="section-title">Sashiro no seu grupo, do seu jeito.</h2></div>
       <p class="section-sub">Escolha entre o plano Base ou o VIP, selecione o tamanho do grupo e o período — o valor é atualizado na hora.</p>
     </div>
     <div class="plans-grid" id="plansGrid"></div>
@@ -802,7 +815,7 @@ html.lite .btn-primary:hover{transform:none;}
 <!-- FAQ -->
 <section id="duvidas">
   <div class="wrap">
-    <div class="reveal" style="margin-bottom:50px;"><div class="eyebrow">// Dúvidas</div><h2 class="section-title">Perguntas rápidas.</h2></div>
+    <div class="reveal" style="margin-bottom:50px;"><div class="eyebrow">// Dúvidas</div><h2 data-parallax="0.05" class="section-title">Perguntas rápidas.</h2></div>
     <div class="faq-list">
       <div class="faq-item glass reveal open">
         <button class="faq-q"><h4>O plano é individual?</h4><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
@@ -866,7 +879,7 @@ html.lite .btn-primary:hover{transform:none;}
 
 <!-- ===== NAVEGAÇÃO INFERIOR (liquid glass, flutuante) ===== -->
 <nav class="bottom-nav" id="bottomNav" aria-label="Navegação de seções">
-  <div class="bn-inner glass" id="bnInner">
+  <div class="bn-inner glass" id="bnInner" data-lenis-prevent>
     <span class="bn-thumb" id="bnThumb"></span>
     <a href="#recursos" class="bn-item active" data-section="recursos" aria-label="Recursos">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2L12 3Z"/></svg>
@@ -894,6 +907,18 @@ html.lite .btn-primary:hover{transform:none;}
     </a>
   </div>
 </nav>
+
+<!-- Bibliotecas locais (sem CDN): gsap, ScrollTrigger, lenis -->
+<script src="gsap.min.js"></script>
+<script src="ScrollTrigger.min.js"></script>
+<script src="lenis.min.js"></script>
+<script>
+(function(){
+  var h=document.documentElement;
+  var calm=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  if(window.gsap&&window.ScrollTrigger&&!calm){h.classList.add('fx');}else{h.classList.remove('fx-pre');}
+})();
+</script>
 
 <script>
 (function(){
@@ -953,12 +978,14 @@ html.lite .btn-primary:hover{transform:none;}
   const header = document.getElementById('siteHeader');
   window.addEventListener('scroll', ()=> header.classList.toggle('scrolled', window.scrollY>30), {passive:true});
 
+  const FX = html.classList.contains('fx');
+  const observeReveal = (el)=>{ if(!FX) io.observe(el); };
   const io = new IntersectionObserver((entries)=>{
     entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
   }, {threshold:.14, rootMargin:'0px 0px -60px 0px'});
-  document.querySelectorAll('.reveal, .reveal-scale').forEach(el=> io.observe(el));
+  document.querySelectorAll('.reveal, .reveal-scale').forEach(el=> observeReveal(el));
   document.querySelectorAll('.grid-features, .grid-cmds').forEach(grid=>{
-    [...grid.children].forEach((child,i)=>{ child.classList.add('reveal'); child.style.transitionDelay=(i*70)+'ms'; io.observe(child); });
+    [...grid.children].forEach((child,i)=>{ child.classList.add('reveal'); child.style.transitionDelay=(i*70)+'ms'; observeReveal(child); });
   });
 
   document.querySelectorAll('.faq-item').forEach(item=>{
@@ -1303,7 +1330,7 @@ html.lite .btn-primary:hover{transform:none;}
       </div>
     `;
     plansGrid.appendChild(card);
-    io.observe(card);
+    observeReveal(card);
 
     const tierToggle = card.querySelector('.tier-toggle');
     const tierBtns = card.querySelectorAll('.tier-btn');
@@ -1425,6 +1452,109 @@ html.lite .btn-primary:hover{transform:none;}
     document.fonts.ready.then(()=> moveThumb(document.querySelector('.bn-item.active')));
   }
   window.addEventListener('load', ()=> moveThumb(document.querySelector('.bn-item.active')));
+})();
+</script>
+
+<script>
+/* ===== SCROLL SUAVE (Lenis) + PARALLAX + ANIMAÇÕES (GSAP) ===== */
+(function(){
+  var html = document.documentElement;
+  if(!html.classList.contains('fx')) return;           // sem GSAP / movimento reduzido: página normal
+  try{
+    gsap.registerPlugin(ScrollTrigger);
+    ScrollTrigger.config({ autoRefreshEvents:'resize', ignoreMobileResize:true });
+
+    /* ---- Lenis (só com mouse/trackpad; no toque o scroll é nativo) ---- */
+    var lenis = null;
+    if(window.Lenis && window.matchMedia('(pointer:fine)').matches){
+      try{
+        lenis = new Lenis({ lerp: 0.09, smoothWheel: true });
+        lenis.on('scroll', ScrollTrigger.update);
+        gsap.ticker.add(function(t){ lenis.raf(t*1000); });
+      }catch(e){ lenis = null; }
+    }
+    gsap.ticker.lagSmoothing(0);
+
+    if(lenis){
+      // links de âncora
+      document.addEventListener('click', function(e){
+        var a = e.target.closest && e.target.closest('a[href^="#"]');
+        if(!a) return;
+        var href = a.getAttribute('href');
+        if(!href || href === '#') return;
+        var target = null;
+        try{ target = document.querySelector(href); }catch(err){}
+        if(!target) return;
+        e.preventDefault();
+        lenis.scrollTo(target, { duration: 1.3 });
+      });
+      // para o scroll da página enquanto o painel de suporte está aberto
+      new MutationObserver(function(){
+        if(html.classList.contains('tk-lock')) lenis.stop(); else lenis.start();
+      }).observe(html, { attributes:true, attributeFilter:['class'] });
+    }
+
+    /* ---- Helpers: animam só transform + opacity ---- */
+    function lock(els){ els.forEach(function(e){ e.style.transition='none'; }); }
+    function unlock(els){
+      els.forEach(function(e){ e.classList.add('in'); e.style.transition=''; });
+      gsap.set(els, { clearProps:'transform,opacity' });
+    }
+
+    /* ---- Hero: entra em sequência ao carregar ---- */
+    var heroEls = Array.prototype.slice.call(document.querySelectorAll('.hero-badge, .hero h1, .hero p.lede, .hero-ctas, .hero-tags'))
+      .filter(function(e){ return e.offsetParent !== null; });
+    var stage = document.querySelector('.phone-stage');
+    var heroAll = heroEls.concat(stage ? [stage] : []);
+    lock(heroAll);
+    var tl = gsap.timeline({ defaults:{ ease:'power3.out' }, onComplete:function(){ unlock(heroAll); } });
+    tl.fromTo(heroEls, { y:36, opacity:0 }, { y:0, opacity:1, duration:1.1, stagger:0.12 });
+    if(stage) tl.fromTo(stage, { y:40, opacity:0, scale:0.95 }, { y:0, opacity:1, scale:1, duration:1.3 }, 0.25);
+    html.classList.remove('fx-pre');
+
+    /* ---- Resto da página: cada bloco entra uma vez ---- */
+    var pending = Array.prototype.slice.call(document.querySelectorAll('.reveal:not(.in), .reveal-scale:not(.in)'));
+    pending.forEach(function(e){ if(e.offsetParent === null) e.classList.add('in'); }); // blocos escondidos (outro bot) já ficam prontos
+    var targets = pending.filter(function(e){ return !e.classList.contains('in'); });
+    ScrollTrigger.batch(targets, {
+      start: 'top 88%',
+      once: true,
+      onEnter: function(els){
+        lock(els);
+        gsap.fromTo(els, { y:40, opacity:0 }, { y:0, opacity:1, duration:1.1, ease:'power3.out', stagger:0.1,
+          onComplete:function(){ unlock(els); } });
+      }
+    });
+
+    /* ---- Parallax (desktop com mouse, sem modo leve) ---- */
+    var mm = gsap.matchMedia();
+    mm.add('(min-width: 900px) and (pointer: fine) and (prefers-reduced-motion: no-preference)', function(){
+      if(html.classList.contains('lite')) return;
+      gsap.utils.toArray('[data-parallax]').forEach(function(el){
+        var v = parseFloat(el.dataset.parallax) || 0.1;
+        var fixed = !!el.closest('.moon-field');   // fundo fixo: acompanha a página inteira
+        gsap.fromTo(el, { y:-v*200 }, { y:v*200, ease:'none',
+          scrollTrigger:{
+            trigger: fixed ? document.body : (el.closest('section') || el),
+            start: fixed ? 'top top' : 'top bottom',
+            end: fixed ? 'bottom bottom' : 'bottom top',
+            scrub: true
+          } });
+      });
+    });
+
+    /* ---- Um único refresh: fontes + load ---- */
+    Promise.all([
+      (document.fonts && document.fonts.ready) || Promise.resolve(),
+      new Promise(function(r){ if(document.readyState === 'complete') r(); else window.addEventListener('load', r, { once:true }); })
+    ]).then(function(){ requestAnimationFrame(function(){ ScrollTrigger.refresh(); }); });
+
+  }catch(err){
+    // qualquer falha: volta ao comportamento normal e mostra tudo
+    console.warn('FX desativado:', err);
+    html.classList.remove('fx','fx-pre');
+    document.querySelectorAll('.reveal,.reveal-scale').forEach(function(e){ e.classList.add('in'); });
+  }
 })();
 </script>
 
@@ -1604,7 +1734,7 @@ html.lite .btn-primary:hover{transform:none;}
 <script type="module" src="site-extras.js"></script>
 
 <!-- ===== SUPORTE (tickets) ===== -->
-<div id="tkView" role="dialog" aria-modal="true" aria-label="Suporte">
+<div id="tkView" data-lenis-prevent role="dialog" aria-modal="true" aria-label="Suporte">
   <div class="tk-top">
     <div><div class="eyebrow">// Suporte</div><h2>Seus chamados</h2></div>
     <button class="btn btn-ghost btn-sm" id="tkClose" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Voltar ao site</span></button>
