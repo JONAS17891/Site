@@ -771,7 +771,8 @@ textarea.tk-in{resize:none;min-height:46px;max-height:130px}
               <button type="button" data-v="4" aria-label="4 estrelas"><svg viewBox="0 0 24 24"><path d="m12 2.5 2.9 6.4 6.9.7-5.2 4.7 1.5 6.9L12 17.8l-6.1 3.4 1.5-6.9L2.2 9.6l6.9-.7L12 2.5Z"/></svg></button>
               <button type="button" data-v="5" aria-label="5 estrelas"><svg viewBox="0 0 24 24"><path d="m12 2.5 2.9 6.4 6.9.7-5.2 4.7 1.5 6.9L12 17.8l-6.1 3.4 1.5-6.9L2.2 9.6l6.9-.7L12 2.5Z"/></svg></button>
             </div>
-            <textarea id="revText" maxlength="400" placeholder="Conte rapidamente por que essa nota, o que o Sashiro resolveu no seu grupo…"></textarea>
+            <textarea id="revText" maxlength="1000" placeholder="Conte rapidamente por que essa nota, o que o Sashiro resolveu no seu grupo…"></textarea>
+            <div class="review-note" id="revCounter" style="text-align:right;margin:-8px 0 12px">0 / 1000</div>
             <div class="review-form-foot">
               <span class="review-note" id="revStatus">Escolha as estrelas e escreva o motivo antes de publicar.</span>
               <button class="btn btn-primary btn-sm" id="revSubmitBtn" type="button">Publicar avaliação</button>
@@ -1467,6 +1468,8 @@ textarea.tk-in{resize:none;min-height:46px;max-height:130px}
   const revUserName = document.getElementById('revUserName');
   const starButtons = [...document.querySelectorAll('#starPicker button')];
   const revText = document.getElementById('revText');
+  const revCounter = document.getElementById('revCounter');
+  if (revText && revCounter) revText.addEventListener('input', () => { revCounter.textContent = revText.value.length + ' / 1000'; });
   const revStatus = document.getElementById('revStatus');
   const revSubmitBtn = document.getElementById('revSubmitBtn');
   const reviewsList = document.getElementById('reviewsList');
@@ -1504,6 +1507,7 @@ textarea.tk-in{resize:none;min-height:46px;max-height:130px}
       currentRating = 0;
       starButtons.forEach((x) => x.classList.remove('active'));
       if (revText) revText.value = '';
+      if (revCounter) revCounter.textContent = '0 / 1000';
     }
   });
 
