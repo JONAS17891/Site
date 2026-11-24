@@ -696,7 +696,7 @@ $('#pfSave').onclick = async () => {
 
 /* ---------- Parcerias: adicione novos parceiros neste array ---------- */
 const PARTNERS = [
-  { name:'Canal oficial do Sashiro Bot', cat:'WhatsApp', featured:true, img:'',
+  { name:'Canal oficial do Sashiro Bot', cat:'WhatsApp', featured:true, img:'sashiro;jpg',
     desc:'Novidades, avisos, manutenções e promoções do Sashiro Bot direto no seu WhatsApp.',
     url:'https://whatsapp.com/channel/0029Vb9I0BD9Bb62yrKUOE3Y' }
 ];
@@ -712,7 +712,7 @@ function drawPartners() {
   $('#pcCnt').textContent = list.length;
   $('#pcGrid').innerHTML = list.length ? list.map(p => `<div class="pc">
     ${p.featured ? '<span class="tag">Destaque</span>' : ''}
-    <div class="lg">${p.img ? `<img src="${esc(p.img)}" alt="sashiro.jpg">` : ic('chat')}</div>
+    <div class="lg">${p.img ? `<img src="${esc(p.img)}" alt="">` : ic('chat')}</div>
     <span class="lbl">${esc(p.cat)}</span><h4>${esc(p.name)}</h4><p>${esc(p.desc)}</p>
     <a class="btn" href="${esc(p.url)}" target="_blank" rel="noopener">Acessar ${ic('ext')}</a></div>`).join('')
     : '<div class="empty" style="grid-column:1/-1">Nenhum parceiro por enquanto.</div>';
