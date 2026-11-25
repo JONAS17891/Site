@@ -537,15 +537,21 @@ const MENUS = [
  M('brincadeiras','Brincadeiras','Interações, casal-web e rankings.',[['BN','vab;eununca;vord;chance pergunta;quando pergunta'],['Casal-Web','namorar @usuario;aceitar;recusar;minhadupla;casar @usuario;meucasamento;divorciar'],['Interativo','beijo @usuario;abraco @usuario;tapa @usuario;carinho @usuario;soco @usuario;morder @usuario'],['Calculadoras','obesidade 70/1.75;contardias 31/03/2024'],["Rank's",'rankgostoso;rankgostosa;ranksigma;rankcasal (+ mais de 15 rankings)']]),
  M('admin','Administração','Gerencie, modere e proteja o grupo.',[['Gerenciar grupo','grupo a/f;fechargp 22:00;abrirgp 07:00;ban @usuario;promover @usuario;rebaixar @usuario;marcar mensagem;hidetag mensagem'],['Moderação','adv @usuario motivo;deladv @usuario;advlist;mute @usuario;desmute @usuario;blockcmd comando;soadm 1/0'],['Bem-vindos','bemvindo;bemvindo2;legendabv texto;fundobv;infobemvindos'],['Antis (+ 15 proteções)','antifake 1/0;antilinkeasy 1/0;antipalavra 1/0;antivideo 1/0;antispam 1/0;anticanal 1/0'],['Automático','autodl 1/0;autosticker 1/0;multiprefix 1/0;modojogos 1/0;modoia 1 texto/audio'],['Atividades & acesso','atividades;inativos 5;aprovacao 1/0;pedidos;listanegra']]),
  M('downloads','Downloads','Músicas, vídeos, apps e arquivos.',[['YouTube','play música;play_audio música;playvideo música;ytsearch pesquisa'],['Redes sociais','tiktok link;instagram link;facebook link;twitter link;kwai link;pinterestvideo link'],['Música','deezer música;soundcloud música;applemusic link;spotify link'],['Apps e arquivos','mediafire link;mega link;gitclone link;playstore app;capcut link']]),
- M('alt','Figurinhas & IA','Stickers, inteligência artificial e informações.',[['Figurinhas','s;brat texto;bratvid texto;take;roubar;rename nome|autor;figu 5;figuanime 5;figuengracada 5'],['Inteligência Artificial','gemini;gemini-pro;openai;perplexity;iaaudio;geminitts;totext'],['Informações','perfil;getperfil;getbio;ping;criador;idade 23/12/2007;totalcmd;gerarlink']]),
+ M('alt','Figurinhas & IA','Stickers, inteligência artificial e informações.',[['Figurinhas','s;brat texto;bratvid texto;take;roubar;rename nome|autor;figu 5;figuanime 5;figuengracada 5;figaudio|manut'],['Inteligência Artificial','gemini;gemini-pro;openai;perplexity;iaaudio;geminitts;totext;addai'],['Informações','perfil;getperfil;getbio;ping;criador;idade 23/12/2007;totalcmd;gerarlink']]),
  M('dono','Dono','Exclusivo do número que aluga o bot.',[['Configuração global','setnomebot nome;setfotobot;addprefixglobal !;broadcast mensagem'],['Controle','banglobal @usuario;restart;backup']])
 ];
 let curMenu = MENUS[0].id;
-const chip = c => { const [a, ...r] = c.split(' '); return `<button class="chip" data-c="${esc(a)}"><b>!${esc(a)}</b>${r.length ? ' ' + esc(r.join(' ')) : ''}</button>`; };
+const ICONS = { jogos:'🎲', freefire:'🎮', rpg:'⚔️', logos:'🎨', coins:'🪙', brincadeiras:'🎉', admin:'🛡️', downloads:'⬇️', alt:'🤖', dono:'👑' };
+const icon = id => { const v = ICONS[id] || ''; return /[\/.]/.test(v) ? `<img src="${esc(v)}" alt="" style="width:18px;height:18px;object-fit:cover;border-radius:4px;vertical-align:-4px">` : esc(v); };
+const chip = c => {
+  const man = c.endsWith('|manut'); if (man) c = c.slice(0, -6);
+  const [a, ...r] = c.split(' ');
+  return `<button class="chip" data-c="${esc(a)}"${man ? ' title="Em manutenção" style="opacity:.55;pointer-events:none;border-style:dashed"' : ''}><b>!${esc(a)}</b>${r.length ? ' ' + esc(r.join(' ')) : ''}${man ? ' <em style="color:var(--warn);font-style:normal;font-size:10.5px;font-weight:700">EM MANUTENÇÃO</em>' : ''}</button>`;
+};
 function drawCmds() {
   const q = $('#cmdQ').value.trim().toLowerCase();
   $('#cmdTabs').hidden = !!q;
-  $('#cmdTabs').innerHTML = MENUS.map(m => `<button data-m="${m.id}" class="${m.id === curMenu ? 'on' : ''}">${m.label}</button>`).join('');
+  $('#cmdTabs').innerHTML = MENUS.map(m => `<button data-m="${m.id}" class="${m.id === curMenu ? 'on' : ''}">${icon(m.id)} ${m.label}</button>`).join('');
   let html = '', n = 0;
   (q ? MENUS : MENUS.filter(m => m.id === curMenu)).forEach(m => m.groups.forEach(g => {
     const cs = q ? g.c.filter(c => c.toLowerCase().includes(q)) : g.c; if (!cs.length) return;
