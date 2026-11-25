@@ -723,5 +723,197 @@ drawPartners();
 
 route(); drawProfile();
 </script>
+ <!-- ============================================================
+  SASHIRO EXTRAS — Termos + Configurações + novas cores
+  COMO USAR: copie TUDO deste arquivo e cole no seu painel,
+  logo ANTES da linha </body> (no final do arquivo). É só isso.
+============================================================ -->
+<style>
+/* ---------- cores controladas pelas Configurações ---------- */
+:root{--sec:#3b82f6;--rgb:139,92,246;--rgb2:59,130,246}
+body{background-image:radial-gradient(900px 520px at 88% -10%,rgba(var(--rgb),.22),transparent 60%),radial-gradient(760px 520px at -5% 105%,rgba(var(--rgb2),.20),transparent 60%)}
+.side{background:linear-gradient(180deg,var(--bg),var(--s1))}
+.top::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,var(--pri),var(--sec),transparent 80%);opacity:.8}
+.logo{background:linear-gradient(135deg,var(--pri2),var(--sec))}
+.btn{background:linear-gradient(135deg,var(--pri2),var(--pri) 50%,var(--sec));box-shadow:0 8px 20px -10px rgba(var(--rgb),.9)}
+.btn:hover{background:linear-gradient(135deg,var(--pri2),var(--pri) 50%,var(--sec));filter:brightness(1.12);box-shadow:0 12px 26px -10px rgba(var(--rgb),1)}
+.btn.ghost,.btn.ghost:hover{background:transparent;box-shadow:none;filter:none}
+.btn.ghost:hover{background:rgba(var(--rgb),.14);border-color:var(--pri)}
+.nav a:hover{background:rgba(var(--rgb),.08)}
+.nav a.on{background:linear-gradient(90deg,rgba(var(--rgb),.24),rgba(var(--rgb2),.06));border-color:rgba(var(--rgb),.4);box-shadow:inset 2px 0 0 var(--sec)}
+.pill{background:var(--sec)}
+.card.top-a{border-top-color:var(--sec)}
+.welcome{background:linear-gradient(120deg,rgba(var(--rgb),.38),rgba(var(--rgb2),.30)),var(--s1);border-color:rgba(var(--rgb),.4)}
+.welcome::after,.ph::after{background:radial-gradient(circle,rgba(var(--rgb2),.55),transparent 70%)}
+.welcome h2 span,.vh h2 span{background:linear-gradient(90deg,var(--pri2),var(--sec));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat b{background:linear-gradient(90deg,var(--pri2),var(--sec));-webkit-background-clip:text;background-clip:text;color:transparent}
+.grid>.stat:nth-child(2) b{background:linear-gradient(90deg,var(--sec),var(--ok));-webkit-background-clip:text;background-clip:text}
+.grid>.stat:nth-child(3) b{background:linear-gradient(90deg,var(--warn),var(--pri2));-webkit-background-clip:text;background-clip:text}
+.plan{border-top-color:var(--pri)}.plan.vip{border-top-color:var(--sec)}
+.plan .tag,.badge,.cg h4{color:var(--pri2)}
+.cg .card:hover,.plan:hover,.pc:hover,.item:hover{border-color:rgba(var(--rgb),.55);box-shadow:0 18px 40px -22px rgba(var(--rgb),.8)}
+.chip:hover{background:rgba(var(--rgb),.16);border-color:var(--pri)}
+.periods button.on,.opts button.on{border-color:var(--pri);background:rgba(var(--rgb),.16)}
+.seg button.on,.tabs button.on{background:linear-gradient(135deg,var(--pri),var(--sec));border-color:transparent}
+.hd .cnt{border-color:var(--pri);background:rgba(var(--rgb),.16)}
+.psec{border-top-color:var(--sec)}
+.ph{background:linear-gradient(120deg,var(--pri),var(--sec))}
+.vh .ban{background:linear-gradient(120deg,var(--pri),var(--sec) 60%,var(--pri2))}
+.pc{border-top-color:var(--sec)}.pc .lg{background:linear-gradient(135deg,var(--pri2),var(--sec))}.pc .tag{background:var(--sec)}
+.cta{border-left-color:var(--sec);background:linear-gradient(90deg,rgba(var(--rgb2),.16),var(--s1))}
+.feats svg{color:var(--sec)}
+
+/* ---------- opções das Configurações ---------- */
+.dense .card{padding:16px}.dense .wrap{padding:22px 32px 70px}
+.noglow body{background-image:none}.noglow .welcome::after,.noglow .ph::after{display:none}
+.noanim *,.noanim *::before,.noanim *::after{animation:none!important;transition:none!important}
+
+/* ---------- Termos ---------- */
+.term{display:flex;gap:20px;align-items:flex-start}
+.term .n{font:800 46px/1 'Barlow Condensed',sans-serif;background:linear-gradient(180deg,var(--pri2),var(--sec));-webkit-background-clip:text;background-clip:text;color:transparent;min-width:46px}
+.term h3{font-size:26px;font-weight:800;margin-bottom:8px}
+.term p,.term li{color:var(--dim);font-size:14.5px}.term p+p,.term p+ul,.term ul+p{margin-top:10px}
+.term ul{padding-left:18px;display:flex;flex-direction:column;gap:6px}
+.term b{color:var(--tx)}
+.term.hl{border-left:3px solid var(--sec);background:linear-gradient(90deg,rgba(var(--rgb2),.14),var(--s1))}
+.term .ex{padding:12px 14px;border:1px dashed var(--line);border-radius:var(--r);background:var(--bg);font-size:13.5px}
+.tmeta{color:var(--faint);font-size:12px;margin-top:6px}
+@media(max-width:600px){.term{flex-direction:column;gap:6px}}
+
+/* ---------- Configurações ---------- */
+.themes{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:12px}
+.tsw{display:flex;flex-direction:column;gap:9px;padding:10px;border:1px solid var(--line);border-radius:var(--r);background:var(--s2);text-align:left;font-weight:600;font-size:12.5px;color:var(--dim)}
+.tsw i{display:block;height:42px;border-radius:calc(var(--r)/1.5)}
+.tsw:hover{border-color:var(--pri);transform:translateY(-2px)}
+.tsw.on{border-color:var(--pri);box-shadow:0 0 0 1px var(--pri);color:var(--tx)}
+.cfgrow{display:flex;flex-wrap:wrap;gap:22px;align-items:center;margin-top:12px}
+.cfgrow label{margin:0;display:flex;align-items:center;gap:10px}
+.cfgrow input[type=color]{width:44px;height:36px;border:1px solid var(--line);border-radius:var(--r);background:none;padding:2px;cursor:pointer}
+.cfg-sec h3{font-size:24px;font-weight:800;margin-bottom:4px}
+.cfg-sec>p{color:var(--faint);font-size:13px}
+.cfg-sec .opts{margin-top:12px}
+</style>
+
+<script type="module">
+/* ===== Ajuste aqui, se precisar ===== */
+const WA = '5511962201934';   // seu WhatsApp (o mesmo do painel)
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const I = p => `<svg class="ic" viewBox="0 0 24 24">${p}</svg>`;
+
+/* ---------- Menu lateral + telas novas ---------- */
+$('.nav a[data-site]').insertAdjacentHTML('beforebegin',
+  `<a href="#termos" data-n="termos">${I('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6"/>')}Termos</a>
+   <a href="#config" data-n="config">${I('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>')}Configurações</a>`);
+
+const TERMS = [
+ ['Sobre o serviço', `<p>O Sashiro Bot é um bot de WhatsApp oferecido por <b>aluguel</b>. Ao alugar um plano, você recebe acesso aos comandos e recursos desse plano durante o período contratado.</p>`],
+ ['Planos e pagamento', `<p>O valor depende do plano (Base ou VIP), do tamanho do grupo e do período escolhido. O pagamento é feito por <b>Pix</b> e confirmado pela nossa equipe.</p><p>Não existe cobrança recorrente: quando o período acaba, o plano acaba, e você só paga de novo se quiser renovar.</p>`],
+ ['Reembolso', `<p>O prazo para reembolso é de <b>até 14 dias</b>. Se solicitado nesse período, será descontado o valor proporcional ao tempo de uso (custos de servidor).</p><p>Após 14 dias, <b>não realizamos reembolso</b>.</p><ul><li>O prazo de 14 dias conta a partir da confirmação do pagamento.</li><li>O pedido é feito pelo WhatsApp, e a devolução é feita pelo mesmo meio do pagamento (Pix).</li></ul><div class="ex"><b>Exemplo:</b> plano de 30 dias cancelado no 5º dia. Descontamos 5 dias de uso (5/30 do valor) e devolvemos o restante.</div>`, true],
+ ['Uso adequado', `<p>O bot não pode ser usado para spam, golpes, assédio, conteúdo ilegal ou qualquer atividade que viole as regras do WhatsApp. Cada pessoa é responsável pelo que faz com o bot nos seus grupos.</p>`],
+ ['Suspensão', `<p>Em caso de uso indevido, podemos suspender ou encerrar o acesso ao bot, <b>sem reembolso</b>.</p>`],
+ ['Disponibilidade', `<p>O Sashiro depende do WhatsApp e de servidores, então pode haver manutenções e instabilidades. Fazemos o possível para manter tudo no ar e avisamos no canal oficial e na aba Atualizações. Não garantimos funcionamento 100% do tempo.</p>`],
+ ['Dados e privacidade', `<p>Ao entrar com o Google, guardamos seu nome, e-mail, foto e os dados do seu perfil e das suas avaliações, só para o painel funcionar. Não vendemos nem repassamos esses dados.</p>`],
+ ['Mudanças nos termos', `<p>Estes termos podem mudar. Quando isso acontecer, a versão nova aparece aqui e vale a partir da data de atualização.</p>`],
+ ['Contato', `<p>Dúvidas, pedido de reembolso ou suporte? Fale com a gente pelo WhatsApp.</p><p><a class="btn" style="margin-top:6px" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent('Olá! Tenho uma dúvida sobre os termos do Sashiro Bot.')}">Chamar no WhatsApp</a></p>`]
+];
+
+$('.wrap').insertAdjacentHTML('beforeend', `
+<section class="view" id="v-termos">
+  <p class="lead">Leia com calma antes de alugar. Aqui está tudo sobre pagamento, reembolso e uso do Sashiro.</p>
+  <div class="grid g3" style="margin-bottom:14px">
+    <div class="card stat"><span class="lbl">Prazo de reembolso</span><b>14 dias</b></div>
+    <div class="card stat"><span class="lbl">Pagamento</span><b>Pix</b></div>
+    <div class="card stat"><span class="lbl">Cobrança recorrente</span><b>Nenhuma</b></div>
+  </div>
+  <div class="list">${TERMS.map((t, i) => `<div class="card item term ${t[2] ? 'hl' : ''}"><span class="n">${String(i + 1).padStart(2, '0')}</span><div><h3>${t[0]}</h3>${t[1]}</div></div>`).join('')}</div>
+  <p class="tmeta">Última atualização: 24/11/2026</p>
+</section>
+<section class="view" id="v-config">
+  <p class="lead">Deixe o painel do seu jeito. As escolhas ficam salvas neste aparelho e valem só para você.</p>
+  <div id="cfgBox" class="list"></div>
+</section>`);
+
+/* ---------- Configurações: temas e opções ---------- */
+const THEMES = {
+  violeta:  { n:'Roxo + Azul',     p:'#8b5cf6', s:'#3b82f6', bg:'#0d0a1a', s1:'#15112a', s2:'#1d1738', line:'#2d2650' },
+  oceano:   { n:'Oceano',          p:'#0ea5e9', s:'#6366f1', bg:'#07101d', s1:'#0d1a2e', s2:'#132540', line:'#1f3858' },
+  rosa:     { n:'Rosa + Roxo',     p:'#ec4899', s:'#8b5cf6', bg:'#140a18', s1:'#1e1024', s2:'#2a1632', line:'#43224f' },
+  esmeralda:{ n:'Esmeralda',       p:'#10b981', s:'#06b6d4', bg:'#07140f', s1:'#0c211a', s2:'#123027', line:'#1c4636' },
+  sunset:   { n:'Pôr do sol',      p:'#f97316', s:'#ec4899', bg:'#160d0a', s1:'#22140f', s2:'#301c14', line:'#4a2c1f' },
+  amoled:   { n:'Preto total',     p:'#8b5cf6', s:'#22d3ee', bg:'#000000', s1:'#0b0b0f', s2:'#14141b', line:'#25252f' }
+};
+const KEY = 'sashiro-cfg';
+const DEF = { theme:'violeta', p:'', s:'', radius:'6', size:'15', dense:false, anim:true, glow:true };
+let cfg = { ...DEF };
+try { Object.assign(cfg, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(cfg)); } catch (e) {} };
+const rgb = h => { const n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
+const light = (h, t) => '#' + rgb(h).map(v => Math.round(v + (255 - v) * t).toString(16).padStart(2, '0')).join('');
+const ok = h => /^#[0-9a-f]{6}$/i.test(h);
+
+function apply() {
+  const T = THEMES[cfg.theme] || THEMES.violeta;
+  const p = ok(cfg.p) ? cfg.p : T.p, s = ok(cfg.s) ? cfg.s : T.s;
+  const st = document.documentElement.style;
+  st.setProperty('--pri', p); st.setProperty('--pri2', light(p, .32)); st.setProperty('--sec', s);
+  st.setProperty('--rgb', rgb(p).join(',')); st.setProperty('--rgb2', rgb(s).join(','));
+  st.setProperty('--bg', T.bg); st.setProperty('--s1', T.s1); st.setProperty('--s2', T.s2); st.setProperty('--line', T.line);
+  st.setProperty('--r', cfg.radius + 'px');
+  document.body.style.fontSize = cfg.size + 'px';
+  const c = document.documentElement.classList;
+  c.toggle('dense', !!cfg.dense); c.toggle('noanim', !cfg.anim); c.toggle('noglow', !cfg.glow);
+}
+
+const opt = (key, val, label, on) => `<button data-k="${key}" data-v="${val}" class="${on ? 'on' : ''}">${label}</button>`;
+const group = (key, items, cur) => `<div class="opts">${items.map(([v, l]) => opt(key, v, l, String(cur) === String(v))).join('')}</div>`;
+function drawCfg() {
+  const T = THEMES[cfg.theme] || THEMES.violeta;
+  const p = ok(cfg.p) ? cfg.p : T.p, s = ok(cfg.s) ? cfg.s : T.s;
+  $('#cfgBox').innerHTML = `
+  <div class="card cfg-sec"><h3>Tema de cores</h3><p>Escolha um combo pronto. Ele muda o fundo, os botões e os destaques.</p>
+    <div class="themes">${Object.entries(THEMES).map(([k, t]) => `<button class="tsw ${cfg.theme === k && !cfg.p && !cfg.s ? 'on' : ''}" data-theme="${k}"><i style="background:linear-gradient(135deg,${t.p},${t.s})"></i>${t.n}</button>`).join('')}</div></div>
+  <div class="card cfg-sec"><h3>Cores personalizadas</h3><p>Escolha sua cor principal e a cor secundária. Elas formam os degradês do painel.</p>
+    <div class="cfgrow"><label>Principal <input type="color" id="cP" value="${p}"></label><label>Secundária <input type="color" id="cS" value="${s}"></label><button class="btn ghost" data-reset-colors>Voltar às cores do tema</button></div></div>
+  <div class="card cfg-sec"><h3>Cantos</h3><p>Do quadrado ao bem arredondado.</p>${group('radius', [['0', 'Reto'], ['6', 'Suave'], ['14', 'Redondo'], ['22', 'Bem redondo']], cfg.radius)}</div>
+  <div class="card cfg-sec"><h3>Tamanho do texto</h3>${group('size', [['14', 'Pequeno'], ['15', 'Normal'], ['17', 'Grande']], cfg.size)}</div>
+  <div class="card cfg-sec"><h3>Efeitos</h3>
+    <p style="margin-top:10px">Brilho colorido no fundo</p>${group('glow', [['1', 'Ligado'], ['0', 'Desligado']], cfg.glow ? 1 : 0)}
+    <p style="margin-top:14px">Animações</p>${group('anim', [['1', 'Ligadas'], ['0', 'Desligadas']], cfg.anim ? 1 : 0)}
+    <p style="margin-top:14px">Layout</p>${group('dense', [['0', 'Confortável'], ['1', 'Compacto']], cfg.dense ? 1 : 0)}</div>
+  <div class="card cfg-sec"><h3>Restaurar</h3><p>Volta tudo para o visual padrão (Roxo + Azul).</p><div class="row" style="margin-top:12px"><button class="btn ghost" data-reset-all>Restaurar padrão</button></div></div>`;
+}
+$('#cfgBox').onclick = e => {
+  const t = e.target.closest('[data-theme]'), b = e.target.closest('[data-k]');
+  if (t) { cfg.theme = t.dataset.theme; cfg.p = cfg.s = ''; }
+  else if (b) {
+    const k = b.dataset.k, v = b.dataset.v;
+    cfg[k] = ['glow', 'anim', 'dense'].includes(k) ? v === '1' : v;
+  }
+  else if (e.target.closest('[data-reset-colors]')) { cfg.p = cfg.s = ''; }
+  else if (e.target.closest('[data-reset-all]')) { cfg = { ...DEF }; }
+  else return;
+  save(); apply(); drawCfg();
+};
+$('#cfgBox').addEventListener('input', e => {
+  if (e.target.id === 'cP') cfg.p = e.target.value;
+  if (e.target.id === 'cS') cfg.s = e.target.value;
+  if (e.target.id === 'cP' || e.target.id === 'cS') { save(); apply(); }
+});
+$('#cfgBox').addEventListener('change', e => { if (e.target.type === 'color') drawCfg(); });
+
+/* ---------- Rotas das telas novas ---------- */
+const NEW = { termos:'Termos', config:'Configurações' };
+function route2() {
+  const id = location.hash.slice(1), mine = NEW[id];
+  $$('.nav a[data-n]').forEach(a => a.classList.toggle('on', !!mine && a.dataset.n === id));
+  if (!mine) return;
+  $$('.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + id));
+  $$('.nav a[data-v]').forEach(a => a.classList.remove('on'));
+  $('#topTitle').textContent = mine;
+}
+addEventListener('hashchange', route2);
+
+apply(); drawCfg(); route2();
+</script>
 </body>
 </html>
