@@ -929,29 +929,19 @@ addEventListener('hashchange', route2);
 
 apply(); drawCfg(); route2();
 </script>
-<!-- ============================================================
-  SASHIRO — FATURAS + APOIAR (somente interface, "em breve")
-  COMO USAR: copie TUDO deste arquivo e cole no seu painel,
-  logo ANTES da linha </body>, DEPOIS do bloco "SASHIRO EXTRAS".
-  Nada aqui paga ou grava nada: é só a prévia visual.
-  Quando for ligar o Mercado Pago, procure por  TODO-MP  no script.
-============================================================ -->
-<style>
-/* aviso "em breve" */
+ <style>
 .soon{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 16px;margin-bottom:16px;border:1px dashed rgba(var(--rgb),.55);border-radius:var(--r);background:rgba(var(--rgb),.08);color:var(--dim);font-size:13px}
 .soon b{font-size:10.5px;letter-spacing:.12em;background:linear-gradient(135deg,var(--pri),var(--sec));color:#fff;padding:3px 10px;border-radius:4px}
 .pv .btn:disabled{opacity:.5;pointer-events:auto;cursor:not-allowed;transform:none!important;filter:none!important}
 .pv input:disabled,.pv textarea:disabled{opacity:.6;cursor:not-allowed}
 .pv .xt{display:inline-block;margin-left:6px;font-size:9.5px;letter-spacing:.1em;padding:2px 6px;border-radius:4px;background:rgba(255,255,255,.14)}
 
-/* estados (cor via --st) */
 .st-none{--st:var(--faint)}.st-open{--st:var(--warn)}.st-over{--st:var(--bad)}.st-paid{--st:var(--ok)}
 .alert{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:16px 20px;border:1px solid var(--line);border-left:3px solid var(--st);border-radius:var(--r);background:var(--s1);margin-bottom:14px}
 .alert .ai{width:42px;height:42px;border-radius:var(--r);display:grid;place-items:center;background:color-mix(in srgb,var(--st) 16%,transparent);color:var(--st)}
 .alert .at{flex:1;min-width:220px}.alert b{display:block;font-size:15px}.alert span{color:var(--faint);font-size:13px}
 .sbadge{font-size:10px;font-weight:700;letter-spacing:.06em;padding:3px 10px;border-radius:4px;text-transform:uppercase;border:1px solid var(--st);color:var(--st);background:color-mix(in srgb,var(--st) 12%,transparent);white-space:nowrap}
 
-/* faturas */
 .inv{display:grid;grid-template-columns:1fr 340px;gap:16px;margin-bottom:16px;align-items:start}
 .invh{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
 .invh .ico{width:46px;height:46px;border-radius:var(--r);display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--pri2),var(--sec))}
@@ -977,7 +967,6 @@ apply(); drawCfg(); route2();
 .pvsel{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}.pvsel .lbl{margin-right:4px}
 .pvsel .tabs{margin:0;padding:0}
 
-/* apoio */
 .amts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
 .amts button{padding:9px 16px;border:1px solid var(--line);border-radius:var(--r);font-weight:700;font-size:13px;color:var(--dim);background:var(--s2)}
 .amts button.on{border-color:var(--pri);background:rgba(var(--rgb),.18);color:#fff}
@@ -1016,14 +1005,12 @@ const SOON = t => `<div class="soon"><b>EM BREVE</b>${t}</div>`;
 const day = n => { const d = new Date(); d.setDate(d.getDate() + n); return d.toLocaleDateString('pt-BR'); };
 const R = v => 'R$ ' + v.toFixed(2).replace('.', ',');
 
-/* ---------- Menu lateral ---------- */
 const hConta = $$('.nav h6').find(h => h.textContent.trim() === 'Conta');
 (hConta || $('.nav a[data-site]')).insertAdjacentHTML('beforebegin',
   `<h6>Financeiro</h6>
    <a href="#faturas" data-f="faturas">${I(P.receipt)}Faturas<b class="pill">Em breve</b></a>
    <a href="#apoiar" data-f="apoiar">${I(P.heart)}Apoiar<b class="pill">Em breve</b></a>`);
 
-/* ---------- Telas ---------- */
 $('.wrap').insertAdjacentHTML('beforeend', `
 <section class="view pv" id="v-faturas">
   ${SOON('Prévia da interface. As faturas ainda não funcionam: os dados abaixo são só exemplos.')}
@@ -1066,7 +1053,6 @@ $('.wrap').insertAdjacentHTML('beforeend', `
   </div>
 </section>`);
 
-/* ---------- Faturas: estados de exemplo ---------- */
 const S = {
   none: { c:'st-none', ic:'check', t:'Nenhuma fatura em aberto', d:'A próxima fatura aparece 7 dias antes do vencimento do seu plano.', badge:'Em dia', venc:'—', sit:'Sem pendências' },
   open: { c:'st-open', ic:'clock', t:'Você tem uma fatura em aberto', d:'Pague até o vencimento para manter o plano sem interrupção.', badge:'Em aberto', venc:day(7), sit:'Aguardando pagamento', w:14, left:'Faltam 7 dias' },
@@ -1097,7 +1083,7 @@ function drawInv(k) {
       <div class="qr"><div>${I(P.qr)}QR Code do Pix aparece aqui</div></div>
       <span class="lbl">Pix copia e cola</span>
       <div class="copy"><input disabled value="00020126…" aria-label="Pix copia e cola"><button class="btn ghost" disabled title="Em breve">${I(P.copy)}</button></div>
-      <div class="mp">${I(P.shield)}Pagamento processado na hora</div>
+      <div class="mp">${I(P.shield)}Pagamento instantâneo via Pix</div>
     </div>
   </div>
   <div class="two">
@@ -1112,18 +1098,17 @@ function drawInv(k) {
       <ol class="steps">
         <li><span class="n">1</span><div><b>Sete dias antes</b><span>A fatura aparece aqui, no painel.</span></div></li>
         <li><span class="n">2</span><div><b>Você paga por Pix</b><span>Escaneie o QR Code ou use o copia e cola.</span></div></li>
-        <li><span class="n">3</span><div><b>Confirmação automática</b><span>O Mercado Pago avisa o painel e o plano é renovado.</span></div></li>
+        <li><span class="n">3</span><div><b>Confirmação automática</b><span>O pagamento é confirmado no painel e o plano é renovado.</span></div></li>
         <li><span class="n">4</span><div><b>Sem cobrança recorrente</b><span>Você só paga se quiser renovar.</span></div></li>
       </ol>
     </div>
-  </div>
+  </div>`;
   $$('#fvTabs button').forEach(b => b.classList.toggle('on', b.dataset.s === k));
 }
 $('#fvTabs').onclick = e => { const b = e.target.closest('button'); if (b) drawInv(b.dataset.s); };
 $('#apGo').onclick = () => $('#apRank').scrollIntoView({ behavior:'smooth', block:'start' });
 drawInv('open');
 
-/* ---------- Rotas ---------- */
 const NEWF = { faturas:'Faturas', apoiar:'Apoiar' };
 function routeF() {
   const id = location.hash.slice(1), t = NEWF[id];
