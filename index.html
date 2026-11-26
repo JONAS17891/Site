@@ -1027,7 +1027,7 @@ const hConta = $$('.nav h6').find(h => h.textContent.trim() === 'Conta');
 $('.wrap').insertAdjacentHTML('beforeend', `
 <section class="view pv" id="v-faturas">
   ${SOON('Prévia da interface. As faturas ainda não funcionam: os dados abaixo são só exemplos.')}
-  <p class="lead">Acompanhe a fatura do seu plano: valor, vencimento, forma de pagamento e histórico. O pagamento será feito por Pix, via Mercado Pago.</p>
+  <p class="lead">Acompanhe a fatura do seu plano: valor, vencimento, forma de pagamento e histórico. O pagamento será feito por Pix.</p>
   <div class="pvsel"><span class="lbl">Ver exemplo de estado</span>
     <div class="tabs" id="fvTabs">
       <button data-s="none">Sem fatura</button><button data-s="open" class="on">Em aberto</button><button data-s="over">Vencida</button><button data-s="paid">Paga</button>
@@ -1093,11 +1093,11 @@ function drawInv(k) {
       : `<div class="empty" style="padding:30px 10px">Nenhuma fatura aberta agora.<br><span class="dt">Quando uma fatura for gerada, ela aparece aqui com o valor e o vencimento.</span></div>`}
     </div>
     <div class="card">
-      <span class="lbl">Forma de pagamento</span><h3 style="font-size:24px;font-weight:800;margin:6px 0 14px">Pix · Mercado Pago</h3>
+      <span class="lbl">Forma de pagamento</span><h3 style="font-size:24px;font-weight:800;margin:6px 0 14px">Pix</h3>
       <div class="qr"><div>${I(P.qr)}QR Code do Pix aparece aqui</div></div>
       <span class="lbl">Pix copia e cola</span>
       <div class="copy"><input disabled value="00020126…" aria-label="Pix copia e cola"><button class="btn ghost" disabled title="Em breve">${I(P.copy)}</button></div>
-      <div class="mp">${I(P.shield)}Pagamento processado pelo Mercado Pago</div>
+      <div class="mp">${I(P.shield)}Pagamento processado na hora</div>
     </div>
   </div>
   <div class="two">
@@ -1117,7 +1117,6 @@ function drawInv(k) {
       </ol>
     </div>
   </div>
-  <div class="note">TODO-MP: aqui entram a fatura real, o QR Code e o status vindos do Mercado Pago.</div>`;
   $$('#fvTabs button').forEach(b => b.classList.toggle('on', b.dataset.s === k));
 }
 $('#fvTabs').onclick = e => { const b = e.target.closest('button'); if (b) drawInv(b.dataset.s); };
