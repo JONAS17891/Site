@@ -1,0 +1,225 @@
+<!-- ===== COLE ESTE BLOCO INTEIRO NO index.html, LOGO ANTES DE </body>, DEPOIS DE TODOS OS OUTROS BLOCOS ===== -->
+<style>
+.pxbg{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.72);display:grid;place-items:center;padding:16px;overflow-y:auto}
+.pxm{width:100%;max-width:440px;background:var(--s1);border:1px solid var(--line);border-top:2px solid var(--sec);border-radius:var(--r);padding:24px;text-align:center}
+.pxm h3{font-size:34px;font-weight:800;margin:6px 0 2px}
+.pxm .qr2{width:220px;height:220px;background:#fff;padding:8px;border-radius:var(--r);margin:14px auto;display:block}
+.pxm .copy{margin:6px 0 12px}
+.pxm .msg{margin:10px 0 14px}
+.pxm .ok{color:var(--ok)}
+.btn-pix{margin-bottom:10px}
+.inv-tbl .btn{padding:6px 12px;font-size:12px}
+</style>
+
+<script type="module">
+import { getApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+import { getFirestore, collection, doc, query, where, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+const app = getApp(), auth = getAuth(app), db = getFirestore(app);
+// Se o painel e a API estiverem no mesmo domínio da Vercel, deixe vazio.
+const API = (window.SASHIRO_API || '').replace(/\/$/, '');
+
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const R = v => 'R$ ' + Number(v).toFixed(2).replace('.', ',');
+const D = ms => ms ? new Date(ms).toLocaleDateString('pt-BR') : '—';
+const I = p => `<svg class="ic" viewBox="0 0 24 24">${p}</svg>`;
+const ICO = {
+  receipt:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/>',
+  shield:'<path d="M12 2 3 7v6c0 5 3.8 8.7 9 9 5.2-.3 9-4 9-9V7z"/><path d="m9 12 2 2 4-4"/>',
+  check:'<path d="M20 6 9 17l-5-5"/>', clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
+  cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'
+};
+
+let user = null, ud = {}, invoices = [], unsubU = null, unsubI = null;
+
+/* ---------- estado do plano ---------- */
+function planState() {
+  const now = Date.now(), perm = ud.planPermanent === true, exp = Number(ud.planExpiresAt) || 0;
+  const active = !!ud.plan && (perm || exp > now);
+  return { active, perm, exp, days: perm ? null : Math.max(0, Math.ceil((exp - now) / 864e5)), name: active ? ud.plan : '' };
+}
+function invStatus(i) {
+  const exp = Number(i.expiresAt) || 0;
+  if (i.status === 'pending') return exp && exp < Date.now() ? ['Expirada', 'st-over'] : ['Em aberto', 'st-open'];
+  return ({ paid:['Paga','st-paid'], cancelled:['Cancelada','st-none'], expired:['Expirada','st-over'],
+            refunded:['Reembolsada','st-none'], amount_mismatch:['Em análise','st-over'] })[i.status] || [i.status, 'st-none'];
+}
+const payable = i => i.status === 'pending' && i.qr && Number(i.expiresAt) > Date.now();
+const code = i => 'FAT-' + String(i.id).slice(0, 8).toUpperCase();
+const created = i => i.createdAt?.toMillis?.() || 0;
+
+/* ---------- login ---------- */
+const login = () => signInWithPopup(auth, new GoogleAuthProvider()).catch(e => console.error(e));
+
+/* ---------- modal do Pix ---------- */
+let unsubModal = null;
+function closeModal(reload) {
+  if (unsubModal) { unsubModal(); unsubModal = null; }
+  $('#pxbg')?.remove();
+  if (reload) location.reload();
+}
+function openModal(inv) {
+  closeModal();
+  document.body.insertAdjacentHTML('beforeend', `<div class="pxbg" id="pxbg"><div class="pxm" id="pxm"></div></div>`);
+  const box = $('#pxm');
+  const exp = Number(inv.expiresAt) || 0;
+  const img = /^[A-Za-z0-9+/=]+$/.test(inv.qrBase64 || '') ? `<img class="qr2" alt="QR Code do Pix" src="data:image/png;base64,${inv.qrBase64}">` : '';
+  box.innerHTML = `
+    <span class="lbl">Pagamento via Pix</span>
+    <h3>${R(inv.amount)}</h3>
+    <div class="dt">${esc(inv.planTitle)} · ${esc(inv.periodLabel)}</div>
+    ${img}
+    <span class="lbl">Pix copia e cola</span>
+    <div class="copy"><input id="pxCode" readonly aria-label="Pix copia e cola"><button class="btn ghost" id="pxCopy" type="button">Copiar</button></div>
+    <div class="msg" id="pxMsg">Aguardando pagamento… o plano ativa sozinho assim que o Pix for confirmado.</div>
+    <div class="dt" style="margin-bottom:12px">Válido até ${exp ? new Date(exp).toLocaleString('pt-BR') : '—'}</div>
+    <button class="btn ghost" id="pxClose" type="button">Fechar</button>`;
+  $('#pxCode').value = inv.qr || '';
+  $('#pxCopy').onclick = async () => {
+    try { await navigator.clipboard.writeText(inv.qr); $('#pxCopy').textContent = 'Copiado!'; }
+    catch (e) { $('#pxCode').select(); }
+  };
+  $('#pxClose').onclick = () => closeModal(false);
+  $('#pxbg').addEventListener('click', e => { if (e.target.id === 'pxbg') closeModal(false); });
+
+  unsubModal = onSnapshot(doc(db, 'invoices', inv.id), s => {
+    const st = s.data()?.status;
+    if (st === 'paid') {
+      if (unsubModal) { unsubModal(); unsubModal = null; }
+      box.innerHTML = `<span class="lbl ok">Pagamento confirmado</span><h3>Plano ativado!</h3>
+        <p class="dt" style="margin:10px 0 18px">Obrigado! Seu plano já está ativo no painel.</p>
+        <button class="btn" id="pxDone" type="button">Concluir</button>`;
+      $('#pxDone').onclick = () => closeModal(true);
+    } else if (st === 'cancelled' || st === 'expired') {
+      $('#pxMsg').textContent = 'Este Pix expirou ou foi cancelado. Feche e gere um novo.';
+    }
+  });
+}
+
+/* ---------- botão "Pagar com Pix" nos cards de plano ---------- */
+function injectPix() {
+  $$('#plansGrid .plan').forEach(pl => {
+    if (pl.querySelector('.btn-pix')) return;
+    const wa = pl.querySelector('a.btn'); if (!wa) return;
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'btn btn-pix'; b.textContent = 'Pagar com Pix agora';
+    wa.before(b);
+    wa.classList.add('ghost'); wa.textContent = 'Prefiro pelo WhatsApp';
+  });
+}
+new MutationObserver(injectPix).observe($('#plansGrid'), { childList: true });
+injectPix();
+
+$('#plansGrid').addEventListener('click', async e => {
+  const b = e.target.closest('.btn-pix'); if (!b) return;
+  e.stopPropagation();                                     // não deixa o painel redesenhar os planos
+  const pl = b.closest('.plan');
+  const planIndex = Number(pl.dataset.i);
+  const tier = pl.querySelector('.seg button.on')?.dataset.t || 'p99';
+  const periodIndex = Number(pl.querySelector('.periods button.on')?.dataset.p);
+  if (!Number.isInteger(periodIndex)) return;
+
+  if (!auth.currentUser) { await login(); if (!auth.currentUser) return; }
+  const old = b.textContent; b.disabled = true; b.textContent = 'Gerando Pix…';
+  try {
+    const token = await auth.currentUser.getIdToken();
+    const r = await fetch(API + '/api/criar-pix', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+      body: JSON.stringify({ planIndex, periodIndex, tier })
+    });
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(data.error || 'Não consegui gerar o Pix agora.');
+    openModal(data);
+  } catch (err) {
+    alert(err.message || 'Não consegui gerar o Pix agora.');
+  }
+  b.disabled = false; b.textContent = old;
+}, true);
+
+/* ---------- Faturas (tela real) ---------- */
+function drawFaturas() {
+  const sec = $('#v-faturas'); if (!sec) return;
+  $('.nav a[data-f="faturas"] .pill')?.remove();
+  if (!user) {
+    sec.innerHTML = `<p class="lead">Acompanhe suas faturas, vencimentos e pagamentos por Pix.</p>
+      <div class="card lock"><p style="color:var(--dim);margin-bottom:14px">Entre com sua conta Google para ver suas faturas.</p><button class="btn" id="fvLogin">Entrar com Google</button></div>`;
+    $('#fvLogin').onclick = login; return;
+  }
+  const ps = planState();
+  const open = invoices.filter(payable)[0];
+  const [cls, ico, title, sub] = open
+    ? ['st-open', 'clock', 'Você tem uma fatura em aberto', 'Pague o Pix para ativar ou renovar o plano automaticamente.']
+    : ps.active
+      ? ['st-paid', 'check', `Plano ${esc(ps.name)} ativo`, ps.perm ? 'Seu plano é permanente.' : `Vence em ${D(ps.exp)} (${ps.days} ${ps.days === 1 ? 'dia' : 'dias'}).`]
+      : ['st-none', 'check', 'Nenhuma fatura em aberto', 'Escolha um plano na aba Planos para gerar um Pix.'];
+  const stat = (l, v, ic) => `<div class="card stat" style="display:flex;gap:14px;align-items:center"><span class="ico" style="width:42px;height:42px;border-radius:var(--r);display:grid;place-items:center;background:rgba(var(--rgb),.14);color:var(--pri2);flex-shrink:0">${I(ICO[ic])}</span><div><span class="lbl">${l}</span><b style="font-size:26px;margin-top:4px">${v}</b></div></div>`;
+  sec.innerHTML = `
+    <p class="lead">Acompanhe suas faturas: valor, situação e histórico. O pagamento é feito por Pix e o plano ativa sozinho.</p>
+    <div class="alert ${cls}"><span class="ai">${I(ICO[ico])}</span><div class="at"><b>${title}</b><span>${sub}</span></div>
+      ${open ? '<button class="btn" id="fvPay" type="button">Pagar agora</button>' : '<a class="btn ghost" href="#planos">Ver planos</a>'}</div>
+    <div class="grid g3" style="margin-bottom:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+      ${stat('Plano atual', ps.active ? esc(ps.name) : 'Nenhum', 'shield')}
+      ${stat('Vencimento', ps.active ? (ps.perm ? 'Permanente' : D(ps.exp)) : '—', 'cal')}
+      ${stat('Faturas pagas', invoices.filter(i => i.status === 'paid').length, 'receipt')}
+    </div>
+    <div class="psec"><div class="hd"><span class="ico">${I(ICO.receipt)}</span><div><h3>Histórico de faturas</h3><small>Abertas, expiradas e pagas.</small></div></div>
+      <div class="tw"><table class="tbl inv-tbl"><thead><tr><th>Fatura</th><th>Plano</th><th>Valor</th><th>Status</th><th>Emitida</th><th></th></tr></thead><tbody>
+      ${invoices.length ? invoices.map(i => { const [l, c] = invStatus(i);
+        return `<tr><td>${code(i)}</td><td>${esc(i.planTitle)} · ${esc(i.periodLabel)}</td><td>${R(i.amount)}</td><td><span class="sbadge ${c}">${l}</span></td><td>${D(created(i))}</td><td>${payable(i) ? `<button class="btn" data-pay="${esc(i.id)}" type="button">Pagar</button>` : ''}</td></tr>`; }).join('')
+        : '<tr><td colspan="6" style="text-align:center;color:var(--faint);padding:28px">Nenhuma fatura ainda.</td></tr>'}
+      </tbody></table></div></div>`;
+  $('#fvPay') && ($('#fvPay').onclick = () => openModal(open));
+  $$('#v-faturas [data-pay]').forEach(b => b.onclick = () => openModal(invoices.find(i => i.id === b.dataset.pay)));
+}
+
+/* ---------- Gerenciar aluguel (aba Planos) ---------- */
+function drawAluguel() {
+  const box = $('#v-planos .al-plan'); if (!box) return;
+  const ps = planState();
+  const [lbl, cls] = !user ? ['Entre para ver', 'st-none'] : ps.active ? ['Ativo', 'st-paid'] : ['Sem plano', 'st-none'];
+  const st = !user ? 'Entre com sua conta Google para ver seu plano.'
+    : ps.active ? (ps.perm ? 'Plano permanente, sem vencimento.' : `Ativo até ${D(ps.exp)}.`)
+    : 'Você ainda não tem um plano ativo. Escolha um abaixo para gerar o Pix.';
+  box.classList.remove('pv');
+  box.innerHTML = `
+    <div class="top-row"><span class="ico">${I(ICO.shield)}</span>
+      <div><span class="lbl" style="color:var(--pri2)">Seu plano atual</span><h3>${user && ps.active ? esc(ps.name) : '—'}</h3><div class="st">${st}</div></div>
+      <span class="sbadge ${cls}" style="margin-left:auto">${lbl}</span></div>
+    <div class="al-metrics">
+      <div class="m"><span class="lbl">Dias restantes</span><b>${user && ps.active ? (ps.perm ? '∞' : ps.days) : '—'}</b></div>
+      <div class="m"><span class="lbl">Vencimento</span><b style="font-size:30px">${user && ps.active ? (ps.perm ? 'Nunca' : D(ps.exp)) : '—'}</b></div>
+      <div class="m"><span class="lbl">Faturas pagas</span><b>${user ? invoices.filter(i => i.status === 'paid').length : '—'}</b></div>
+    </div>
+    <div class="al-actions"><button class="btn" type="button" id="alRenew">${ps.active ? 'Renovar plano' : 'Escolher plano'}</button></div>`;
+  $('#alRenew').onclick = () => $('#plansGrid')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+/* ---------- Dashboard ---------- */
+function drawDash() {
+  const cards = $$('#v-dashboard .al-stat'); if (cards.length < 3) return;
+  const ps = planState(), last = invoices[0];
+  const set = (c, v, sub) => { c.querySelector('b').textContent = v; c.querySelector('.dt').textContent = sub; };
+  set(cards[0], user && ps.active ? ps.name : '—', user ? (ps.active ? 'Plano ativo' : 'Sem plano ativo') : 'Entre para ver');
+  set(cards[1], user && ps.active ? (ps.perm ? '∞' : String(ps.days)) : '—', ps.active ? (ps.perm ? 'Permanente' : 'Até ' + D(ps.exp)) : '');
+  set(cards[2], last ? D(created(last)) : '—', last ? (R(last.amount) + ' · ' + invStatus(last)[0]) : 'Nenhuma fatura');
+}
+
+const redraw = () => { drawFaturas(); drawAluguel(); drawDash(); };
+
+/* ---------- dados em tempo real ---------- */
+onAuthStateChanged(auth, u => {
+  user = u; ud = {}; invoices = [];
+  unsubU && unsubU(); unsubI && unsubI(); unsubU = unsubI = null;
+  redraw();
+  if (!u) return;
+  unsubU = onSnapshot(doc(db, 'users', u.uid), s => { ud = s.exists() ? s.data() : {}; redraw(); }, e => console.warn(e));
+  unsubI = onSnapshot(query(collection(db, 'invoices'), where('uid', '==', u.uid)), s => {
+    invoices = s.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => created(b) - created(a));
+    redraw();
+  }, e => console.warn(e));
+});
+redraw();
+</script>

@@ -2,9 +2,8 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // Troque pelo UID do seu usuário admin (Authentication > Users > "UID do usuário")
     function isAdmin() {
-         return request.auth != null && request.auth.uid == "hkwwCZqku0co3L3zs0yLenKOaSf2";
+      return request.auth != null && request.auth.uid == "hkwwCZqku0co3L3zs0yLenKOaSf2";
     }
 
     // Avisos / updates: todos leem, só o admin escreve
@@ -17,6 +16,13 @@ service cloud.firestore {
     match /config/{id} {
       allow read: if true;
       allow write: if isAdmin();
+    }
+
+    // Faturas (NOVO): o dono só lê as próprias; o admin lê tudo.
+    // Quem cria e altera é o servidor (Admin SDK da Vercel), que ignora estas regras.
+    match /invoices/{id} {
+      allow read: if isAdmin() || (request.auth != null && resource.data.uid == request.auth.uid);
+      allow write: if false;
     }
 
     // Avaliações: cada pessoa só escreve a própria (id = uid); admin pode apagar/editar tudo
@@ -32,17 +38,48 @@ service cloud.firestore {
       allow update, delete: if isAdmin();
     }
 
-    // Contas: o usuário NÃO consegue mexer no plano; só o admin
+    // Perfil: tamanhos máximos dos campos personalizáveis (inclui as imagens)
+    function okProfile(d) {
+      return (!('nickname' in d) || (d.nickname is string && d.nickname.size() <= 30))
+          && (!('bio' in d) || (d.bio is string && d.bio.size() <= 140))
+          && (!('emoji' in d) || (d.emoji is string && d.emoji.size() <= 40))
+          && (!('avatarImg' in d) || (d.avatarImg is string && d.avatarImg.size() <= 150000
+                && (d.avatarImg == '' || d.avatarImg.matches('data:image/.*'))))
+          && (!('bannerImg' in d) || (d.bannerImg is string && d.bannerImg.size() <= 300000
+                && (d.bannerImg == '' || d.bannerImg.matches('data:image/.*'))));
+    }
+
+    // Campos que o próprio usuário pode gravar (NOVO: lista também vale na criação,
+    // assim ninguém cria a conta já com planExpiresAt/planPermanent/vip).
+    function perfilCampos() {
+      return ['name', 'email', 'photo', 'createdAt', 'lastLogin',
+              'nickname', 'bio', 'accent', 'banner', 'frame', 'emoji',
+              'avatarImg', 'bannerImg'];
+    }
+    function corLivre(c) { return c in ['#8b5cf6', '#ff5fa8', '#7fe3ff', '#3ddc97', '#fbbf24']; }
+    function molduraLivre(f) { return f in ['none', 'ring', 'double']; }
+
+    // Contas: o usuário edita só o próprio perfil; plano, validade e VIP só o admin e o servidor
     match /users/{uid} {
       allow read: if isAdmin() || (request.auth != null && request.auth.uid == uid);
+
       allow create: if request.auth != null
         && request.auth.uid == uid
-        && !('plan' in request.resource.data)
-        && !('planExpires' in request.resource.data);
+        && request.resource.data.keys().hasOnly(perfilCampos())
+        && molduraLivre(request.resource.data.get('frame', 'ring'))
+        && corLivre(request.resource.data.get('accent', '#8b5cf6'))
+        && okProfile(request.resource.data);
+
       allow update: if isAdmin()
         || (request.auth != null && request.auth.uid == uid
-            && request.resource.data.diff(resource.data).affectedKeys()
-               .hasOnly(['name', 'email', 'photo', 'createdAt', 'lastLogin']));
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(perfilCampos())
+            && okProfile(request.resource.data)
+            // (NOVO) moldura premium e cor personalizada só para quem já é VIP
+            && (resource.data.get('vip', false) == true
+                || !request.resource.data.diff(resource.data).affectedKeys().hasAny(['frame', 'accent'])
+                || (molduraLivre(request.resource.data.get('frame', 'ring'))
+                    && corLivre(request.resource.data.get('accent', '#8b5cf6')))));
+
       allow delete: if isAdmin();
     }
   }
