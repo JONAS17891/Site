@@ -19,7 +19,7 @@ h1,h2,h3,.cond{font-family:'Barlow Condensed',Impact,sans-serif;text-transform:u
 .ic{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
 :focus-visible{outline:2px solid var(--pri2);outline-offset:2px}
 
-/* layout */
+
 .side{position:fixed;inset:0 auto 0 0;width:272px;background:#0a0716;border-right:1px solid var(--line);display:flex;flex-direction:column;z-index:50;transition:transform .25s}
 .brand{display:flex;align-items:center;gap:11px;padding:18px 18px 16px;border-bottom:1px solid var(--line)}
 .logo{width:34px;height:34px;border-radius:var(--r);background:var(--pri);display:grid;place-items:center;color:#fff}
@@ -45,7 +45,7 @@ h1,h2,h3,.cond{font-family:'Barlow Condensed',Impact,sans-serif;text-transform:u
 .view{display:none}.view.on{display:block}
 .lead{color:var(--dim);max-width:620px;margin-bottom:20px}
 
-/* components */
+
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 18px;border-radius:var(--r);font-weight:600;font-size:13px;background:var(--pri);color:#fff;border:1px solid transparent;transition:background .15s}
 .btn:hover{background:#7c4fe0}
 .btn.ghost{background:transparent;border-color:var(--line);color:var(--tx)}.btn.ghost:hover{background:var(--s2);border-color:#3a3a48}
@@ -68,7 +68,7 @@ h1,h2,h3,.cond{font-family:'Barlow Condensed',Impact,sans-serif;text-transform:u
 .news div.t{flex:1;min-width:200px}.news b{display:block;font-size:14.5px;margin-top:2px}.news span.s{color:var(--faint);font-size:12.5px}
 .sec{margin:20px 0 10px}.sec h3{font-size:22px;font-weight:800}
 
-/* planos */
+
 .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:16px;align-items:start}
 .plan{background:var(--s1);border:1px solid var(--line);border-top:2px solid var(--pri);border-radius:var(--r);padding:22px;position:relative}
 .plan.vip{border-top-color:#c4b5fd}
@@ -87,7 +87,7 @@ h1,h2,h3,.cond{font-family:'Barlow Condensed',Impact,sans-serif;text-transform:u
 .plan .btn{width:100%;padding:12px}
 .note{text-align:center;color:var(--faint);font-size:11.5px;margin-top:10px}
 
-/* comandos */
+
 .tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
 .search{flex:1;min-width:220px;position:relative}
 .search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--faint)}
@@ -103,7 +103,7 @@ h1,h2,h3,.cond{font-family:'Barlow Condensed',Impact,sans-serif;text-transform:u
 .chip:hover{border-color:var(--pri)}.chip b{color:var(--tx);font-weight:500}.chip.ok{border-color:var(--ok)}
 .hint{color:var(--faint);font-size:12px;margin-top:12px}
 
-/* lists */
+
 .list{display:flex;flex-direction:column;gap:10px}
 .item{padding:16px 18px}
 .item .h{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:5px}.item .h b{flex:1;min-width:140px;font-size:14px}
@@ -125,7 +125,7 @@ label{display:block;font-size:11px;font-weight:600;color:var(--faint);text-trans
 .msg{font-size:12.5px;color:var(--faint);margin:8px 0;min-height:18px}
 .empty{padding:26px;text-align:center;color:var(--faint)}
 
-/* perfil */
+
 .pf{display:grid;grid-template-columns:1fr 340px;gap:16px;align-items:start}
 .pcard{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:var(--s1);position:sticky;top:84px;--ac:#8b5cf6}
 .pban{height:110px;background:center/cover}
@@ -160,7 +160,7 @@ label{display:block;font-size:11px;font-weight:600;color:var(--faint);text-trans
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-/* ===== v2: roxo, tela cheia, animações suaves ===== */
+
 :root{--ease:cubic-bezier(.22,1,.36,1)}
 body{background-image:radial-gradient(900px 520px at 88% -10%,rgba(139,92,246,.20),transparent 60%),radial-gradient(760px 520px at -5% 105%,rgba(109,63,224,.16),transparent 60%);background-attachment:fixed}
 .card,.plan,.nav a,.btn,.chip,.periods button,.seg button,.tabs button,.opts button,.pc{transition:border-color .35s var(--ease),background .35s var(--ease),transform .45s var(--ease),box-shadow .45s var(--ease),color .3s}
@@ -191,7 +191,7 @@ body{background-image:radial-gradient(900px 520px at 88% -10%,rgba(139,92,246,.2
 .view.on>*:nth-child(5),.cg>*:nth-child(5),.list>*:nth-child(5){animation-delay:.32s}
 .view.on>*:nth-child(n+6),.cg>*:nth-child(n+6),.list>*:nth-child(n+6){animation-delay:.4s}
 .plans>*{animation:none!important}
-/* parcerias */
+
 .ph{position:relative;overflow:hidden;border-radius:var(--r);padding:48px;background:linear-gradient(120deg,#6d3fe0,#8b5cf6 55%,#b794f6);margin-bottom:16px}
 .ph>*{position:relative;z-index:1}
 .ph .lbl{color:#e6dcff}.ph h2{font-size:clamp(46px,6vw,84px);font-weight:800;color:#fff;margin:12px 0 14px;max-width:700px}
@@ -411,9 +411,9 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/fireba
 import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
 import { getFirestore, collection, doc, getDoc, setDoc, onSnapshot, query, orderBy, limit, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
-/* ===== CONFIG: ajuste aqui ===== */
-const SITE_URL = '/';                       // página inicial (landing) do Sashiro
-const WA = '5511962201934';                 // seu WhatsApp
+
+const SITE_URL = '/';                       
+const WA = '5511962201934';                 
 const VIP_MSG = 'Olá! Quero ativar o Sashiro VIP no meu perfil.';
 
 const app = initializeApp({ apiKey:"AIzaSyDMLR2LZVvCTKfuyFUnjqo6fWaZxiO1NFA", authDomain:"sashiro-bot.firebaseapp.com", projectId:"sashiro-bot", storageBucket:"sashiro-bot.firebasestorage.app", messagingSenderId:"38179618790", appId:"1:38179618790:web:c9f40daa3f6a198468a027" });
@@ -430,7 +430,7 @@ let user = null, me = {}, isVip = false, newestMs = 0;
 $$('[data-site]').forEach(a => a.href = SITE_URL);
 $('#vipBtn').href = `https://wa.me/${WA}?text=${encodeURIComponent(VIP_MSG)}`;
 
-/* ---------- Navegação ---------- */
+
 const TITLES = { dashboard:'Dashboard', planos:'Planos', comandos:'Comandos', updates:'Atualizações', avaliacoes:'Avaliações', perfil:'Perfil', vip:'VIP', parcerias:'Parcerias' };
 function route() {
   let id = location.hash.slice(1); if (!TITLES[id]) id = 'dashboard';
@@ -445,7 +445,7 @@ addEventListener('hashchange', route);
 $('#burger').onclick = () => document.body.classList.toggle('menu-open');
 $('#scrim').onclick = () => document.body.classList.remove('menu-open');
 
-/* ---------- Login ---------- */
+
 const login = () => signInWithPopup(auth, new GoogleAuthProvider()).catch(e => console.error(e));
 $$('[data-login]').forEach(b => b.onclick = login);
 $('#meBtn').onclick = () => user ? signOut(auth) : login();
@@ -485,7 +485,7 @@ onAuthStateChanged(auth, async u => {
   refreshWho(); drawProfile();
 });
 
-/* ---------- Planos ---------- */
+
 const P = (l, t, d, a, b) => ({ label:l, tag:t, days:d, p99:a, p100:b });
 const DEFAULT_PLANS = [
   { id:'base', vip:false, badge:'Base', title:'Sashiro Base', desc:'A base completa do Sashiro: downloads, administração, RPG e todos os 10 menus liberados.',
@@ -526,7 +526,7 @@ getDoc(doc(db, 'config', 'plans')).then(s => {
   if (s.exists() && Array.isArray(s.data().list) && s.data().list.length) { plans = s.data().list; pst = []; drawPlans(); }
 }).catch(() => {});
 
-/* ---------- Comandos (dados do menu do bot) ---------- */
+
 const M = (id, label, desc, groups) => ({ id, label, desc, groups: groups.map(([n, c]) => ({ n, c: c.split(';') })) });
 const MENUS = [
  M('jogos','Jogos','Desafios clássicos pra jogar dentro do grupo.',[['Jogos','jogodavelha @usuario;dama @usuario;forca;cacapalavras;adivinhe;quiz;Akinator;mines;ppt (pedra/papel/tesoura)'],['Jogos-BN','vab;eununca;vord (verdade/desafio)'],['Resetar','resetvelha;resetdama;resetforca;resetcaca;resetadivinhe;resetquiz;resetmines']]),
@@ -570,7 +570,7 @@ $('#cmdGrid').onclick = async e => {
 };
 drawCmds();
 
-/* ---------- Updates ---------- */
+
 const TYPES = { novidade:'Novidade', aviso:'Aviso', manutencao:'Manutenção', promocao:'Promoção' };
 onSnapshot(query(collection(db, 'updates'), orderBy('createdAt', 'desc'), limit(40)), snap => {
   const items = snap.docs.map(d => { const x = d.data(); return { ...x, ms:x.createdAt?.toMillis?.() || 0 }; })
@@ -585,7 +585,7 @@ onSnapshot(query(collection(db, 'updates'), orderBy('createdAt', 'desc'), limit(
   if (location.hash === '#updates') { try { localStorage.setItem(SEEN, String(newestMs)); } catch (e) {} }
 });
 
-/* ---------- Avaliações ---------- */
+
 let rating = 0;
 $('#picker').innerHTML = [1,2,3,4,5].map(n => `<button type="button" data-v="${n}" aria-label="${n} estrelas">${starSvg}</button>`).join('');
 $('#picker').onclick = e => {
@@ -619,7 +619,7 @@ onSnapshot(query(collection(db, 'reviews'), orderBy('createdAt', 'desc')), snap 
   $('#stCnt').textContent = n;
 }, () => { $('#rvList').innerHTML = '<div class="card empty">Não deu pra carregar as avaliações.</div>'; });
 
-/* ---------- Perfil ---------- */
+
 const ACS = ['#8b5cf6', '#ff5fa8', '#7fe3ff', '#3ddc97', '#fbbf24'];
 const BNS = { aurora:['Aurora','linear-gradient(135deg,#3b2a78,#8b5cf6)'], noite:['Noite','linear-gradient(135deg,#0d1020,#2c1f5e)'], neon:['Neon','linear-gradient(135deg,#c2428a,#8b5cf6)'], grafite:['Grafite','linear-gradient(135deg,#1a1a21,#34343f)'] };
 const FRS = { none:['Sem moldura',0], ring:['Anel',0], double:['Duplo',0], glow:['Brilho',1], pulse:['Pulso animado',1] };
@@ -660,7 +660,7 @@ $('#pfNick').oninput = e => { prof.nick = e.target.value; drawProfile(); };
 $('#pfBio').oninput = e => { prof.bio = e.target.value; drawProfile(); };
 $('#pfEmoji').onchange = e => { prof.emoji = e.target.value; drawProfile(); };
 
-/* imagens: recorta e comprime no navegador, salva no próprio perfil (sem precisar de Storage) */
+
 function toImg(file, w, h) {
   return new Promise((ok, no) => {
     const r = new FileReader(); r.onerror = no;
@@ -700,7 +700,7 @@ $('#pfSave').onclick = async () => {
   $('#pfSave').disabled = false; drawProfile();
 };
 
-/* ---------- Parcerias: adicione novos parceiros neste array ---------- */
+
 const PARTNERS = [
   { name:'Canal oficial do Sashiro Bot', cat:'WhatsApp', featured:true, img:'sashiro.jpg',
     desc:'Novidades, avisos, manutenções e promoções do Sashiro Bot direto no seu WhatsApp.',
@@ -743,7 +743,7 @@ route(); drawProfile();
 </script>
 
 <style>
-/* ---------- cores controladas pelas Configurações ---------- */
+
 :root{--sec:#3b82f6;--rgb:139,92,246;--rgb2:59,130,246}
 body{background-image:radial-gradient(900px 520px at 88% -10%,rgba(var(--rgb),.22),transparent 60%),radial-gradient(760px 520px at -5% 105%,rgba(var(--rgb2),.20),transparent 60%)}
 .side{background:linear-gradient(180deg,var(--bg),var(--s1))}
@@ -777,12 +777,12 @@ body{background-image:radial-gradient(900px 520px at 88% -10%,rgba(var(--rgb),.2
 .cta{border-left-color:var(--sec);background:linear-gradient(90deg,rgba(var(--rgb2),.16),var(--s1))}
 .feats svg{color:var(--sec)}
 
-/* ---------- opções das Configurações ---------- */
+
 .dense .card{padding:16px}.dense .wrap{padding:22px 32px 70px}
 .noglow body{background-image:none}.noglow .welcome::after,.noglow .ph::after{display:none}
 .noanim *,.noanim *::before,.noanim *::after{animation:none!important;transition:none!important}
 
-/* ---------- Termos ---------- */
+
 .term{display:flex;gap:20px;align-items:flex-start}
 .term .n{font:800 46px/1 'Barlow Condensed',sans-serif;background:linear-gradient(180deg,var(--pri2),var(--sec));-webkit-background-clip:text;background-clip:text;color:transparent;min-width:46px}
 .term h3{font-size:26px;font-weight:800;margin-bottom:8px}
@@ -794,7 +794,7 @@ body{background-image:radial-gradient(900px 520px at 88% -10%,rgba(var(--rgb),.2
 .tmeta{color:var(--faint);font-size:12px;margin-top:6px}
 @media(max-width:600px){.term{flex-direction:column;gap:6px}}
 
-/* ---------- Configurações ---------- */
+
 .themes{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:12px}
 .tsw{display:flex;flex-direction:column;gap:9px;padding:10px;border:1px solid var(--line);border-radius:var(--r);background:var(--s2);text-align:left;font-weight:600;font-size:12.5px;color:var(--dim)}
 .tsw i{display:block;height:42px;border-radius:calc(var(--r)/1.5)}
@@ -809,12 +809,12 @@ body{background-image:radial-gradient(900px 520px at 88% -10%,rgba(var(--rgb),.2
 </style>
 
 <script type="module">
-/* ===== Ajuste aqui, se precisar ===== */
-const WA = '5511962201934';   // seu WhatsApp (o mesmo do painel)
+
+const WA = '5511962201934';  
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const I = p => `<svg class="ic" viewBox="0 0 24 24">${p}</svg>`;
 
-/* ---------- Menu lateral + telas novas ---------- */
+
 $('.nav a[data-site]').insertAdjacentHTML('beforebegin',
   `<a href="#termos" data-n="termos">${I('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6"/>')}Termos</a>
    <a href="#config" data-n="config">${I('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>')}Configurações</a>`);
@@ -847,7 +847,7 @@ $('.wrap').insertAdjacentHTML('beforeend', `
   <div id="cfgBox" class="list"></div>
 </section>`);
 
-/* ---------- Configurações: temas e opções ---------- */
+
 const THEMES = {
   violeta:  { n:'Roxo + Azul',     p:'#8b5cf6', s:'#3b82f6', bg:'#0d0a1a', s1:'#15112a', s2:'#1d1738', line:'#2d2650' },
   oceano:   { n:'Oceano',          p:'#0ea5e9', s:'#6366f1', bg:'#07101d', s1:'#0d1a2e', s2:'#132540', line:'#1f3858' },
@@ -1122,7 +1122,6 @@ function routeF() {
 addEventListener('hashchange', routeF);
 routeF();
 </script>
- <!-- ===== COLE ESTE BLOCO INTEIRO LOGO ANTES DE </body> (no fim do index.html) ===== -->
 <style>
 .al-head{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-bottom:20px;margin-bottom:18px;border-bottom:1px solid var(--line)}
 .al-head .ico,.al-plan .ico{width:48px;height:48px;border-radius:var(--r);display:grid;place-items:center;color:var(--pri2);background:rgba(var(--rgb),.14);border:1px solid rgba(var(--rgb),.4);flex-shrink:0}
@@ -1147,7 +1146,7 @@ routeF();
 (function () {
   var ICON_SHIELD = '<svg class="ic" viewBox="0 0 24 24"><path d="M12 2 3 7v6c0 5 3.8 8.7 9 9 5.2-.3 9-4 9-9V7z"/><path d="m9 12 2 2 4-4"/></svg>';
 
-  /* ---------- 1) Seção PLANOS: cabeçalho + bloco "Seu plano atual" ---------- */
+
   var planos = document.getElementById('v-planos');
   if (planos) {
     planos.insertAdjacentHTML('afterbegin',
@@ -1177,7 +1176,7 @@ routeF();
       '</div>');
   }
 
-  /* ---------- 2) DASHBOARD: 3 cards (Plano, Dias restantes, Última movimentação) ---------- */
+  
   var dash = document.getElementById('v-dashboard');
   var grade = dash && dash.querySelector('.grid.g3');
   if (grade) {
@@ -1188,6 +1187,107 @@ routeF();
         '<div class="card stat al-stat"><span class="lbl">Última movimentação</span><b>—</b><span class="dt">Em breve</span></div>' +
       '</div>');
   }
+})();
+</script>
+
+<style>
+.hero2{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:var(--r);padding:36px 40px 34px;margin-bottom:14px;min-height:340px;display:flex;align-items:center;
+  background:
+   radial-gradient(1px 1px at center,rgba(255,255,255,.16) 1px,transparent 1.5px) 0 0/26px 26px,
+   radial-gradient(700px 360px at 8% 0%,rgba(var(--rgb),.28),transparent 65%),
+   radial-gradient(600px 360px at 100% 100%,rgba(var(--rgb2),.22),transparent 65%),
+   var(--bg)}
+.hero2::before{content:'';position:absolute;left:-40px;top:-40px;bottom:-40px;width:230px;transform:skewX(-22deg);background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.01));box-shadow:90px 0 0 rgba(255,255,255,.03);pointer-events:none}
+.hero2>*{position:relative;z-index:1}
+.hero2 .txt{flex:1;min-width:0}
+.hero2 .space{display:flex;align-items:center;gap:12px;margin-bottom:34px}
+.hero2 .space .av{width:46px;height:46px;border:2px solid var(--pri);box-shadow:0 0 0 3px rgba(var(--rgb),.25)}
+.hero2 .space small{display:block;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.hero2 .space b{font-size:15.5px}
+.hero2 .hi{display:flex;align-items:center;gap:8px;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+.hero2 .hi svg{width:15px;height:15px;color:var(--pri2)}
+.hero2 h2{font-size:clamp(46px,7.2vw,92px);font-weight:800;line-height:.95;margin-bottom:16px;word-break:break-word}
+.hero2 h2 span{background:linear-gradient(90deg,var(--pri2),var(--sec));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero2 p{color:var(--tx);opacity:.88;max-width:640px;font-size:15px;line-height:1.7;margin-bottom:22px}
+.hero2 .tags{display:flex;gap:10px;flex-wrap:wrap}
+.hero2 .tg{display:inline-flex;align-items:center;gap:7px;padding:9px 13px;border:1px solid var(--line);background:rgba(0,0,0,.35);border-radius:var(--r);font-size:11.5px;font-weight:700}
+.hero2 .tg svg{width:13px;height:13px}
+.hero2 .tg.g svg{color:var(--ok)}.hero2 .tg.b svg{color:var(--pri2)}.hero2 .tg.y svg{color:var(--warn)}
+.hero2 canvas{flex:0 0 auto;width:270px;height:270px;margin-left:20px;opacity:.95}
+@media(max-width:980px){.hero2{padding:24px 20px;min-height:0}.hero2 canvas{display:none}.hero2 .space{margin-bottom:22px}}
+</style>
+
+<script>
+(function () {
+  var dash = document.getElementById('v-dashboard');
+  if (!dash) return;
+  var old = dash.querySelector('.welcome');
+  if (old) old.remove();
+
+  var S = function (p) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + p + '</svg>'; };
+
+ 
+  dash.insertAdjacentHTML('afterbegin',
+    '<div class="hero2">' +
+      '<div class="txt">' +
+        '<div class="space"><span class="av" id="dAv">?</span>' +
+          '<div><small>Seu espaço no Sashiro</small><b>Sashiro Bot</b></div></div>' +
+        '<div class="hi">' + S('<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2 2M16 16l2 2M18 6l-2 2M8 16l-2 2"/>') + 'Bem-vindo de volta</div>' +
+        '<h2>Olá, <span id="helloName">visitante</span>!</h2>' +
+        '<p>Seu painel está pronto. Acompanhe seu plano, comandos e novidades em uma experiência simples, bonita e organizada.</p>' +
+        '<div class="tags">' +
+          '<span class="tg g">' + S('<circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/>') + 'Conta ativa</span>' +
+          '<span class="tg b">' + S('<path d="M12 2 3 7v6c0 5 3.8 8.7 9 9 5.2-.3 9-4 9-9V7z"/><path d="m9 12 2 2 4-4"/>') + 'Ambiente protegido</span>' +
+          '<span class="tg y">' + S('<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>') + 'Serviços online</span>' +
+        '</div>' +
+      '</div>' +
+      '<canvas id="sphere" width="540" height="540" aria-hidden="true"></canvas>' +
+    '</div>');
+
+
+  var avSrc = document.getElementById('meAv');
+  var dAv = document.getElementById('dAv');
+  if (avSrc && dAv) { dAv.style.backgroundImage = avSrc.style.backgroundImage; dAv.textContent = avSrc.textContent; }
+  var me = document.getElementById('meName'), hn = document.getElementById('helloName');
+  if (me && hn && me.textContent !== 'Visitante') hn.textContent = me.textContent.split(' ')[0];
+
+  /* ---------- esfera de pontinhos girando ---------- */
+  var cv = document.getElementById('sphere'), ctx = cv.getContext('2d');
+  var N = 420, pts = [], G = Math.PI * (3 - Math.sqrt(5));
+  for (var i = 0; i < N; i++) {
+    var y = 1 - (i / (N - 1)) * 2, r = Math.sqrt(1 - y * y), t = G * i;
+    pts.push([Math.cos(t) * r, y, Math.sin(t) * r]);
+  }
+  var ang = 0, W = cv.width, R = W * 0.44;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function color() {
+    var c = getComputedStyle(document.documentElement).getPropertyValue('--pri2').trim();
+    return /^#[0-9a-f]{6}$/i.test(c) ? c : '#a78bfa';
+  }
+  function draw() {
+    ctx.clearRect(0, 0, W, W);
+    var col = color(), ca = Math.cos(ang), sa = Math.sin(ang), tilt = 0.35, ct = Math.cos(tilt), st = Math.sin(tilt);
+    ctx.strokeStyle = 'rgba(255,255,255,.14)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(W / 2, W / 2, R + 6, 0, 7); ctx.stroke();
+    for (var i = 0; i < N; i++) {
+      var p = pts[i];
+      var x = p[0] * ca + p[2] * sa, z = -p[0] * sa + p[2] * ca, yy = p[1];
+      var y2 = yy * ct - z * st, z2 = yy * st + z * ct;
+      var depth = (z2 + 1) / 2;
+      ctx.globalAlpha = 0.15 + depth * 0.85;
+      ctx.fillStyle = depth > 0.7 ? '#ffffff' : col;
+      ctx.beginPath(); ctx.arc(W / 2 + x * R, W / 2 + y2 * R, 1.3 + depth * 2, 0, 7); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+  draw();
+  function loop() {
+    var off = !cv.offsetParent || document.hidden || document.documentElement.classList.contains('noanim');
+    if (!off && !reduce) { ang += 0.004; draw(); }
+    requestAnimationFrame(loop);
+  }
+  loop();
 })();
 </script>
 </body>
