@@ -1122,5 +1122,73 @@ function routeF() {
 addEventListener('hashchange', routeF);
 routeF();
 </script>
+ <!-- ===== COLE ESTE BLOCO INTEIRO LOGO ANTES DE </body> (no fim do index.html) ===== -->
+<style>
+.al-head{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-bottom:20px;margin-bottom:18px;border-bottom:1px solid var(--line)}
+.al-head .ico,.al-plan .ico{width:48px;height:48px;border-radius:var(--r);display:grid;place-items:center;color:var(--pri2);background:rgba(var(--rgb),.14);border:1px solid rgba(var(--rgb),.4);flex-shrink:0}
+.al-head h2{font-size:clamp(34px,4.5vw,52px);font-weight:800;margin:6px 0 8px}
+.al-head p{color:var(--dim);font-size:14px}
+.al-plan{margin-bottom:22px}
+.al-plan .top-row{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.al-plan h3{font-size:40px;font-weight:800;margin:4px 0 6px}
+.al-plan .st{color:var(--faint);font-size:13px}
+.al-plan .soon-tag{margin-left:auto;font-size:10.5px;font-weight:700;letter-spacing:.12em;padding:4px 10px;border-radius:4px;color:#fff;background:linear-gradient(135deg,var(--pri),var(--sec))}
+.al-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.al-metrics .m{padding:18px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg)}
+.al-metrics .m b{display:block;font:800 40px/1 'Barlow Condensed',sans-serif;margin-top:8px;color:var(--tx)}
+.al-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin-top:18px}
+.al-actions .btn:disabled{opacity:.5;cursor:not-allowed;pointer-events:auto;transform:none!important;filter:none!important}
+.al-note{text-align:right;color:var(--faint);font-size:11.5px;margin-top:8px}
+.al-stat b{font-size:56px!important}
+.al-stat .dt{display:block;margin-top:6px}
+</style>
+
+<script>
+(function () {
+  var ICON_SHIELD = '<svg class="ic" viewBox="0 0 24 24"><path d="M12 2 3 7v6c0 5 3.8 8.7 9 9 5.2-.3 9-4 9-9V7z"/><path d="m9 12 2 2 4-4"/></svg>';
+
+  /* ---------- 1) Seção PLANOS: cabeçalho + bloco "Seu plano atual" ---------- */
+  var planos = document.getElementById('v-planos');
+  if (planos) {
+    planos.insertAdjacentHTML('afterbegin',
+      '<div class="al-head">' +
+        '<span class="ico">' + ICON_SHIELD + '</span>' +
+        '<div><span class="lbl" style="color:var(--pri2)">01 / Aluguel de bot</span>' +
+        '<h2>Gerenciar aluguel</h2>' +
+        '<p>Gerencie seus grupos ativos, dias restantes e renove seu plano.</p></div>' +
+      '</div>' +
+      '<div class="card top-a al-plan pv">' +
+        '<div class="top-row">' +
+          '<span class="ico">' + ICON_SHIELD + '</span>' +
+          '<div><span class="lbl" style="color:var(--pri2)">Seu plano atual</span>' +
+          '<h3>—</h3>' +
+          '<div class="st">Ainda não funciona: aqui vai aparecer se o aluguel está ativo e quando vence.</div></div>' +
+          '<span class="soon-tag">EM BREVE</span>' +
+        '</div>' +
+        '<div class="al-metrics">' +
+          '<div class="m"><span class="lbl">Grupos ativos</span><b>—</b></div>' +
+          '<div class="m"><span class="lbl">Dias restantes</span><b>—</b></div>' +
+          '<div class="m"><span class="lbl">Comandos usados</span><b>—</b></div>' +
+        '</div>' +
+        '<div class="al-actions">' +
+          '<button class="btn" type="button" disabled title="Em breve">Renovar plano</button>' +
+        '</div>' +
+        '<div class="al-note">Em breve você poderá renovar e acompanhar tudo por aqui.</div>' +
+      '</div>');
+  }
+
+  /* ---------- 2) DASHBOARD: 3 cards (Plano, Dias restantes, Última movimentação) ---------- */
+  var dash = document.getElementById('v-dashboard');
+  var grade = dash && dash.querySelector('.grid.g3');
+  if (grade) {
+    grade.insertAdjacentHTML('afterend',
+      '<div class="grid g3" style="margin-bottom:14px">' +
+        '<div class="card stat al-stat"><span class="lbl">Plano</span><b>—</b><span class="dt">Em breve</span></div>' +
+        '<div class="card stat al-stat"><span class="lbl">Dias restantes</span><b>—</b><span class="dt">Em breve</span></div>' +
+        '<div class="card stat al-stat"><span class="lbl">Última movimentação</span><b>—</b><span class="dt">Em breve</span></div>' +
+      '</div>');
+  }
+})();
+</script>
 </body>
 </html>
