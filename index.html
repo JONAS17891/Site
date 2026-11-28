@@ -1403,7 +1403,7 @@ const ICO = {
   cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'
 };
 
-let user = null, ud = {}, invoices = [], unsubU = null, unsubI = null;
+let user = null, ud = {}, invoices = [], groups = [], unsubU = null, unsubI = null, unsubG = null;
 
 /* ---------- estado do plano ---------- */
 function planState() {
@@ -1595,12 +1595,72 @@ function drawDash() {
   set(cards[2], last ? D(created(last)) : '—', last ? (R(last.amount) + ' · ' + invStatus(last)[0]) : 'Nenhuma fatura');
 }
 
-const redraw = () => { drawFaturas(); drawAluguel(); drawDash(); };
+/* mantém o cartão "Seu plano" e o menu lateral do painel original em tempo real */
+function drawLegacy() {
+  const ps = planState(), vip = user && ps.active && ud.vip === true;
+  const sp = $('#stPlan'); if (sp) sp.textContent = user ? (ps.active ? ps.name : 'Nenhum') : '—';
+  const ms = $('#meSub'); if (ms && user) ms.textContent = (ps.active ? 'Plano ' + ps.name : 'Sem plano ativo') + (vip ? ' · VIP' : '');
+}
+
+/* ---------- Meus grupos (aba Planos) ---------- */
+const GST = {
+  pending: ['Aguardando o bot', 'st-open'], joining: ['Entrando…', 'st-open'], active: ['Ativo', 'st-paid'],
+  failed: ['Falhou', 'st-over'], removing: ['Saindo…', 'st-none'], expired: ['Plano vencido', 'st-over']
+};
+async function grpCall(payload) {
+  const t = await auth.currentUser.getIdToken();
+  const r = await fetch(API + '/api/grupos', {
+    method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + t }, body: JSON.stringify(payload)
+  });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(d.error || 'Não consegui concluir agora.');
+  return d;
+}
+function ensureGrpBox() {
+  let box = $('#grpBox');
+  if (box) return box;
+  const anchor = $('#v-planos .al-plan'); if (!anchor) return null;
+  box = document.createElement('div'); box.id = 'grpBox'; box.className = 'psec'; box.style.marginTop = '16px';
+  box.innerHTML = `<div class="hd"><span class="ico">${I(ICO.shield)}</span><div><h3>Meus grupos</h3><small>Cole o link de convite do grupo. O bot entra sozinho.</small></div></div>
+    <div class="copy" style="margin:12px 0"><input id="grpLink" placeholder="https://chat.whatsapp.com/..." aria-label="Link do grupo"><button class="btn" id="grpAdd" type="button">Adicionar grupo</button></div>
+    <div class="dt" id="grpHint" style="margin-bottom:10px"></div><div id="grpList"></div>`;
+  anchor.insertAdjacentElement('afterend', box);
+  $('#grpAdd').onclick = async () => {
+    const b = $('#grpAdd'), inp = $('#grpLink'), link = inp.value.trim();
+    if (!link) return;
+    b.disabled = true; const old = b.textContent; b.textContent = 'Enviando…';
+    try { await grpCall({ action: 'add', link }); inp.value = ''; }
+    catch (e) { alert(e.message); }
+    b.disabled = false; b.textContent = old;
+  };
+  box.addEventListener('click', async e => {
+    const b = e.target.closest('[data-grm]'); if (!b) return;
+    if (!confirm('Remover este grupo? O bot vai sair dele.')) return;
+    b.disabled = true;
+    try { await grpCall({ action: 'remove', id: b.dataset.grm }); } catch (err) { alert(err.message); b.disabled = false; }
+  });
+  return box;
+}
+function drawGrupos() {
+  const box = ensureGrpBox(); if (!box) return;
+  const ps = planState();
+  $('#grpHint').textContent = !user ? 'Entre com sua conta Google para adicionar grupos.'
+    : !ps.active ? 'Ative um plano para adicionar grupos.' : '';
+  $('#grpAdd').disabled = !user || !ps.active;
+  const lista = groups.filter(g => g.status !== 'removed')
+    .sort((a, b) => (b.createdAt?.toMillis?.() || 0) - (a.createdAt?.toMillis?.() || 0));
+  $('#grpList').innerHTML = !user ? '' : lista.length ? `<div class="tw"><table class="tbl"><thead><tr><th>Grupo</th><th>Status</th><th></th></tr></thead><tbody>${
+    lista.map(g => { const [l, c] = GST[g.status] || [g.status, 'st-none'];
+      return `<tr><td>${esc(g.groupName || 'Grupo …' + String(g.inviteCode || '').slice(-4))}${g.status === 'failed' && g.error ? `<div class="dt">${esc(g.error)}</div>` : ''}</td><td><span class="sbadge ${c}">${l}</span></td><td>${['pending', 'joining', 'active', 'failed'].includes(g.status) ? `<button class="btn ghost" data-grm="${esc(g.id)}" type="button">Remover</button>` : ''}</td></tr>`; }).join('')
+  }</tbody></table></div>` : '<div class="dt">Nenhum grupo adicionado ainda.</div>';
+}
+
+const redraw = () => { drawFaturas(); drawAluguel(); drawDash(); drawLegacy(); drawGrupos(); };
 
 /* ---------- dados em tempo real ---------- */
 onAuthStateChanged(auth, u => {
-  user = u; ud = {}; invoices = [];
-  unsubU && unsubU(); unsubI && unsubI(); unsubU = unsubI = null;
+  user = u; ud = {}; invoices = []; groups = [];
+  unsubU && unsubU(); unsubI && unsubI(); unsubG && unsubG(); unsubU = unsubI = unsubG = null;
   redraw();
   if (!u) return;
   unsubU = onSnapshot(doc(db, 'users', u.uid), s => { ud = s.exists() ? s.data() : {}; redraw(); }, e => console.warn(e));
@@ -1608,6 +1668,9 @@ onAuthStateChanged(auth, u => {
     invoices = s.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => created(b) - created(a));
     redraw();
     invoices.filter(i => i.status === 'pending' && i.paymentId).forEach(i => { if (!checked.has(i.id)) { checked.add(i.id); verificar(i.id); } });
+  }, e => console.warn(e));
+  unsubG = onSnapshot(query(collection(db, 'groups'), where('uid', '==', u.uid)), s => {
+    groups = s.docs.map(d => ({ id: d.id, ...d.data() })); redraw();
   }, e => console.warn(e));
 });
 redraw();
