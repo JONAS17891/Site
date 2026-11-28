@@ -18,6 +18,49 @@ function assinaturaOk(req, dataId) {
   return a.length === b.length && crypto.timingSafeEqual(a, b);
 }
 
+// ---------- Livro de vendas (só registro, não mexe em dinheiro nem em plano) ----------
+const centavos = v => Math.round(Number(v || 0) * 100);
+
+// Grava/atualiza a venda em "sales". O ID do documento é o ID do pagamento no Mercado Pago,
+// então o aviso repetido do gateway atualiza a mesma linha e nunca conta em dobro.
+async function registrarVenda(admin, db, pay, invoiceId) {
+  const inv = (await db.collection('invoices').doc(String(invoiceId)).get()).data() || {};
+  const bruto = centavos(pay.transaction_amount);
+  const liquidoMp = pay.transaction_details && pay.transaction_details.net_received_amount;
+  const liquido = liquidoMp != null ? centavos(liquidoMp) : bruto;
+  const reembolsado = centavos(pay.transaction_amount_refunded);
+  const pagoEm = pay.date_approved ? new Date(pay.date_approved) : new Date();
+  await db.collection('sales').doc(String(pay.id)).set({
+    source: 'mercadopago',
+    paymentId: String(pay.id),
+    invoiceId: String(invoiceId),
+    uid: String(inv.uid || ''),
+    email: String(inv.email || (pay.payer && pay.payer.email) || ''),
+    plan: String(inv.plan || inv.planName || inv.planId || ''),
+    period: String(inv.period || inv.periodLabel || inv.label || ''),
+    description: String(pay.description || ''),
+    method: String(pay.payment_method_id || ''),
+    status: bruto > 0 && reembolsado >= bruto ? 'refunded' : 'paid',
+    amountCents: bruto,
+    netCents: liquido,
+    refundedCents: reembolsado,
+    paidAt: admin.firestore.Timestamp.fromDate(pagoEm),
+    updatedAt: admin.firestore.FieldValue.serverTimestamp()
+  }, { merge: true });
+}
+
+// Reembolso/estorno total: marca a venda como reembolsada (some do total).
+async function registrarEstorno(admin, db, pay) {
+  const sref = db.collection('sales').doc(String(pay.id));
+  const s = await sref.get();
+  if (!s.exists) return;
+  await sref.update({
+    status: 'refunded',
+    refundedCents: centavos(pay.transaction_amount_refunded) || s.data().amountCents || 0,
+    updatedAt: admin.firestore.FieldValue.serverTimestamp()
+  });
+}
+
 module.exports = async (req, res) => {
   if (req.method !== 'POST') return res.status(200).send('ok');
 
@@ -40,11 +83,16 @@ module.exports = async (req, res) => {
     if (pay.status === 'approved') {
       const r = await ativar(admin, db, String(invoiceId), pay);
       console.log('webhook', dataId, invoiceId, r);
+      // Registrar a venda nunca pode atrapalhar a ativação do plano.
+      try { await registrarVenda(admin, db, pay, invoiceId); }
+      catch (e) { console.error('Falha ao registrar a venda (o plano foi ativado normalmente):', e.message); }
     } else if (['cancelled', 'rejected'].includes(pay.status)) {
       const s = await iref.get();
       if (s.exists && s.data().status === 'pending')
         await iref.update({ status: pay.status_detail === 'expired' ? 'expired' : 'cancelled' });
     } else if (['refunded', 'charged_back'].includes(pay.status)) {
+      try { await registrarEstorno(admin, db, pay); }
+      catch (e) { console.error('Falha ao registrar o reembolso no livro de vendas:', e.message); }
       const s = await iref.get();
       if (s.exists && s.data().status === 'paid')
         await iref.update({ status: 'refunded', needsReview: true });
