@@ -121,6 +121,15 @@ h1{font-size:28px;font-weight:600;letter-spacing:-.025em;margin:4px 0 28px}
 .typ span{width:7px;height:7px;border-radius:50%;background:#9a978d;animation:tdot 1.1s ease infinite}
 .typ span:nth-child(2){animation-delay:.15s}.typ span:nth-child(3){animation-delay:.3s}
 @keyframes tdot{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-5px);opacity:1}}
+/* vendas */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-bottom:16px}
+.kpi{background:var(--sf);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.kpi .t{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);font-weight:600}
+.kpi .n{font-size:28px;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin-top:4px}
+.kpi .s{font-size:12px;color:var(--ink2);margin-top:2px}
+.val{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.val.neg{color:var(--bad);text-decoration:line-through;font-weight:500}
+.tag.ok{background:#e3f4ee;color:var(--ok)}.tag.bad{background:#fdeceb;color:var(--bad)}
 @media(max-width:860px){.sup{grid-template-columns:1fr;height:auto}.sup.sel #sList{display:none}.sup:not(.sel) #sThread{display:none}.sup-p{min-height:70vh}.back{display:inline-block}.mb{max-width:92%}}
 @media(max-width:860px){
 #app{grid-template-columns:1fr}
@@ -153,6 +162,7 @@ main{padding:24px 16px 90px}h1{font-size:23px;margin-bottom:20px}.avg{font-size:
     <nav id="nav">
       <span id="ind"></span>
       <button class="nav-i on" data-tab="overview"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Visão geral</button>
+      <button class="nav-i" data-tab="sales"><svg viewBox="0 0 24 24"><path d="M12 3v18M16.5 7.5C16.5 6 14.5 5 12 5S7.5 6 7.5 8s2 2.7 4.5 3.2 4.5 1.2 4.5 3.3-2 3-4.5 3-4.5-1-4.5-2.5"/></svg>Vendas</button>
       <button class="nav-i" data-tab="updates"><svg viewBox="0 0 24 24"><path d="M4 11v3a1 1 0 0 0 1 1h2l5 4V6L7 10H5a1 1 0 0 0-1 1zM16 9a4 4 0 0 1 0 6"/></svg>Avisos</button>
       <button class="nav-i" data-tab="plans"><svg viewBox="0 0 24 24"><path d="M3 7h18v12H3zM3 11h18M7 15h3"/></svg>Planos e preços</button>
       <button class="nav-i" data-tab="reviews"><svg viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.2 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg>Avaliações</button>
@@ -180,6 +190,32 @@ main{padding:24px 16px 90px}h1{font-size:23px;margin-bottom:20px}.avg{font-size:
       </div>
     </section>
 
+    <section id="t-sales" class="pane">
+      <div class="chips" id="salesChips" style="margin-bottom:16px">
+        <button class="chip on" data-p="month">Este mês</button>
+        <button class="chip" data-p="today">Hoje</button>
+        <button class="chip" data-p="7d">Últimos 7 dias</button>
+        <button class="chip" data-p="all">Tudo</button>
+      </div>
+      <div class="kpis" id="salesKpis"></div>
+      <div class="card"><h2>Por plano</h2><div id="salesPlans"></div></div>
+      <div class="card">
+        <h2>Vendas <span class="sm" id="salesCount"></span></h2>
+        <div id="salesList" class="stag"></div>
+        <div class="foot sm">As vendas do Mercado Pago entram sozinhas quando o Pix é pago. Este painel só registra e soma: não saca nem mexe em dinheiro.</div>
+      </div>
+      <div class="card">
+        <h2>Lançar venda manual</h2>
+        <div class="sm" style="margin-bottom:14px">Para Pix que você confirmou na mão, fora do gateway. Só entra na soma, não ativa plano de ninguém.</div>
+        <div class="grid">
+          <label>Valor (R$)<input id="mValor" inputmode="decimal" placeholder="18,00"></label>
+          <label>Descrição<input id="mDesc" maxlength="80" placeholder="Ex.: VIP 30 dias — João"></label>
+          <label>Data<input id="mData" type="date"></label>
+        </div>
+        <button class="btn pri" id="btnManual">Adicionar venda</button>
+      </div>
+    </section>
+
     <section id="t-updates" class="pane">
       <div class="card">
         <h2>Novo aviso</h2>
@@ -198,7 +234,7 @@ main{padding:24px 16px 90px}h1{font-size:23px;margin-bottom:20px}.avg{font-size:
 
     <section id="t-plans" class="pane">
       <div class="card sm" style="padding:16px 22px">Altere preços, períodos e benefícios e clique em <b>Salvar planos</b>. O site atualiza sozinho, sem editar código. Em "Dias" use um número ou <code>perm</code> (permanente).</div>
-      <div id="plansBox">o</div>
+      <div id="plansBox"></div>
       <div class="savebar"><button class="btn pri" id="btnSavePlans">Salvar planos</button><button class="btn" id="btnResetPlans">Restaurar padrão do site</button></div>
     </section>
 
@@ -233,7 +269,7 @@ main{padding:24px 16px 90px}h1{font-size:23px;margin-bottom:20px}.avg{font-size:
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
 import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
-import { getFirestore, collection, doc, getDoc, getDocs, addDoc, setDoc, updateDoc, deleteDoc, query, orderBy, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+import { getFirestore, collection, doc, getDoc, getDocs, addDoc, setDoc, updateDoc, deleteDoc, query, orderBy, onSnapshot, serverTimestamp, Timestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
 const app = initializeApp({
   apiKey: "AIzaSyDMLR2LZVvCTKfuyFUnjqo6fWaZxiO1NFA",
@@ -303,7 +339,7 @@ onAuthStateChanged(auth, user => {
 
 /* ---------- Seções ---------- */
 const META = {
-  overview: ['Resumo', 'Visão geral'], updates: ['Comunicação', 'Avisos'],
+  overview: ['Resumo', 'Visão geral'], sales: ['Financeiro', 'Vendas'], updates: ['Comunicação', 'Avisos'],
   plans: ['Catálogo', 'Planos e preços'], support: ['Atendimento', 'Suporte'], reviews: ['Clientes', 'Avaliações'], users: ['Clientes', 'Contas']
 };
 let cur = '';
@@ -318,7 +354,7 @@ function showTab(tab, first) {
   document.querySelectorAll('.pane').forEach(p => p.classList.toggle('on', p.id === 't-' + tab));
   $('#eyebrow').textContent = META[tab][0]; $('#pageTitle').textContent = META[tab][1];
   moveInd(); if (first) requestAnimationFrame(() => $('#ind').classList.add('ready'));
-  ({ overview: loadOverview, updates: loadUpdates, plans: loadPlans, reviews: loadReviews, support: () => drawSup(), users: loadUsers })[tab]();
+  ({ overview: loadOverview, sales: loadSales, updates: loadUpdates, plans: loadPlans, reviews: loadReviews, support: () => drawSup(), users: loadUsers })[tab]();
 }
 document.querySelectorAll('.nav-i').forEach(b => b.onclick = () => showTab(b.dataset.tab));
 addEventListener('resize', moveInd);
@@ -367,6 +403,93 @@ function drawReviews() {
 $('#revList').onclick = async e => {
   const b = e.target.closest('[data-del]'); if (!b || !await ask('Apagar esta avaliação? Ela some do site e do gráfico.')) return;
   try { await deleteDoc(doc(db, 'reviews', b.dataset.del)); say('Avaliação apagada.'); await fetchReviews(); drawReviews(); } catch (err) { fail(err); }
+};
+
+/* ---------- Vendas (só registro e soma; não saca nem mexe em dinheiro) ---------- */
+let sales = [], salesP = 'month';
+const brl = c => ((Number(c) || 0) / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+const hojeISO = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const salesStart = () => {
+  const n = new Date();
+  if (salesP === 'today') return new Date(n.getFullYear(), n.getMonth(), n.getDate());
+  if (salesP === '7d') return new Date(Date.now() - 7 * 864e5);
+  if (salesP === 'month') return new Date(n.getFullYear(), n.getMonth(), 1);
+  return null;
+};
+// Valores que contam: venda reembolsada não entra; reembolso parcial é descontado.
+const efetivo = s => {
+  const bruto = Number(s.amountCents) || 0, liq = s.netCents != null ? Number(s.netCents) : bruto, rb = Number(s.refundedCents) || 0;
+  if (s.status === 'refunded') return { g: 0, n: 0, r: bruto, pago: false };
+  return { g: Math.max(0, bruto - rb), n: Math.max(0, liq - rb), r: rb, pago: true };
+};
+async function loadSales() {
+  $('#mData').value = $('#mData').value || hojeISO();
+  try {
+    const s = await getDocs(query(collection(db, 'sales'), orderBy('paidAt', 'desc')));
+    sales = s.docs.map(d => ({ id: d.id, ...d.data() }));
+    drawSales();
+  } catch (e) { fail(e); }
+}
+function drawSales() {
+  const ini = salesStart();
+  const list = sales.filter(s => !ini || (s.paidAt?.toDate && s.paidAt.toDate() >= ini));
+  let g = 0, n = 0, r = 0, qtd = 0; const porPlano = new Map();
+  list.forEach(s => {
+    const e = efetivo(s); g += e.g; n += e.n; r += e.r; if (e.pago) qtd++;
+    if (e.pago) {
+      const nome = (s.plan ? s.plan + (s.period ? ' · ' + s.period : '') : s.description) || 'Sem descrição';
+      const p = porPlano.get(nome) || { q: 0, g: 0 }; p.q++; p.g += e.g; porPlano.set(nome, p);
+    }
+  });
+  const ticket = qtd ? Math.round(g / qtd) : 0;
+  $('#salesKpis').innerHTML = [
+    ['Faturado', brl(g), 'valor bruto das vendas'],
+    ['Recebido (líquido)', brl(n), 'depois da taxa do Mercado Pago'],
+    ['Vendas', String(qtd), 'ticket médio ' + brl(ticket)],
+    ['Reembolsado', brl(r), 'já descontado do faturado']
+  ].map(k => `<div class="kpi"><div class="t">${k[0]}</div><div class="n">${k[1]}</div><div class="s">${k[2]}</div></div>`).join('');
+  const planos = [...porPlano.entries()].sort((a, b) => b[1].g - a[1].g);
+  $('#salesPlans').innerHTML = planos.length ? planos.map(([nome, p]) =>
+    `<div class="row"><div><b>${esc(nome)}</b> <span class="sm">${p.q} ${p.q === 1 ? 'venda' : 'vendas'}</span></div><span class="val">${brl(p.g)}</span></div>`).join('') : '<div class="empty">Nenhuma venda neste período.</div>';
+  $('#salesCount').textContent = list.length ? '(' + list.length + ')' : '';
+  $('#salesList').innerHTML = list.length ? list.map(s => {
+    const e = efetivo(s), manual = s.source === 'manual';
+    const nome = (s.plan ? s.plan + (s.period ? ' · ' + s.period : '') : s.description) || 'Sem descrição';
+    const sub = [fdate(s.paidAt), manual ? 'lançada manualmente' : (s.method || 'Mercado Pago'), s.email].filter(Boolean).join(' · ');
+    return `<div class="row"><div style="flex:1;min-width:220px"><b>${esc(nome)}</b>
+      <span class="tag ${e.pago ? 'ok' : 'bad'}">${e.pago ? (e.r ? 'Reembolso parcial' : 'Pago') : 'Reembolsado'}</span>${manual ? '<span class="tag">Manual</span>' : ''}
+      <div class="sm">${esc(sub)}</div></div>
+      <div class="inline"><span class="val ${e.pago ? '' : 'neg'}">${brl(s.amountCents)}</span>
+      ${manual ? `<button class="btn danger" data-del="${esc(s.id)}">Apagar</button>` : ''}</div></div>`;
+  }).join('') : '<div class="empty">Nenhuma venda neste período.</div>';
+  stag($('#salesList'));
+}
+$('#salesChips').onclick = e => {
+  const b = e.target.closest('.chip'); if (!b) return; salesP = b.dataset.p;
+  document.querySelectorAll('#salesChips .chip').forEach(c => c.classList.toggle('on', c === b)); drawSales();
+};
+$('#salesList').onclick = async e => {
+  const b = e.target.closest('[data-del]'); if (!b || !await ask('Apagar esta venda lançada manualmente?')) return;
+  try { await deleteDoc(doc(db, 'sales', b.dataset.del)); say('Venda apagada.'); loadSales(); } catch (err) { fail(err); }
+};
+const lerValor = v => {
+  const t = String(v || '').trim().replace(/[^\d.,]/g, '');
+  const num = t.includes(',') ? Number(t.replace(/\./g, '').replace(',', '.')) : Number(t);
+  return Math.round(num * 100);
+};
+$('#btnManual').onclick = async () => {
+  const cents = lerValor($('#mValor').value), desc = $('#mDesc').value.trim(), dia = $('#mData').value || hojeISO();
+  if (!(cents > 0)) return say('Digite um valor maior que zero.', true);
+  if (!desc) return say('Escreva uma descrição.', true);
+  try {
+    await addDoc(collection(db, 'sales'), {
+      source: 'manual', status: 'paid', description: desc, method: 'manual',
+      amountCents: cents, netCents: cents, refundedCents: 0,
+      paidAt: Timestamp.fromDate(new Date(dia + 'T12:00:00')), createdAt: serverTimestamp()
+    });
+    $('#mValor').value = ''; $('#mDesc').value = '';
+    say('Venda adicionada.'); loadSales();
+  } catch (e) { fail(e); }
 };
 
 /* ---------- Avisos ---------- */
@@ -484,7 +607,7 @@ function drawSup() {
     <small>${esc(t.name)} · ${esc(t.category || '')} · ${fdate(t.updatedAt)}</small><small>${esc(t.lastText || '')}</small></button>`).join('') || '<div class="empty">Nenhum chamado.</div>';
   stag($('#supItems'));
 }
-$('#supChips').onclick = e => { const b = e.target.closest('.chip'); if (!b) return; supF = b.dataset.f; document.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === b)); drawSup(); };
+$('#supChips').onclick = e => { const b = e.target.closest('.chip'); if (!b) return; supF = b.dataset.f; document.querySelectorAll('#supChips .chip').forEach(c => c.classList.toggle('on', c === b)); drawSup(); };
 $('#supSearch').oninput = drawSup;
 $('#supItems').onclick = e => { const b = e.target.closest('[data-id]'); if (b) openSup(b.dataset.id); };
 function openSup(id) {
