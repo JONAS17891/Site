@@ -1285,92 +1285,10 @@ routeF();
   loop();
 })();
 </script>
- <!-- ===== COLE ESTE BLOCO INTEIRO LOGO ANTES DE </body> (por último, depois dos outros blocos) ===== -->
-<script type="module">
-(function () {
-  var $ = function (s) { return document.querySelector(s); };
-  var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
-  var I = function (p) { return '<svg class="ic" viewBox="0 0 24 24">' + p + '</svg>'; };
-  var P = {
-    link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
-    copy: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>',
-    users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14a6 6 0 0 1 3.5 6"/>',
-    click: '<path d="m9 9 11 4-5 2-2 5z"/><path d="M5 3v3M3 5h3M7.5 7.5 6 6"/>',
-    check: '<path d="M20 6 9 17l-5-5"/>',
-    gift: '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v9h14v-9M8 8a2.5 2.5 0 1 1 4-2c0 1-1 2-4 2zM16 8a2.5 2.5 0 1 0-4-2c0 1 1 2 4 2z"/>',
-    shield: '<path d="M12 2 3 7v6c0 5 3.8 8.7 9 9 5.2-.3 9-4 9-9V7z"/>'
-  };
-
-  /* ---------- link no menu, dentro do grupo Financeiro ---------- */
-  var linkHtml = '<a href="#afiliados" data-a="afiliados">' + I(P.users) + 'Afiliados<b class="pill">Em breve</b></a>';
-  var apoiar = $('.nav a[data-f="apoiar"]');
-  if (apoiar) apoiar.insertAdjacentHTML('afterend', linkHtml);
-  else $('.nav a[data-site]').insertAdjacentHTML('beforebegin', linkHtml);
-
-  /* ---------- tela ---------- */
-  var stat = function (l, ico, sub) {
-    return '<div class="card stat" style="display:flex;gap:14px;align-items:center">' +
-      '<span class="ico" style="width:42px;height:42px;border-radius:var(--r);display:grid;place-items:center;background:rgba(var(--rgb),.14);color:var(--pri2);flex-shrink:0">' + I(P[ico]) + '</span>' +
-      '<div><span class="lbl">' + l + '</span><b style="font-size:34px;margin-top:4px">—</b><span class="dt">' + sub + '</span></div></div>';
-  };
-
-  $('.wrap').insertAdjacentHTML('beforeend',
-  '<section class="view pv" id="v-afiliados">' +
-    '<div class="soon"><b>EM BREVE</b>Prévia da interface. O programa de afiliados ainda não funciona.</div>' +
-    '<div class="ph">' +
-      '<span class="lbl">Sashiro Bot / Afiliados</span>' +
-      '<h2>Indique e ganhe.</h2>' +
-      '<p>Divida seu link com amigos e donos de grupo. Quando alguém alugar o Sashiro pelo seu link, a indicação fica registrada na sua conta.</p>' +
-      '<div class="row"><button class="btn" type="button" disabled title="Em breve">' + I(P.copy) + 'Copiar meu link<span class="xt">EM BREVE</span></button></div>' +
-    '</div>' +
-    '<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-bottom:16px">' +
-      stat('Cliques no link', 'click', 'Pessoas que abriram') +
-      stat('Indicados', 'users', 'Entraram pelo seu link') +
-      stat('Vendas confirmadas', 'check', 'Pagamento aprovado') +
-      stat('Recompensa', 'gift', 'A definir') +
-    '</div>' +
-    '<div class="psec">' +
-      '<div class="hd"><span class="ico">' + I(P.link) + '</span><div><h3>Seu link de indicação</h3><small>Cada pessoa terá um link só dela.</small></div></div>' +
-      '<div class="fbody"><span class="lbl">Link</span>' +
-        '<div class="copy"><input disabled value="seusite.com/?ref=SEUCODIGO" aria-label="Seu link"><button class="btn ghost" disabled title="Em breve">' + I(P.copy) + '</button></div>' +
-        '<div class="mp">' + I(P.shield) + 'A venda só conta depois do pagamento confirmado.</div>' +
-      '</div>' +
-    '</div>' +
-    '<div class="two">' +
-      '<div class="psec" style="margin:0">' +
-        '<div class="hd"><span class="ico">' + I(P.users) + '</span><div><h3>Seus indicados</h3><small>Quem entrou pelo seu link.</small></div></div>' +
-        '<div class="tw"><table class="tbl"><thead><tr><th>Pessoa</th><th>Plano</th><th>Status</th><th>Data</th></tr></thead><tbody>' +
-          '<tr><td colspan="4" style="text-align:center;color:var(--faint);padding:28px">Nenhuma indicação ainda.</td></tr>' +
-        '</tbody></table></div>' +
-      '</div>' +
-      '<div class="psec" style="margin:0">' +
-        '<div class="hd"><span class="ico">' + I(P.gift) + '</span><div><h3>Como funciona</h3><small>Simples e sem pegadinha.</small></div></div>' +
-        '<ol class="steps">' +
-          '<li><span class="n">1</span><div><b>Pegue seu link</b><span>Ele aparece aqui quando você entra com o Google.</span></div></li>' +
-          '<li><span class="n">2</span><div><b>Compartilhe</b><span>Mande para amigos e donos de grupo.</span></div></li>' +
-          '<li><span class="n">3</span><div><b>Eles alugam</b><span>A indicação é ligada a você.</span></div></li>' +
-          '<li><span class="n">4</span><div><b>Você ganha</b><span>A venda conta quando o pagamento é confirmado.</span></div></li>' +
-        '</ol>' +
-      '</div>' +
-    '</div>' +
-  '</section>');
-
-  /* ---------- rota ---------- */
-  function routeA() {
-    var id = location.hash.slice(1), mine = id === 'afiliados';
-    $$('.nav a[data-a]').forEach(function (a) { a.classList.toggle('on', mine); });
-    if (!mine) return;
-    $$('.view').forEach(function (v) { v.classList.toggle('on', v.id === 'v-afiliados'); });
-    $$('.nav a[data-v],.nav a[data-n],.nav a[data-f]').forEach(function (a) { a.classList.remove('on'); });
-    $('#topTitle').textContent = 'Afiliados';
-    document.body.classList.remove('menu-open');
-  }
-  addEventListener('hashchange', routeA);
-  routeA();
-})();
-</script>
 <!-- ===== COLE ESTE BLOCO INTEIRO NO index.html, LOGO ANTES DE </body>, DEPOIS DE TODOS OS OUTROS BLOCOS ===== -->
+<!-- (apague o bloco de pagamentos anterior antes de colar este) -->
 <style>
+/* ---- Pix na tela ---- */
 .pxbg{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.72);display:grid;place-items:center;padding:16px;overflow-y:auto}
 .pxm{width:100%;max-width:440px;background:var(--s1);border:1px solid var(--line);border-top:2px solid var(--sec);border-radius:var(--r);padding:24px;text-align:center}
 .pxm h3{font-size:34px;font-weight:800;margin:6px 0 2px}
@@ -1380,12 +1298,35 @@ routeF();
 .pxm .ok{color:var(--ok)}
 .btn-pix{margin-bottom:10px}
 .inv-tbl .btn{padding:6px 12px;font-size:12px}
+/* ---- escolha da forma de pagamento ---- */
+.pmbg{position:fixed;inset:0;z-index:210;background:rgba(0,0,0,.74);display:grid;place-items:center;padding:16px;overflow-y:auto}
+.pmm{position:relative;width:100%;max-width:460px;background:var(--s1);border:1px solid var(--line);border-top:2px solid var(--pri);border-radius:var(--r);padding:24px}
+.pmm h3{font-size:38px;font-weight:800;margin:6px 0 16px}
+.pmx{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--s2);color:var(--dim);font-size:14px;cursor:pointer;display:grid;place-items:center}
+.pmsum{border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:14px;background:var(--bg)}
+.pmsum .pmt{font-weight:700;margin-top:4px}
+.pmsum b{display:block;font:800 36px/1 'Barlow Condensed',sans-serif;color:var(--pri2);margin-top:8px}
+.pmopt{display:flex;gap:14px;align-items:center;width:100%;text-align:left;padding:14px;border:1px solid var(--line);border-radius:var(--r);background:var(--s2);margin-bottom:10px;cursor:pointer;color:inherit;font:inherit}
+.pmopt .pico{width:42px;height:42px;border-radius:var(--r);display:grid;place-items:center;flex-shrink:0;background:rgba(var(--rgb),.14);color:var(--pri2)}
+.pmopt .ptx{flex:1;min-width:0}.pmopt .ptx b{display:block;font-size:15px}.pmopt .ptx small{color:var(--faint);font-size:12.5px}
+.pmopt .pr{width:20px;height:20px;border-radius:50%;border:2px solid var(--line);flex-shrink:0;box-sizing:border-box}
+.pmopt.on{border-color:var(--pri);background:rgba(var(--rgb),.12)}
+.pmopt.on .pr{border:6px solid var(--pri)}
+.pmopt.mp .pico{background:rgba(0,158,227,.14);color:#009ee3}
+.pmopt.mp.on{border-color:#009ee3;background:rgba(0,158,227,.10)}
+.pmopt.mp.on .pr{border-color:#009ee3}
+.pmgo{width:100%;padding:14px;margin-top:6px}
+.pmgo[data-m="mp"]{background:#009ee3!important;border-color:#009ee3!important;color:#fff!important}
+.pmft{display:flex;gap:6px;align-items:center;justify-content:center;margin-top:12px}
+.pmft .ic{width:14px;height:14px}
+.pmv .amts{margin:0 0 14px}
+.pmv .amts button{flex:1;min-width:88px}
 </style>
 
 <script type="module">
 import { getApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
-import { getFirestore, collection, doc, query, where, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+import { getFirestore, collection, doc, getDoc, query, where, orderBy, limit, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
 const app = getApp(), auth = getAuth(app), db = getFirestore(app);
 // Se o painel e a API estiverem no mesmo domínio da Vercel, deixe vazio.
@@ -1400,10 +1341,16 @@ const ICO = {
   receipt:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/>',
   shield:'<path d="M12 2 3 7v6c0 5 3.8 8.7 9 9 5.2-.3 9-4 9-9V7z"/><path d="m9 12 2 2 4-4"/>',
   check:'<path d="M20 6 9 17l-5-5"/>', clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
-  cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'
+  cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  heart:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>',
+  trophy:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  qr:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v.01M14 21h3M21 17v4"/>',
+  card:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>'
 };
 
-let user = null, ud = {}, invoices = [], groups = [], unsubU = null, unsubI = null, unsubG = null;
+let user = null, ud = {}, invoices = [], groups = [], features = [], stats = {}, ranking = [];
+let unsubU = null, unsubI = null, unsubG = null, confirmando = false;
 
 /* ---------- estado do plano ---------- */
 function planState() {
@@ -1417,26 +1364,114 @@ function invStatus(i) {
   return ({ paid:['Paga','st-paid'], cancelled:['Cancelada','st-none'], expired:['Expirada','st-over'],
             refunded:['Reembolsada','st-none'], amount_mismatch:['Em análise','st-over'] })[i.status] || [i.status, 'st-none'];
 }
-const payable = i => i.status === 'pending' && i.qr && Number(i.expiresAt) > Date.now();
+const payable = i => i.status === 'pending' && (i.qr || i.checkoutUrl) && Number(i.expiresAt) > Date.now();
 const code = i => 'FAT-' + String(i.id).slice(0, 8).toUpperCase();
 const created = i => i.createdAt?.toMillis?.() || 0;
 
-/* ---------- login ---------- */
+/* ---------- login e chamadas ao servidor ---------- */
 const login = () => signInWithPopup(auth, new GoogleAuthProvider()).catch(e => console.error(e));
 
-/* pergunta ao servidor se o Pix foi pago (não depende do webhook) */
-async function verificar(id) {
-  try {
-    const t = await auth.currentUser.getIdToken();
-    const r = await fetch(API + '/api/verificar', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + t },
-      body: JSON.stringify({ invoiceId: id })
-    });
-    return await r.json().catch(() => ({}));
-  } catch (e) { return {}; }
+async function apiPost(ep, payload) {
+  const t = await auth.currentUser.getIdToken();
+  const r = await fetch(API + ep, {
+    method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + t }, body: JSON.stringify(payload)
+  });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(d.error || 'Não consegui concluir agora.');
+  return d;
 }
+const grpCall = (payload, ep) => apiPost(ep || '/api/grupos', payload);
+/* pergunta ao servidor se a fatura foi paga (não depende do webhook) */
+async function verificar(id) { try { return await apiPost('/api/verificar', { invoiceId: id }); } catch (e) { return {}; } }
 const checked = new Set();
+
+/* ---------- tabela de planos (mesma do servidor; config/plans tem prioridade) ---------- */
+const PP = (label, days, p99, p100) => ({ label, days, p99, p100 });
+let plansData = [
+  { vip: false, badge: 'Base', title: 'Sashiro Base', periods: [PP('1 dia', 1, 1, 1.5), PP('7 dias', 7, 5, 7), PP('15 dias', 15, 10, 14), PP('30 dias', 30, 18, 25), PP('Permanente', 'perm', 90, 130)] },
+  { vip: true, badge: 'VIP', title: 'Sashiro VIP', periods: [PP('1 dia', 1, 2, 3), PP('7 dias', 7, 9, 13), PP('15 dias', 15, 18, 25), PP('30 dias', 30, 32, 45), PP('Permanente', 'perm', 160, 220)] }
+];
+getDoc(doc(db, 'config', 'plans')).then(s => {
+  if (s.exists() && Array.isArray(s.data().list) && s.data().list.length) plansData = s.data().list;
+}).catch(() => {});
+const tierTxt = t => t === 'p99' ? 'até 99 membros' : '100+ membros';
+
+/* ---------- escolha da forma de pagamento (Pix no site ou Mercado Pago) ---------- */
+let pmSel = 'pix';
+const closePay = () => $('#pmbg')?.remove();
+addEventListener('keydown', e => { if (e.key === 'Escape') closePay(); });
+
+function openPay(sum, payload) {
+  closePay(); pmSel = 'pix';
+  document.body.insertAdjacentHTML('beforeend', `<div class="pmbg" id="pmbg"><div class="pmm" role="dialog" aria-modal="true" aria-label="Pagamento">
+    <button class="pmx" id="pmX" type="button" aria-label="Fechar">✕</button>
+    <span class="lbl" style="color:var(--pri2)">Sashiro Bot · Pagamento</span><h3>Pagamento</h3>
+    <div class="pmsum"><span class="lbl">Você está pagando</span><div class="pmt">${esc(sum.title)}</div>${sum.sub ? `<div class="dt">${esc(sum.sub)}</div>` : ''}<b>${R(sum.amount)}</b></div>
+    <button class="pmopt on" type="button" data-m="pix"><span class="pico">${I(ICO.qr)}</span><span class="ptx"><b>Pix</b><small>QR Code ou copia e cola, direto aqui no site</small></span><i class="pr"></i></button>
+    <button class="pmopt mp" type="button" data-m="mp"><span class="pico">${I(ICO.card)}</span><span class="ptx"><b>Mercado Pago</b><small>Abre o checkout oficial: saldo, cartões e outras formas</small></span><i class="pr"></i></button>
+    <button class="btn pmgo" id="pmGo" type="button" data-m="pix">Gerar QR Code Pix</button>
+    <div class="dt pmft">${I(ICO.shield)} Pagamento seguro · liberação automática após a confirmação</div></div></div>`);
+  const go = $('#pmGo');
+  $('#pmX').onclick = closePay;
+  $('#pmbg').addEventListener('click', e => { if (e.target.id === 'pmbg') closePay(); });
+  $$('.pmopt').forEach(b => b.onclick = () => {
+    pmSel = b.dataset.m;
+    $$('.pmopt').forEach(x => x.classList.toggle('on', x === b));
+    go.dataset.m = pmSel; go.textContent = pmSel === 'pix' ? 'Gerar QR Code Pix' : 'Continuar para o Mercado Pago';
+  });
+  go.onclick = async () => {
+    const old = go.textContent; go.disabled = true;
+    try {
+      if (!auth.currentUser) {                       // login logo no clique, para o navegador não bloquear a janela
+        go.textContent = 'Entrando…'; await login();
+        if (!auth.currentUser) throw new Error('Entre com sua conta Google para continuar.');
+      }
+      go.textContent = pmSel === 'pix' ? 'Gerando Pix…' : 'Abrindo Mercado Pago…';
+      if (pmSel === 'pix') { const d = await apiPost('/api/criar-pix', payload); closePay(); openModal(d); }
+      else {
+        const d = await apiPost('/api/criar-checkout', payload);
+        if (!d.url) throw new Error('Não consegui abrir o Mercado Pago agora.');
+        location.href = d.url; return;
+      }
+    } catch (err) { alert(err.message || 'Não consegui iniciar o pagamento.'); go.disabled = false; go.textContent = old; }
+  };
+}
+
+/* ---------- VIP direto no site ---------- */
+function openVip() {
+  const pi = plansData.findIndex(p => p.vip === true);
+  if (pi < 0) return alert('O plano VIP não está disponível agora.');
+  const p = plansData[pi]; let tier = 'p99', per = Math.min(2, p.periods.length - 1);
+  closePay();
+  document.body.insertAdjacentHTML('beforeend', `<div class="pmbg" id="pmbg"><div class="pmm pmv" id="vipM"></div></div>`);
+  const draw = () => {
+    const r = p.periods[per];
+    $('#vipM').innerHTML = `<button class="pmx" data-x="1" type="button" aria-label="Fechar">✕</button>
+      <span class="lbl" style="color:var(--pri2)">Sashiro Bot · VIP</span><h3>Ativar VIP</h3>
+      <span class="lbl">Tamanho do grupo</span>
+      <div class="amts"><button type="button" data-t="p99" class="${tier === 'p99' ? 'on' : ''}">Até 99 membros</button><button type="button" data-t="p100" class="${tier === 'p100' ? 'on' : ''}">100+ membros</button></div>
+      <span class="lbl">Período</span>
+      <div class="amts">${p.periods.map((x, j) => `<button type="button" data-p="${j}" class="${j === per ? 'on' : ''}">${esc(x.label)}</button>`).join('')}</div>
+      <div class="pmsum"><span class="lbl">Total</span><div class="pmt">${esc(p.title)} · ${esc(r.label)}</div><b>${R(r[tier])}</b></div>
+      <button class="btn pmgo" data-go="1" type="button">Continuar</button>
+      <div class="dt pmft">${I(ICO.shield)} Sem cobrança recorrente · ativação automática</div>`;
+  };
+  draw();
+  $('#pmbg').addEventListener('click', e => { if (e.target.id === 'pmbg') closePay(); });
+  $('#vipM').onclick = e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.x) return closePay();
+    if (b.dataset.t) { tier = b.dataset.t; draw(); }
+    else if (b.dataset.p) { per = Number(b.dataset.p); draw(); }
+    else if (b.dataset.go) {
+      const r = p.periods[per];
+      openPay({ title: p.title, sub: r.label + ' · ' + tierTxt(tier), amount: Number(r[tier]) }, { kind: 'plan', planIndex: pi, periodIndex: per, tier });
+    }
+  };
+}
+$('#vipBtn')?.addEventListener('click', e => { e.preventDefault(); e.stopImmediatePropagation(); openVip(); }, true);
+if ($('#vipBtn')) $('#vipBtn').textContent = 'Ativar VIP agora';
+const vipNote = $('#v-vip .note'); if (vipNote) vipNote.textContent = 'Pagamento por Pix ou Mercado Pago, com ativação automática. Sem cobrança recorrente.';
 
 /* ---------- modal do Pix ---------- */
 let unsubModal = null, tickModal = null;
@@ -1448,6 +1483,7 @@ function closeModal(reload) {
 }
 function openModal(inv) {
   closeModal();
+  const apoio = inv.kind === 'donation';
   document.body.insertAdjacentHTML('beforeend', `<div class="pxbg" id="pxbg"><div class="pxm" id="pxm"></div></div>`);
   const box = $('#pxm');
   const exp = Number(inv.expiresAt) || 0;
@@ -1459,7 +1495,7 @@ function openModal(inv) {
     ${img}
     <span class="lbl">Pix copia e cola</span>
     <div class="copy"><input id="pxCode" readonly aria-label="Pix copia e cola"><button class="btn ghost" id="pxCopy" type="button">Copiar</button></div>
-    <div class="msg" id="pxMsg">Aguardando pagamento… o plano ativa sozinho assim que o Pix for confirmado.</div>
+    <div class="msg" id="pxMsg">Aguardando pagamento… ${apoio ? 'o apoio é confirmado' : 'o plano ativa'} sozinho assim que o Pix for confirmado.</div>
     <div class="dt" style="margin-bottom:12px">Válido até ${exp ? new Date(exp).toLocaleString('pt-BR') : '—'}</div>
     <button class="btn ghost" id="pxClose" type="button">Fechar</button>`;
   $('#pxCode').value = inv.qr || '';
@@ -1476,8 +1512,8 @@ function openModal(inv) {
     if (st === 'paid') {
       clearInterval(tickModal);
       if (unsubModal) { unsubModal(); unsubModal = null; }
-      box.innerHTML = `<span class="lbl ok">Pagamento confirmado</span><h3>Plano ativado!</h3>
-        <p class="dt" style="margin:10px 0 18px">Obrigado! Seu plano já está ativo no painel.</p>
+      box.innerHTML = `<span class="lbl ok">Pagamento confirmado</span><h3>${apoio ? 'Apoio recebido!' : 'Plano ativado!'}</h3>
+        <p class="dt" style="margin:10px 0 18px">${apoio ? 'Muito obrigado por apoiar o Sashiro!' : 'Obrigado! Seu plano já está ativo no painel.'}</p>
         <button class="btn" id="pxDone" type="button">Concluir</button>`;
       $('#pxDone').onclick = () => closeModal(true);
     } else if (st === 'cancelled' || st === 'expired') {
@@ -1485,46 +1521,38 @@ function openModal(inv) {
     }
   });
 }
+/* reabre uma fatura em aberto: Pix na tela ou Mercado Pago */
+function abrirFatura(inv) {
+  if (!inv) return;
+  if (inv.qr) openModal(inv);
+  else if (inv.checkoutUrl) location.href = inv.checkoutUrl;
+}
 
-/* ---------- botão "Pagar com Pix" nos cards de plano ---------- */
+/* ---------- botão "Pagar" nos cards de plano ---------- */
 function injectPix() {
   $$('#plansGrid .plan').forEach(pl => {
     if (pl.querySelector('.btn-pix')) return;
     const wa = pl.querySelector('a.btn'); if (!wa) return;
     const b = document.createElement('button');
-    b.type = 'button'; b.className = 'btn btn-pix'; b.textContent = 'Pagar com Pix agora';
+    b.type = 'button'; b.className = 'btn btn-pix'; b.textContent = 'Pagar';
     wa.before(b);
     wa.classList.add('ghost'); wa.textContent = 'Prefiro pelo WhatsApp';
+    const n = pl.querySelector('.note'); if (n) n.textContent = 'Ativação automática após o pagamento · sem cobrança recorrente';
   });
 }
 new MutationObserver(injectPix).observe($('#plansGrid'), { childList: true });
 injectPix();
 
-$('#plansGrid').addEventListener('click', async e => {
+$('#plansGrid').addEventListener('click', e => {
   const b = e.target.closest('.btn-pix'); if (!b) return;
   e.stopPropagation();                                     // não deixa o painel redesenhar os planos
   const pl = b.closest('.plan');
   const planIndex = Number(pl.dataset.i);
   const tier = pl.querySelector('.seg button.on')?.dataset.t || 'p99';
   const periodIndex = Number(pl.querySelector('.periods button.on')?.dataset.p);
-  if (!Number.isInteger(periodIndex)) return;
-
-  if (!auth.currentUser) { await login(); if (!auth.currentUser) return; }
-  const old = b.textContent; b.disabled = true; b.textContent = 'Gerando Pix…';
-  try {
-    const token = await auth.currentUser.getIdToken();
-    const r = await fetch(API + '/api/criar-pix', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
-      body: JSON.stringify({ planIndex, periodIndex, tier })
-    });
-    const data = await r.json().catch(() => ({}));
-    if (!r.ok) throw new Error(data.error || 'Não consegui gerar o Pix agora.');
-    openModal(data);
-  } catch (err) {
-    alert(err.message || 'Não consegui gerar o Pix agora.');
-  }
-  b.disabled = false; b.textContent = old;
+  const p = plansData[planIndex], per = p?.periods?.[periodIndex];
+  if (!p || !per) return alert('Plano indisponível. Recarregue a página.');
+  openPay({ title: p.title, sub: per.label + ' · ' + tierTxt(tier), amount: Number(per[tier]) }, { kind: 'plan', planIndex, periodIndex, tier });
 }, true);
 
 /* ---------- Faturas (tela real) ---------- */
@@ -1532,20 +1560,20 @@ function drawFaturas() {
   const sec = $('#v-faturas'); if (!sec) return;
   $('.nav a[data-f="faturas"] .pill')?.remove();
   if (!user) {
-    sec.innerHTML = `<p class="lead">Acompanhe suas faturas, vencimentos e pagamentos por Pix.</p>
+    sec.innerHTML = `<p class="lead">Acompanhe suas faturas, vencimentos e pagamentos.</p>
       <div class="card lock"><p style="color:var(--dim);margin-bottom:14px">Entre com sua conta Google para ver suas faturas.</p><button class="btn" id="fvLogin">Entrar com Google</button></div>`;
     $('#fvLogin').onclick = login; return;
   }
   const ps = planState();
   const open = invoices.filter(payable)[0];
   const [cls, ico, title, sub] = open
-    ? ['st-open', 'clock', 'Você tem uma fatura em aberto', 'Pague o Pix para ativar ou renovar o plano automaticamente.']
+    ? ['st-open', 'clock', 'Você tem uma fatura em aberto', confirmando ? 'Confirmando seu pagamento no Mercado Pago…' : 'Pague para ativar o plano ou concluir o apoio automaticamente.']
     : ps.active
       ? ['st-paid', 'check', `Plano ${esc(ps.name)} ativo`, ps.perm ? 'Seu plano é permanente.' : `Vence em ${D(ps.exp)} (${ps.days} ${ps.days === 1 ? 'dia' : 'dias'}).`]
-      : ['st-none', 'check', 'Nenhuma fatura em aberto', 'Escolha um plano na aba Planos para gerar um Pix.'];
+      : ['st-none', 'check', 'Nenhuma fatura em aberto', 'Escolha um plano na aba Planos para pagar.'];
   const stat = (l, v, ic) => `<div class="card stat" style="display:flex;gap:14px;align-items:center"><span class="ico" style="width:42px;height:42px;border-radius:var(--r);display:grid;place-items:center;background:rgba(var(--rgb),.14);color:var(--pri2);flex-shrink:0">${I(ICO[ic])}</span><div><span class="lbl">${l}</span><b style="font-size:26px;margin-top:4px">${v}</b></div></div>`;
   sec.innerHTML = `
-    <p class="lead">Acompanhe suas faturas: valor, situação e histórico. O pagamento é feito por Pix e o plano ativa sozinho.</p>
+    <p class="lead">Acompanhe suas faturas: valor, situação e histórico. O pagamento é feito por Pix ou Mercado Pago e a entrega é automática.</p>
     <div class="alert ${cls}"><span class="ai">${I(ICO[ico])}</span><div class="at"><b>${title}</b><span>${sub}</span></div>
       ${open ? '<button class="btn" id="fvPay" type="button">Pagar agora</button>' : '<a class="btn ghost" href="#planos">Ver planos</a>'}</div>
     <div class="grid g3" style="margin-bottom:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
@@ -1554,13 +1582,13 @@ function drawFaturas() {
       ${stat('Faturas pagas', invoices.filter(i => i.status === 'paid').length, 'receipt')}
     </div>
     <div class="psec"><div class="hd"><span class="ico">${I(ICO.receipt)}</span><div><h3>Histórico de faturas</h3><small>Abertas, expiradas e pagas.</small></div></div>
-      <div class="tw"><table class="tbl inv-tbl"><thead><tr><th>Fatura</th><th>Plano</th><th>Valor</th><th>Status</th><th>Emitida</th><th></th></tr></thead><tbody>
+      <div class="tw"><table class="tbl inv-tbl"><thead><tr><th>Fatura</th><th>Item</th><th>Valor</th><th>Status</th><th>Emitida</th><th></th></tr></thead><tbody>
       ${invoices.length ? invoices.map(i => { const [l, c] = invStatus(i);
         return `<tr><td>${code(i)}</td><td>${esc(i.planTitle)} · ${esc(i.periodLabel)}</td><td>${R(i.amount)}</td><td><span class="sbadge ${c}">${l}</span></td><td>${D(created(i))}</td><td>${payable(i) ? `<button class="btn" data-pay="${esc(i.id)}" type="button">Pagar</button>` : ''}</td></tr>`; }).join('')
         : '<tr><td colspan="6" style="text-align:center;color:var(--faint);padding:28px">Nenhuma fatura ainda.</td></tr>'}
       </tbody></table></div></div>`;
-  $('#fvPay') && ($('#fvPay').onclick = () => openModal(open));
-  $$('#v-faturas [data-pay]').forEach(b => b.onclick = () => openModal(invoices.find(i => i.id === b.dataset.pay)));
+  $('#fvPay') && ($('#fvPay').onclick = () => abrirFatura(open));
+  $$('#v-faturas [data-pay]').forEach(b => b.onclick = () => abrirFatura(invoices.find(i => i.id === b.dataset.pay)));
 }
 
 /* ---------- Gerenciar aluguel (aba Planos) ---------- */
@@ -1570,7 +1598,7 @@ function drawAluguel() {
   const [lbl, cls] = !user ? ['Entre para ver', 'st-none'] : ps.active ? ['Ativo', 'st-paid'] : ['Sem plano', 'st-none'];
   const st = !user ? 'Entre com sua conta Google para ver seu plano.'
     : ps.active ? (ps.perm ? 'Plano permanente, sem vencimento.' : `Ativo até ${D(ps.exp)}.`)
-    : 'Você ainda não tem um plano ativo. Escolha um abaixo para gerar o Pix.';
+    : 'Você ainda não tem um plano ativo. Escolha um abaixo e pague.';
   box.classList.remove('pv');
   box.innerHTML = `
     <div class="top-row"><span class="ico">${I(ICO.shield)}</span>
@@ -1595,11 +1623,76 @@ function drawDash() {
   set(cards[2], last ? D(created(last)) : '—', last ? (R(last.amount) + ' · ' + invStatus(last)[0]) : 'Nenhuma fatura');
 }
 
-/* mantém o cartão "Seu plano" e o menu lateral do painel original em tempo real */
+/* mantém o cartão "Seu plano", o menu lateral e o botão VIP do painel original em tempo real */
 function drawLegacy() {
-  const ps = planState(), vip = user && ps.active && ud.vip === true;
+  const ps = planState(), vip = !!user && ps.active && ud.vip === true;
   const sp = $('#stPlan'); if (sp) sp.textContent = user ? (ps.active ? ps.name : 'Nenhum') : '—';
   const ms = $('#meSub'); if (ms && user) ms.textContent = (ps.active ? 'Plano ' + ps.name : 'Sem plano ativo') + (vip ? ' · VIP' : '');
+  const vs = $('#vipState'), vb = $('#vipBtn'); if (vs && vb && user) { vs.hidden = !vip; vb.hidden = vip; }
+}
+
+/* ---------- Apoiar ---------- */
+const parseMoney = s => {
+  s = String(s || '').replace(/[^\d,.]/g, ''); if (s.includes(',')) s = s.replace(/\./g, '').replace(',', '.');
+  const n = Number(s); return Number.isFinite(n) ? Math.round(n * 100) / 100 : 0;
+};
+function initApoiar() {
+  const sec = $('#v-apoiar'); if (!sec) return;
+  sec.classList.remove('pv');
+  $('.nav a[data-f="apoiar"] .pill')?.remove();
+  sec.innerHTML = `
+  <div class="ph">
+    <span class="lbl">Sashiro Bot / Comunidade</span>
+    <h2>Apoie o Sashiro.</h2>
+    <p>Ajude a manter o bot no ar e a trazer comandos novos. O apoio é voluntário e os apoiadores confirmados aparecem no ranking.</p>
+    <div class="row"><button class="btn" type="button" id="apNow">${I(ICO.heart)}Apoiar agora</button><button class="btn ghost" type="button" id="apGo">${I(ICO.trophy)}Ver ranking</button></div>
+  </div>
+  <div class="grid g3" style="margin-bottom:16px">
+    <div class="card stat"><span class="lbl">Meu apoio</span><b id="apMy">—</b><span class="dt">Total que você já apoiou</span></div>
+    <div class="card stat"><span class="lbl">Comunidade</span><b id="apTotal">R$ 0,00</b><span class="dt">Total confirmado</span></div>
+    <div class="card stat"><span class="lbl">Apoiadores</span><b id="apCount">0</b><span class="dt">Pessoas no ranking</span></div>
+  </div>
+  <div class="psec" id="apForm">
+    <div class="hd"><span class="ico">${I(ICO.heart)}</span><div><h3>Fazer um apoio</h3><small>O apoio é voluntário, não vira saldo e não representa compra de produto.</small></div></div>
+    <div class="fbody">
+      <label>Valor do apoio (R$)<div class="money"><span>R$</span><input class="f" id="apVal" value="10,00" inputmode="decimal" aria-label="Valor"></div></label>
+      <div class="amts" id="apAmts" style="margin:-6px 0 18px"><button type="button" data-v="5">R$ 5</button><button type="button" data-v="10" class="on">R$ 10</button><button type="button" data-v="25">R$ 25</button><button type="button" data-v="50">R$ 50</button><span class="dt">ou digite outro valor</span></div>
+      <label>Nome no ranking (opcional)<input class="f" id="apNome" maxlength="30" placeholder="Como você quer aparecer"></label>
+      <label>Mensagem opcional<textarea id="apMsg" maxlength="140" placeholder="Deixe uma mensagem para o projeto…"></textarea></label>
+      <div style="display:flex;gap:8px;align-items:center;margin-bottom:18px"><input type="checkbox" id="apShow" checked><label for="apShow" style="margin:0;display:inline;cursor:pointer">Aparecer no ranking dos apoiadores</label></div>
+      <div class="ffoot"><span>${I(ICO.shield)} Ranking baseado em pagamentos aprovados.</span><button class="btn" type="button" id="apPay">${I(ICO.heart)}Apoiar</button></div>
+    </div>
+  </div>
+  <div class="psec" id="apRank">
+    <div class="hd"><span class="ico">${I(ICO.trophy)}</span><div><h3>Maiores apoiadores</h3><small>Quem ajuda o Sashiro a continuar crescendo.</small></div></div>
+    <div id="apList" style="padding-top:18px"></div><div class="rkend"></div>
+  </div>`;
+  $('#apNow').onclick = () => $('#apForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  $('#apGo').onclick = () => $('#apRank').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  $('#apAmts').onclick = e => {
+    const b = e.target.closest('button[data-v]'); if (!b) return;
+    $('#apVal').value = Number(b.dataset.v).toFixed(2).replace('.', ',');
+    $$('#apAmts button').forEach(x => x.classList.toggle('on', x === b));
+  };
+  $('#apVal').oninput = () => { const v = parseMoney($('#apVal').value); $$('#apAmts button').forEach(x => x.classList.toggle('on', Number(x.dataset.v) === v)); };
+  $('#apPay').onclick = () => {
+    const v = parseMoney($('#apVal').value);
+    if (!(v >= 1 && v <= 1000)) return alert('Informe um valor entre R$ 1,00 e R$ 1.000,00.');
+    openPay({ title: 'Apoio ao Sashiro', sub: 'Apoio voluntário', amount: v },
+      { kind: 'donation', amount: v, message: $('#apMsg').value, anon: !$('#apShow').checked, name: $('#apNome').value });
+  };
+}
+function drawApoiar() {
+  if (!$('#apMy')) return;
+  $('#apMy').textContent = user ? R(ud.supportTotal || 0) : '—';
+  $('#apTotal').textContent = R(stats.total || 0);
+  $('#apCount').textContent = String(stats.supporters ?? ranking.length);
+  $('#apNome').placeholder = user?.displayName || 'Como você quer aparecer';
+  $('#apList').innerHTML = ranking.length ? ranking.map((r, i) => {
+    const foto = typeof r.photo === 'string' && r.photo.startsWith('https://')
+      ? `<img alt="" referrerpolicy="no-referrer" src="${esc(r.photo)}" style="width:100%;height:100%;object-fit:cover;border-radius:inherit">` : I(ICO.user);
+    return `<div class="rk" style="opacity:1"><span class="pos">${String(i + 1).padStart(2, '0')}</span><span class="rv2" style="opacity:1;overflow:hidden">${foto}</span><div class="nm2"><b>${esc(r.name || 'Apoiador')}</b><small>${Number(r.count) || 1} ${(Number(r.count) || 1) === 1 ? 'apoio' : 'apoios'}</small></div><div class="val"><b>${R(r.total || 0)}</b><small>Total apoiado</small></div></div>`;
+  }).join('') : '<div class="dt" style="padding:6px 22px 18px">Ainda não há apoiadores no ranking. Seja o primeiro!</div>';
 }
 
 /* ---------- Meus grupos (aba Planos) ---------- */
@@ -1607,15 +1700,53 @@ const GST = {
   pending: ['Aguardando o bot', 'st-open'], joining: ['Entrando…', 'st-open'], active: ['Ativo', 'st-paid'],
   failed: ['Falhou', 'st-over'], removing: ['Saindo…', 'st-none'], expired: ['Plano vencido', 'st-over']
 };
-async function grpCall(payload) {
-  const t = await auth.currentUser.getIdToken();
-  const r = await fetch(API + '/api/grupos', {
-    method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + t }, body: JSON.stringify(payload)
-  });
-  const d = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error(d.error || 'Não consegui concluir agora.');
-  return d;
+let openG = null;
+const ago = ms => { if (!ms) return ''; const m = Math.round((Date.now() - ms) / 60000); return m < 1 ? 'agora' : m < 60 ? 'há ' + m + ' min' : m < 1440 ? 'há ' + Math.round(m / 60) + ' h' : 'há ' + Math.round(m / 1440) + ' d'; };
+const okPhoto = p => /^data:image\/(png|jpe?g|webp);base64,[A-Za-z0-9+/=]+$/.test(p || '');
+const SEL = 'background:var(--s1);color:inherit;border:1px solid var(--line);border-radius:var(--r);padding:8px 10px;font:inherit';
+
+function featRow(g, f) {
+  const cur = (g.settings || {})[f.id];
+  const lock = f.vipOnly === true && ud.vip !== true;
+  let ctl;
+  if (f.type === 'select') {
+    const val = cur !== undefined ? cur : (f.default !== undefined ? f.default : f.options?.[0]?.value);
+    ctl = `<select data-gsel="${esc(f.id)}" data-g="${esc(g.id)}" ${lock ? 'disabled' : ''} style="${SEL}">${(f.options || []).map(o =>
+      `<option value="${esc(o.value)}" ${String(o.value) === String(val) ? 'selected' : ''}>${esc(o.label)}</option>`).join('')}</select>`;
+  } else {
+    const on = cur !== undefined ? cur === true : f.default === true;
+    ctl = `<button class="btn ${on ? '' : 'ghost'}" type="button" data-gset="${esc(f.id)}" data-gval="${on ? 'false' : 'true'}" data-g="${esc(g.id)}" ${lock ? 'disabled' : ''}>${on ? 'Ativado' : 'Desativado'}</button>`;
+  }
+  return `<div style="display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap"><div style="flex:1;min-width:180px"><b>${esc(f.label)}</b>${lock ? ' <span class="sbadge st-over">VIP</span>' : ''}${f.desc ? `<div class="dt">${esc(f.desc)}</div>` : ''}</div>${ctl}</div>`;
 }
+
+function grpCard(g) {
+  const [l, c] = GST[g.status] || [g.status, 'st-none'];
+  const nome = g.groupName || 'Grupo …' + String(g.inviteCode || '').slice(-4);
+  const ativo = g.status === 'active';
+  const foto = okPhoto(g.photo)
+    ? `<img alt="" src="${g.photo}" style="width:48px;height:48px;border-radius:50%;object-fit:cover;flex-shrink:0">`
+    : `<span style="width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:rgba(var(--rgb),.14);color:var(--pri2);font-weight:800;flex-shrink:0">${esc(nome[0] || '?').toUpperCase()}</span>`;
+  const info = [];
+  if (typeof g.memberCount === 'number') info.push(g.memberCount + ' membros');
+  if (ativo && typeof g.botIsAdmin === 'boolean') info.push(g.botIsAdmin ? 'Bot é admin' : 'Bot sem admin');
+  const upd = g.metaUpdatedAt?.toMillis?.();
+  if (ativo && upd) info.push('atualizado ' + ago(upd));
+  const open = openG === g.id && ativo;
+  const p = g.settingsUpdatedAt?.toMillis?.(), a = g.settingsAppliedAt?.toMillis?.() || 0;
+  const aplicando = p && p > a && !g.settingsError;
+  const painel = open ? `<div style="margin-top:14px;border-top:1px solid var(--line);padding-top:14px;display:grid;gap:14px">
+      ${aplicando ? '<div class="dt">Aplicando no grupo…</div>' : ''}${g.settingsError ? `<div class="dt" style="color:#ff8c8c">${esc(g.settingsError)}</div>` : ''}
+      ${features.length ? features.map(f => featRow(g, f)).join('') : '<div class="dt">As funções ainda não foram publicadas pelo bot.</div>'}</div>` : '';
+  return `<div style="border:1px solid var(--line);border-radius:var(--r);background:var(--s2);padding:14px;margin-bottom:10px">
+    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">${foto}
+      <div style="flex:1;min-width:160px"><b>${esc(nome)}</b><div class="dt">${esc(info.join(' · ') || 'Sem informações ainda')}</div></div>
+      <span class="sbadge ${c}">${l}</span>
+      ${ativo ? `<button class="btn" type="button" data-gopen="${esc(g.id)}">${open ? 'Fechar' : 'Configurar'}</button><button class="btn ghost" type="button" data-gref="${esc(g.id)}">Atualizar</button>` : ''}
+      ${['pending', 'joining', 'active', 'failed'].includes(g.status) ? `<button class="btn ghost" type="button" data-grm="${esc(g.id)}">Remover</button>` : ''}</div>
+    ${g.status === 'failed' && g.error ? `<div class="dt" style="margin-top:8px">${esc(g.error)}</div>` : ''}${painel}</div>`;
+}
+
 function ensureGrpBox() {
   let box = $('#grpBox');
   if (box) return box;
@@ -1634,10 +1765,28 @@ function ensureGrpBox() {
     b.disabled = false; b.textContent = old;
   };
   box.addEventListener('click', async e => {
-    const b = e.target.closest('[data-grm]'); if (!b) return;
-    if (!confirm('Remover este grupo? O bot vai sair dele.')) return;
-    b.disabled = true;
-    try { await grpCall({ action: 'remove', id: b.dataset.grm }); } catch (err) { alert(err.message); b.disabled = false; }
+    const t = e.target.closest('button'); if (!t) return;
+    try {
+      if (t.dataset.grm) {
+        if (!confirm('Remover este grupo? O bot vai sair dele.')) return;
+        t.disabled = true; await grpCall({ action: 'remove', id: t.dataset.grm });
+      } else if (t.dataset.gopen) {
+        openG = openG === t.dataset.gopen ? null : t.dataset.gopen; drawGrupos();
+      } else if (t.dataset.gref) {
+        t.disabled = true; t.textContent = 'Pedindo…';
+        await grpCall({ action: 'refresh', id: t.dataset.gref }, '/api/grupo-config'); t.textContent = 'Pedido enviado';
+      } else if (t.dataset.gset) {
+        t.disabled = true;
+        await grpCall({ action: 'set', id: t.dataset.g, key: t.dataset.gset, value: t.dataset.gval === 'true' }, '/api/grupo-config');
+      }
+    } catch (err) { alert(err.message); t.disabled = false; drawGrupos(); }
+  });
+  box.addEventListener('change', async e => {
+    const sel = e.target.closest('select[data-gsel]'); if (!sel) return;
+    sel.disabled = true;
+    try { await grpCall({ action: 'set', id: sel.dataset.g, key: sel.dataset.gsel, value: sel.value }, '/api/grupo-config'); }
+    catch (err) { alert(err.message); }
+    drawGrupos();
   });
   return box;
 }
@@ -1649,15 +1798,36 @@ function drawGrupos() {
   $('#grpAdd').disabled = !user || !ps.active;
   const lista = groups.filter(g => g.status !== 'removed')
     .sort((a, b) => (b.createdAt?.toMillis?.() || 0) - (a.createdAt?.toMillis?.() || 0));
-  $('#grpList').innerHTML = !user ? '' : lista.length ? `<div class="tw"><table class="tbl"><thead><tr><th>Grupo</th><th>Status</th><th></th></tr></thead><tbody>${
-    lista.map(g => { const [l, c] = GST[g.status] || [g.status, 'st-none'];
-      return `<tr><td>${esc(g.groupName || 'Grupo …' + String(g.inviteCode || '').slice(-4))}${g.status === 'failed' && g.error ? `<div class="dt">${esc(g.error)}</div>` : ''}</td><td><span class="sbadge ${c}">${l}</span></td><td>${['pending', 'joining', 'active', 'failed'].includes(g.status) ? `<button class="btn ghost" data-grm="${esc(g.id)}" type="button">Remover</button>` : ''}</td></tr>`; }).join('')
-  }</tbody></table></div>` : '<div class="dt">Nenhum grupo adicionado ainda.</div>';
+  $('#grpList').innerHTML = !user ? '' : lista.length ? lista.map(grpCard).join('') : '<div class="dt">Nenhum grupo adicionado ainda.</div>';
 }
 
-const redraw = () => { drawFaturas(); drawAluguel(); drawDash(); drawLegacy(); drawGrupos(); };
+const redraw = () => { drawFaturas(); drawAluguel(); drawDash(); drawLegacy(); drawApoiar(); drawGrupos(); };
+
+/* ---------- volta do checkout do Mercado Pago ---------- */
+if (new URLSearchParams(location.search).has('retorno')) {
+  history.replaceState(null, '', location.pathname);
+  location.hash = '#faturas';
+  confirmando = true; let tentativas = 0;
+  const iv = setInterval(() => {
+    tentativas++;
+    const pend = invoices.filter(i => i.status === 'pending' && i.method === 'checkout');
+    if (auth.currentUser) pend.forEach(i => verificar(i.id));
+    if (tentativas >= 24 || (invoices.length && !pend.length)) { clearInterval(iv); confirmando = false; redraw(); }
+  }, 5000);
+}
 
 /* ---------- dados em tempo real ---------- */
+initApoiar();
+onSnapshot(doc(db, 'stats', 'support'), s => { stats = s.exists() ? s.data() : {}; redraw(); }, e => console.warn(e));
+onSnapshot(query(collection(db, 'supporters'), orderBy('total', 'desc'), limit(20)), s => {
+  ranking = s.docs.map(d => d.data()); redraw();
+}, e => console.warn(e));
+/* catálogo de funções publicado pelo bot (config/botFeatures) */
+onSnapshot(doc(db, 'config', 'botFeatures'), s => {
+  features = s.exists() && Array.isArray(s.data().list) ? s.data().list.filter(f => f && /^[A-Za-z0-9_]{1,40}$/.test(f.id || '') && f.label) : [];
+  redraw();
+}, e => console.warn(e));
+
 onAuthStateChanged(auth, u => {
   user = u; ud = {}; invoices = []; groups = [];
   unsubU && unsubU(); unsubI && unsubI(); unsubG && unsubG(); unsubU = unsubI = unsubG = null;
@@ -1667,7 +1837,9 @@ onAuthStateChanged(auth, u => {
   unsubI = onSnapshot(query(collection(db, 'invoices'), where('uid', '==', u.uid)), s => {
     invoices = s.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => created(b) - created(a));
     redraw();
-    invoices.filter(i => i.status === 'pending' && i.paymentId).forEach(i => { if (!checked.has(i.id)) { checked.add(i.id); verificar(i.id); } });
+    invoices.filter(i => i.status === 'pending' && (i.paymentId || i.method === 'checkout')).forEach(i => {
+      if (!checked.has(i.id)) { checked.add(i.id); verificar(i.id); }
+    });
   }, e => console.warn(e));
   unsubG = onSnapshot(query(collection(db, 'groups'), where('uid', '==', u.uid)), s => {
     groups = s.docs.map(d => ({ id: d.id, ...d.data() })); redraw();
