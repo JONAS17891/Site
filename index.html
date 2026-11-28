@@ -1369,7 +1369,7 @@ routeF();
   routeA();
 })();
 </script>
-  <!-- ===== COLE ESTE BLOCO INTEIRO NO index.html, LOGO ANTES DE </body>, DEPOIS DE TODOS OS OUTROS BLOCOS ===== -->
+<!-- ===== COLE ESTE BLOCO INTEIRO NO index.html, LOGO ANTES DE </body>, DEPOIS DE TODOS OS OUTROS BLOCOS ===== -->
 <style>
 .pxbg{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.72);display:grid;place-items:center;padding:16px;overflow-y:auto}
 .pxm{width:100%;max-width:440px;background:var(--s1);border:1px solid var(--line);border-top:2px solid var(--sec);border-radius:var(--r);padding:24px;text-align:center}
@@ -1424,9 +1424,24 @@ const created = i => i.createdAt?.toMillis?.() || 0;
 /* ---------- login ---------- */
 const login = () => signInWithPopup(auth, new GoogleAuthProvider()).catch(e => console.error(e));
 
+/* pergunta ao servidor se o Pix foi pago (não depende do webhook) */
+async function verificar(id) {
+  try {
+    const t = await auth.currentUser.getIdToken();
+    const r = await fetch(API + '/api/verificar', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + t },
+      body: JSON.stringify({ invoiceId: id })
+    });
+    return await r.json().catch(() => ({}));
+  } catch (e) { return {}; }
+}
+const checked = new Set();
+
 /* ---------- modal do Pix ---------- */
-let unsubModal = null;
+let unsubModal = null, tickModal = null;
 function closeModal(reload) {
+  clearInterval(tickModal);
   if (unsubModal) { unsubModal(); unsubModal = null; }
   $('#pxbg')?.remove();
   if (reload) location.reload();
@@ -1455,9 +1470,11 @@ function openModal(inv) {
   $('#pxClose').onclick = () => closeModal(false);
   $('#pxbg').addEventListener('click', e => { if (e.target.id === 'pxbg') closeModal(false); });
 
+  clearInterval(tickModal); verificar(inv.id); tickModal = setInterval(() => verificar(inv.id), 5000);
   unsubModal = onSnapshot(doc(db, 'invoices', inv.id), s => {
     const st = s.data()?.status;
     if (st === 'paid') {
+      clearInterval(tickModal);
       if (unsubModal) { unsubModal(); unsubModal = null; }
       box.innerHTML = `<span class="lbl ok">Pagamento confirmado</span><h3>Plano ativado!</h3>
         <p class="dt" style="margin:10px 0 18px">Obrigado! Seu plano já está ativo no painel.</p>
@@ -1590,6 +1607,7 @@ onAuthStateChanged(auth, u => {
   unsubI = onSnapshot(query(collection(db, 'invoices'), where('uid', '==', u.uid)), s => {
     invoices = s.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => created(b) - created(a));
     redraw();
+    invoices.filter(i => i.status === 'pending' && i.paymentId).forEach(i => { if (!checked.has(i.id)) { checked.add(i.id); verificar(i.id); } });
   }, e => console.warn(e));
 });
 redraw();
