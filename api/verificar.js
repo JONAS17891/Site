@@ -2,8 +2,10 @@ const { getAdmin } = require('../lib/firebase');
 const { mpFetch } = require('../lib/mp');
 const { ativar } = require('../lib/ativar');
 
-// O painel chama esta rota para perguntar ao Mercado Pago se o Pix daquela fatura foi pago.
+// O painel chama esta rota para perguntar ao Mercado Pago se uma fatura foi paga.
 // Não depende do webhook. Só funciona para o dono da fatura.
+//   Pix: consulta o pagamento pelo número guardado na fatura.
+//   Checkout do Mercado Pago: procura os pagamentos feitos com a referência da fatura.
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   if (req.method !== 'POST') return res.status(405).json({ error: 'Método não permitido' });
@@ -29,15 +31,27 @@ module.exports = async (req, res) => {
     if (!snap.exists || snap.data().uid !== user.uid) return res.status(404).json({ error: 'Fatura não encontrada' });
     const inv = snap.data();
     if (inv.status === 'paid') return res.status(200).json({ status: 'paid' });
-    if (inv.status !== 'pending' || !inv.paymentId) return res.status(200).json({ status: inv.status });
+    if (inv.status !== 'pending') return res.status(200).json({ status: inv.status });
 
-    const pay = await mpFetch(`/v1/payments/${encodeURIComponent(inv.paymentId)}`);
+    let pay = null;
+    if (inv.paymentId) {
+      pay = await mpFetch(`/v1/payments/${encodeURIComponent(inv.paymentId)}`);
+    } else if (inv.method === 'checkout') {
+      const r = await mpFetch(`/v1/payments/search?external_reference=${encodeURIComponent(invoiceId)}&sort=date_created&criteria=desc`);
+      const lista = Array.isArray(r.results) ? r.results : [];
+      pay = lista.find(p => p.status === 'approved') || null;
+      if (!pay) return res.status(200).json({ status: lista[0]?.status || 'pending' });
+    } else {
+      return res.status(200).json({ status: inv.status });
+    }
+
     if (pay.status === 'approved') {
       const r = await ativar(admin, db, invoiceId, pay);
-      console.log('verificar', inv.paymentId, invoiceId, r);
+      console.log('verificar', pay.id, invoiceId, r);
       return res.status(200).json({ status: r === 'ativado' || r === 'ja-paga' ? 'paid' : r });
     }
-    if (['cancelled', 'rejected'].includes(pay.status)) {
+    // Só o Pix é cancelado aqui; no checkout o cliente pode tentar de novo com outro cartão.
+    if (inv.method !== 'checkout' && ['cancelled', 'rejected'].includes(pay.status)) {
       await iref.update({ status: pay.status_detail === 'expired' ? 'expired' : 'cancelled' });
     }
     return res.status(200).json({ status: pay.status });
