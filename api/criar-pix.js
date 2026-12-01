@@ -10,7 +10,7 @@ function mpDate(ms) {
 }
 
 const publico = (id, inv) => ({
-  id, amount: inv.amount, planTitle: inv.planTitle, periodLabel: inv.periodLabel,
+  id, kind: inv.kind || 'plan', amount: inv.amount, planTitle: inv.planTitle, periodLabel: inv.periodLabel,
   qr: inv.qr, qrBase64: inv.qrBase64, ticketUrl: inv.ticketUrl || '', expiresAt: inv.expiresAt
 });
 
@@ -33,14 +33,22 @@ module.exports = async (req, res) => {
   // 2) o que ele escolheu (só índices; o preço é calculado aqui)
   let body = req.body;
   if (typeof body === 'string') { try { body = JSON.parse(body); } catch (e) { body = {}; } }
-  const planIndex = Number(body?.planIndex), periodIndex = Number(body?.periodIndex), tier = body?.tier;
-  if (!Number.isInteger(planIndex) || !Number.isInteger(periodIndex) || !['p99', 'p100'].includes(tier))
-    return res.status(400).json({ error: 'Pedido inválido' });
+  const saldo = body?.kind === 'saldo'; // recarga de saldo da seção /sms
+  let planIndex, periodIndex, tier, plan, period, amount;
+  if (saldo) {
+    amount = Math.round(Number(body?.amount) * 100) / 100;
+    if (!(amount >= 1 && amount <= 1000)) return res.status(400).json({ error: 'Informe um valor entre R$ 1,00 e R$ 1.000,00' });
+    plan = { title: 'Recarga de saldo' }; period = { label: 'Pix' };
+  } else {
+    planIndex = Number(body?.planIndex); periodIndex = Number(body?.periodIndex); tier = body?.tier;
+    if (!Number.isInteger(planIndex) || !Number.isInteger(periodIndex) || !['p99', 'p100'].includes(tier))
+      return res.status(400).json({ error: 'Pedido inválido' });
 
-  const plans = await getPlans(db);
-  const plan = plans[planIndex], period = plan?.periods?.[periodIndex];
-  const amount = Math.round(Number(period?.[tier]) * 100) / 100;
-  if (!plan || !period || !(amount > 0)) return res.status(400).json({ error: 'Plano ou período inexistente' });
+    const plans = await getPlans(db);
+    plan = plans[planIndex]; period = plan?.periods?.[periodIndex];
+    amount = Math.round(Number(period?.[tier]) * 100) / 100;
+    if (!plan || !period || !(amount > 0)) return res.status(400).json({ error: 'Plano ou período inexistente' });
+  }
 
   try {
     // 3) se já existe um Pix igual ainda válido, devolve o mesmo (evita fatura duplicada)
@@ -48,7 +56,8 @@ module.exports = async (req, res) => {
     const now = Date.now();
     const reuse = mine.docs.find(d => {
       const x = d.data();
-      return x.status === 'pending' && x.qr && x.planIndex === planIndex && x.periodIndex === periodIndex &&
+      if (saldo) return x.kind === 'saldo' && x.status === 'pending' && x.qr && x.amount === amount && x.expiresAt > now + 60e3;
+      return x.kind !== 'saldo' && x.status === 'pending' && x.qr && x.planIndex === planIndex && x.periodIndex === periodIndex &&
         x.tier === tier && x.amount === amount && x.expiresAt > now + 60e3;
     });
     if (reuse) return res.status(200).json(publico(reuse.id, reuse.data()));
@@ -56,7 +65,12 @@ module.exports = async (req, res) => {
     // 4) cria a fatura, depois o pagamento Pix no Mercado Pago
     const ref = db.collection('invoices').doc();
     const expiresAt = now + EXPIRA_MIN * 60e3;
-    const inv = {
+    const inv = saldo ? {
+      uid: user.uid, email: user.email, kind: 'saldo', amount,
+      planTitle: 'Recarga de saldo', planLabel: 'Saldo', vip: false,
+      periodLabel: 'Pix', status: 'pending', expiresAt,
+      createdAt: admin.firestore.FieldValue.serverTimestamp()
+    } : {
       uid: user.uid, email: user.email, planIndex, periodIndex, tier, amount,
       planTitle: plan.title, planLabel: plan.badge || plan.title, vip: plan.vip === true,
       periodLabel: period.label, days: period.days, status: 'pending', expiresAt,
@@ -72,7 +86,7 @@ module.exports = async (req, res) => {
         headers: { 'X-Idempotency-Key': ref.id },
         body: {
           transaction_amount: amount,
-          description: `${plan.title} - ${period.label}`,
+          description: saldo ? 'Recarga de saldo - Sashiro SMS' : `${plan.title} - ${period.label}`,
           payment_method_id: 'pix',
           payer: { email: user.email },
           external_reference: ref.id,

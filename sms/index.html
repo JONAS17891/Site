@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Números virtuais — Sashiro Bot</title>
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--bg:#0d0a1a;--s1:#15112a;--s2:#1d1738;--line:#2d2650;--tx:#f0edfa;--dim:#aaa5c8;--faint:#7a7499;--pri:#8b5cf6;--pri2:#a78bfa;--ok:#3ddc97;--warn:#fbbf24;--bad:#ef4444;--r:6px}
+body{background:var(--bg);color:var(--tx);font:15px/1.55 Inter,system-ui,sans-serif;min-height:100vh}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+input,select{font:inherit;color:var(--tx)}
+h1,h2,h3{font-family:'Barlow Condensed',Impact,sans-serif;text-transform:uppercase;line-height:1;letter-spacing:.01em}
+:focus-visible{outline:2px solid var(--pri2);outline-offset:2px}
+.top{position:sticky;top:0;z-index:5;background:rgba(13,10,26,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .in{max-width:960px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:12px}
+.brand{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:22px;text-transform:uppercase;flex:1}
+.brand small{color:var(--pri2);font-size:14px;margin-left:8px}
+.chip{background:var(--s2);border:1px solid var(--line);border-radius:var(--r);padding:7px 12px;font-weight:600;font-size:14px;white-space:nowrap}
+.chip b{color:var(--ok);font-family:'JetBrains Mono',monospace}
+.btn{background:var(--pri);color:#fff;border-radius:var(--r);padding:10px 16px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:hover{background:#7c4ae6}.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.ghost{background:var(--s2);border:1px solid var(--line);color:var(--tx)}.btn.ghost:hover{border-color:var(--pri)}
+.btn.sm{padding:6px 12px;font-size:13px}
+main{max-width:960px;margin:0 auto;padding:20px 16px 60px;display:grid;gap:18px}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.card h2{font-size:26px;margin-bottom:4px}.card>p{color:var(--dim);font-size:14px;margin-bottom:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.amts button{background:var(--s2);border:1px solid var(--line);border-radius:var(--r);padding:9px 14px;font-weight:600}
+.amts button.on{border-color:var(--pri);background:rgba(139,92,246,.18)}
+input,select{background:var(--s2);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;width:100%}
+.grow{flex:1;min-width:160px}
+.svc{display:grid;gap:8px;margin-top:12px;max-height:340px;overflow:auto}
+.svc button{display:flex;justify-content:space-between;gap:10px;background:var(--s2);border:1px solid var(--line);border-radius:var(--r);padding:11px 13px;text-align:left}
+.svc button:hover{border-color:var(--pri)}
+.svc small{color:var(--faint)}.svc b{color:var(--ok);font-family:'JetBrains Mono',monospace;font-weight:500}
+.item{border:1px solid var(--line);border-radius:var(--r);padding:14px;background:var(--s2);display:grid;gap:8px}
+.item+.item{margin-top:10px}
+.item .h{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.mono{font-family:'JetBrains Mono',monospace}
+.num{font-size:20px;font-weight:500}
+.code{font-size:30px;letter-spacing:.12em;color:var(--ok)}
+.tag{font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;border:1px solid var(--line);color:var(--dim)}
+.tag.w{color:var(--warn);border-color:var(--warn)}.tag.ok{color:var(--ok);border-color:var(--ok)}.tag.bad{color:var(--bad);border-color:var(--bad)}
+.dim{color:var(--dim);font-size:13px}
+.empty{color:var(--faint);text-align:center;padding:18px 0}
+.msg{margin-top:10px;font-size:14px;color:var(--warn)}
+.hide{display:none!important}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}
+.modal{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:20px;max-width:380px;width:100%;display:grid;gap:12px;text-align:center}
+.modal img{width:220px;height:220px;margin:0 auto;border-radius:var(--r);background:#fff;padding:6px}
+.gate{text-align:center;padding:40px 16px}
+.gate p{color:var(--dim);margin:8px 0 18px}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="/">Sashiro Bot<small>Números virtuais</small></a>
+  <span class="chip hide" id="saldoChip">Saldo <b id="saldo">R$ 0,00</b></span>
+  <button class="btn ghost sm hide" id="sair" type="button">Sair</button>
+</div></header>
+
+<main>
+  <section class="card gate" id="gate">
+    <h2>Números virtuais para SMS</h2>
+    <p>Entre com sua conta Google para recarregar e comprar números para receber códigos de verificação.</p>
+    <button class="btn" id="entrar" type="button">Entrar com Google</button>
+  </section>
+
+  <div class="hide" id="app" style="display:grid;gap:18px">
+    <section class="card">
+      <h2>Recarregar saldo</h2>
+      <p>Pague por Pix. O saldo cai na hora, depois da confirmação.</p>
+      <div class="row">
+        <div class="amts row" id="amts">
+          <button type="button" data-v="5">R$ 5</button><button type="button" data-v="10" class="on">R$ 10</button><button type="button" data-v="25">R$ 25</button><button type="button" data-v="50">R$ 50</button>
+        </div>
+        <input class="grow" id="valor" inputmode="decimal" value="10,00" aria-label="Valor da recarga" style="max-width:130px">
+        <button class="btn" id="recarregar" type="button">Gerar Pix</button>
+      </div>
+      <div class="msg hide" id="recMsg"></div>
+    </section>
+
+    <section class="card">
+      <h2>Comprar número</h2>
+      <p>Escolha o país e depois o serviço. Se o SMS não chegar, o valor volta para o seu saldo.</p>
+      <div class="row">
+        <select class="grow" id="pais" aria-label="País"><option value="">Carregando países…</option></select>
+        <input class="grow" id="busca" placeholder="Buscar serviço (WhatsApp, Telegram…)" aria-label="Buscar serviço">
+      </div>
+      <div class="svc" id="servicos"></div>
+      <div class="msg hide" id="buyMsg"></div>
+    </section>
+
+    <section class="card">
+      <h2>Meus números</h2>
+      <p>O código aparece aqui sozinho quando o SMS chegar.</p>
+      <div id="lista"><div class="empty">Nenhuma compra ainda.</div></div>
+    </section>
+  </div>
+</main>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+
+// mesma configuração do painel: o login é compartilhado (quem já entrou no painel já está logado aqui)
+const app = initializeApp({ apiKey:"AIzaSyDMLR2LZVvCTKfuyFUnjqo6fWaZxiO1NFA", authDomain:"sashiro-bot.firebaseapp.com", projectId:"sashiro-bot", storageBucket:"sashiro-bot.firebasestorage.app", messagingSenderId:"38179618790", appId:"1:38179618790:web:c9f40daa3f6a198468a027" });
+const auth = getAuth(app);
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const R = v => 'R$ ' + Number(v).toFixed(2).replace('.', ',');
+
+async function api(method, path, body) {
+  const t = await auth.currentUser.getIdToken();
+  const r = await fetch(path, { method, headers: { Authorization: 'Bearer ' + t, ...(body ? { 'Content-Type': 'application/json' } : {}) }, body: body ? JSON.stringify(body) : undefined });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) {
+    const e = d.error; // /api/sms devolve {error:{message}}, o criar-pix devolve {error:"texto"}
+    const err = new Error((e && e.message) || (typeof e === 'string' ? e : 'Não consegui concluir agora.'));
+    err.extra = e && typeof e === 'object' ? e : {};
+    throw err;
+  }
+  return d;
+}
+const show = (el, txt) => { el.textContent = txt || ''; el.classList.toggle('hide', !txt); };
+
+// ---------- login ----------
+$('#entrar').onclick = () => signInWithPopup(auth, new GoogleAuthProvider()).catch(e => console.error(e));
+$('#sair').onclick = () => signOut(auth);
+let timer = null, paisesOk = false;
+onAuthStateChanged(auth, u => {
+  const on = !!u;
+  $('#gate').classList.toggle('hide', on);
+  $('#app').classList.toggle('hide', !on);
+  $('#saldoChip').classList.toggle('hide', !on);
+  $('#sair').classList.toggle('hide', !on);
+  clearInterval(timer);
+  if (!on) return;
+  if (!paisesOk) carregarPaises();
+  atualizar();
+  timer = setInterval(tick, 5000);
+});
+
+// ---------- saldo e histórico ----------
+let itens = [], saldoAtual = null;
+async function atualizar() {
+  try {
+    const d = (await api('GET', '/api/sms/minhas')).data;
+    saldoAtual = Number(d.saldo); itens = d.itens;
+    $('#saldo').textContent = R(d.saldo);
+    desenhar();
+  } catch (e) { console.error(e); }
+}
+// a cada 5s: confere os números que ainda esperam SMS e o saldo
+async function tick() {
+  if (document.hidden) return;
+  const esperando = itens.filter(i => i.status === 'waiting');
+  for (const i of esperando) {
+    try {
+      const n = (await api('GET', '/api/sms/status?id=' + encodeURIComponent(i.id))).data;
+      const k = itens.findIndex(x => x.id === n.id); if (k >= 0) itens[k] = n;
+    } catch (e) {}
+  }
+  if (esperando.length) { desenhar(); }
+  atualizar();
+}
+const ST = { waiting:['Aguardando SMS','w'], received:['Recebido','ok'], canceled:['Cancelado · estornado','bad'], expired:['Expirado · estornado','bad'], failed:['Falhou · estornado','bad'] };
+function resta(ms) { const s = Math.max(0, Math.ceil((ms - Date.now()) / 1000)); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }
+function desenhar() {
+  const el = $('#lista');
+  if (!itens.length) { el.innerHTML = '<div class="empty">Nenhuma compra ainda.</div>'; return; }
+  el.innerHTML = itens.map(i => {
+    const [txt, cls] = ST[i.status] || [i.status, ''];
+    const podeCancelar = i.status === 'waiting';
+    return `<div class="item" data-id="${esc(i.id)}">
+      <div class="h"><b>${esc(i.service)} · ${esc(i.country)}</b><span class="tag ${cls}">${esc(txt)}</span></div>
+      <div class="h"><span class="mono num">${esc(i.phone || '—')}</span>${i.phone ? `<button class="btn ghost sm" data-copy="${esc(i.phone)}" type="button">Copiar número</button>` : ''}</div>
+      ${i.code ? `<div class="h"><span class="mono code">${esc(i.code)}</span><button class="btn ghost sm" data-copy="${esc(i.code)}" type="button">Copiar código</button></div>` : ''}
+      <div class="h dim"><span>${R(i.price)}${i.status === 'waiting' && i.expiresAt ? ' · expira em ' + resta(i.expiresAt) : ''}</span>
+        ${podeCancelar ? `<button class="btn ghost sm" data-cancel="${esc(i.id)}" type="button">Cancelar e estornar</button>` : ''}</div>
+    </div>`;
+  }).join('');
+}
+$('#lista').onclick = async e => {
+  const c = e.target.closest('[data-copy]');
+  if (c) { try { await navigator.clipboard.writeText(c.dataset.copy); const o = c.textContent; c.textContent = 'Copiado!'; setTimeout(() => c.textContent = o, 1500); } catch (x) {} return; }
+  const x = e.target.closest('[data-cancel]');
+  if (x) {
+    x.disabled = true;
+    try { const n = (await api('POST', '/api/sms/cancelar', { id: x.dataset.cancel })).data; const k = itens.findIndex(i => i.id === n.id); if (k >= 0) itens[k] = n; desenhar(); atualizar(); }
+    catch (err) { alert(err.message); x.disabled = false; }
+  }
+};
+
+// ---------- catálogo e compra ----------
+let servicos = [];
+async function carregarPaises() {
+  try {
+    const lista = (await api('GET', '/api/sms/catalogo')).data;
+    const sel = $('#pais');
+    sel.innerHTML = '<option value="">Escolha o país…</option>' + lista.map(p => {
+      const id = p.id ?? p.code, nome = p.name ?? p.title ?? id;
+      return `<option value="${esc(id)}">${esc(nome)}</option>`;
+    }).join('');
+    paisesOk = true;
+  } catch (e) { $('#pais').innerHTML = '<option value="">Não consegui carregar os países</option>'; }
+}
+$('#pais').onchange = async () => {
+  servicos = []; $('#servicos').innerHTML = ''; show($('#buyMsg'), '');
+  const p = $('#pais').value; if (!p) return;
+  $('#servicos').innerHTML = '<div class="empty">Carregando…</div>';
+  try { servicos = (await api('GET', '/api/sms/catalogo?country=' + encodeURIComponent(p))).data; listarServicos(); }
+  catch (e) { $('#servicos').innerHTML = ''; show($('#buyMsg'), e.message); }
+};
+$('#busca').oninput = listarServicos;
+function listarServicos() {
+  const q = $('#busca').value.trim().toLowerCase();
+  const l = servicos.filter(s => !q || String(s.name).toLowerCase().includes(q));
+  $('#servicos').innerHTML = l.length ? l.map(s =>
+    `<button type="button" data-s="${esc(s.code)}" data-p="${esc(s.priceCents)}" ${s.count === 0 ? 'disabled' : ''}><span>${esc(s.name)}<br><small>${s.count != null ? esc(s.count) + ' disponíveis' : ''}</small></span><b>${R(s.price)}</b></button>`).join('')
+    : '<div class="empty">Nenhum serviço encontrado.</div>';
+}
+$('#servicos').onclick = async e => {
+  const b = e.target.closest('button[data-s]'); if (!b) return;
+  const s = servicos.find(x => String(x.code) === b.dataset.s); if (!s) return;
+  if (!confirm(`Comprar número para ${s.name} por ${R(s.price)}? O valor sai do seu saldo.`)) return;
+  b.disabled = true; show($('#buyMsg'), '');
+  try {
+    const d = (await api('POST', '/api/sms/comprar', { country: $('#pais').value, service: s.code, precoEsperado: s.priceCents })).data;
+    itens.unshift(d); desenhar(); atualizar();
+    $('#lista').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } catch (err) {
+    show($('#buyMsg'), err.message);
+    if (err.extra.priceCents) { $('#pais').onchange(); } // preço mudou: recarrega a lista
+  } finally { b.disabled = false; }
+};
+
+// ---------- recarga por Pix ----------
+$('#amts').onclick = e => {
+  const b = e.target.closest('button[data-v]'); if (!b) return;
+  $('#valor').value = Number(b.dataset.v).toFixed(2).replace('.', ',');
+  document.querySelectorAll('#amts button').forEach(x => x.classList.toggle('on', x === b));
+};
+const parse = s => Number(String(s).replace(/[^\d,.-]/g, '').replace(/\./g, '').replace(',', '.'));
+$('#recarregar').onclick = async () => {
+  const v = parse($('#valor').value); show($('#recMsg'), '');
+  if (!(v >= 1 && v <= 1000)) return show($('#recMsg'), 'Informe um valor entre R$ 1,00 e R$ 1.000,00.');
+  const b = $('#recarregar'); b.disabled = true;
+  try { pixModal(await api('POST', '/api/criar-pix', { kind: 'saldo', amount: v }), v); }
+  catch (e) { show($('#recMsg'), e.message); }
+  finally { b.disabled = false; }
+};
+function pixModal(inv, v) {
+  const antes = saldoAtual;
+  const ov = document.createElement('div'); ov.className = 'ov';
+  const img = /^[A-Za-z0-9+/=]+$/.test(inv.qrBase64 || '') ? `<img alt="QR Code do Pix" src="data:image/png;base64,${inv.qrBase64}">` : '';
+  ov.innerHTML = `<div class="modal"><h3>Pague ${R(v)} por Pix</h3>${img}
+    <input readonly id="pxc" aria-label="Pix copia e cola" value="${esc(inv.qr || '')}">
+    <button class="btn" id="pxcp" type="button">Copiar código Pix</button>
+    <div class="dim" id="pxs">Aguardando o pagamento…</div>
+    <button class="btn ghost" id="pxx" type="button">Fechar</button></div>`;
+  document.body.appendChild(ov);
+  const fim = () => { clearInterval(w); ov.remove(); };
+  ov.querySelector('#pxx').onclick = fim;
+  ov.querySelector('#pxcp').onclick = async () => { try { await navigator.clipboard.writeText(inv.qr); ov.querySelector('#pxcp').textContent = 'Copiado!'; } catch (e) { ov.querySelector('#pxc').select(); } };
+  const w = setInterval(async () => { // confere o pagamento (não depende só do webhook) e atualiza o saldo
+    await api('POST', '/api/verificar', { invoiceId: inv.id }).catch(() => {});
+    await atualizar();
+    if (saldoAtual != null && antes != null && saldoAtual > antes) { ov.querySelector('#pxs').textContent = 'Pagamento confirmado! Saldo atualizado.'; setTimeout(fim, 2000); clearInterval(w); }
+  }, 4000);
+}
+</script>
+</body>
+</html>
