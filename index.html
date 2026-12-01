@@ -1931,5 +1931,298 @@ onAuthStateChanged(auth, u => {
 });
 redraw();
 </script>
+<style>
+/* ===== Números virtuais (seção #numeros) ===== */
+.sv-msg{color:var(--warn);font-size:13px;margin-top:12px;min-height:0}
+.sv-msg:empty{display:none}
+.sv-tools{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.sv-tools select.f,.sv-tools input.f{margin-top:0}
+.sv-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;max-height:480px;overflow:auto;padding:2px 4px 2px 0}
+.sv-it{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;padding:14px 16px;border:1px solid var(--line);border-top:2px solid var(--pri);border-radius:var(--r);background:var(--s2);transition:border-color .35s var(--ease),transform .45s var(--ease),box-shadow .45s var(--ease)}
+.sv-it:hover:not(:disabled){border-color:rgba(var(--rgb),.55);transform:translateY(-3px);box-shadow:0 18px 40px -22px rgba(var(--rgb),.8)}
+.sv-it:disabled{opacity:.45;cursor:not-allowed}
+.sv-it span b{display:block;font-size:14.5px}
+.sv-it small{color:var(--faint);font-size:12px}
+.sv-it .pr{font:800 26px/1 'Barlow Condensed',sans-serif;background:linear-gradient(90deg,var(--pri2),var(--sec));-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.sv-n{border:1px solid var(--line);border-left:3px solid var(--st,var(--faint));border-radius:var(--r);background:var(--s2);padding:16px 18px;display:grid;gap:12px;margin:0 22px 12px}
+.sv-n:last-child{margin-bottom:22px}
+.sv-n .r{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.sv-n .r b{font-size:14.5px}
+.sv-phone{font:500 20px 'JetBrains Mono',monospace}
+.sv-code{font:500 34px 'JetBrains Mono',monospace;letter-spacing:.14em;color:var(--ok)}
+.sv-n .btn{padding:7px 13px;font-size:12px}
+.sv-empty{padding:26px 22px;text-align:center;color:var(--faint)}
+.sv-body{padding:22px}
+.sv-rec{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.sv-rec .money{width:150px}
+.sv-rec .money input{margin-top:0;padding-top:10px;padding-bottom:10px;font-size:16px}
+.sv-rec .amts{margin-top:0}
+@media(max-width:700px){.sv-tools{grid-template-columns:1fr}.sv-n{margin:0 14px 12px}}
+</style>
+
+<script type="module">
+import { getApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+
+const auth = getAuth(getApp());
+const API = (window.SASHIRO_API || '').replace(/\/$/, '');
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const R = v => 'R$ ' + Number(v).toFixed(2).replace('.', ',');
+const I = p => `<svg class="ic" viewBox="0 0 24 24">${p}</svg>`;
+const ID = 'numeros';
+
+// ---------- menu + seção ----------
+const hConta = $$('.nav h6').find(h => h.textContent.trim() === 'Conta');
+(hConta || $('.nav a[data-site]')).insertAdjacentHTML('beforebegin',
+  `<a href="#${ID}" data-s="${ID}">${I('<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>')}Números virtuais</a>`);
+const link = $(`.nav a[data-s="${ID}"]`);
+
+$('.wrap').insertAdjacentHTML('beforeend', `
+<section class="view" id="v-${ID}">
+  <p class="lead">Compre números virtuais para receber códigos de verificação por SMS. Recarregue por Pix; se o SMS não chegar, o valor volta para o seu saldo.</p>
+  <div class="card lock" id="smsLock"><p style="color:var(--dim);margin-bottom:14px">Entre com sua conta Google para recarregar e comprar números.</p><button class="btn" id="smsLogin" type="button">Entrar com Google</button></div>
+  <div id="smsApp" hidden>
+    <div class="grid g3" style="margin-bottom:16px">
+      <div class="card stat"><span class="lbl">Saldo</span><b id="smsSaldo">R$ 0,00</b></div>
+      <div class="card stat"><span class="lbl">Aguardando SMS</span><b id="smsWait">0</b></div>
+      <div class="card stat"><span class="lbl">Recebidos</span><b id="smsOk">0</b></div>
+    </div>
+
+    <div class="psec">
+      <div class="hd"><span class="ico">${I('<path d="M12 3v12M7 11l5 5 5-5M4 21h16"/>')}</span><div><h3>Recarregar saldo</h3><small>Pague por Pix. O saldo cai na hora, depois da confirmação.</small></div></div>
+      <div class="sv-body">
+        <div class="sv-rec">
+          <div class="amts" id="smsAmts"><button type="button" data-v="5">R$ 5</button><button type="button" data-v="10" class="on">R$ 10</button><button type="button" data-v="25">R$ 25</button><button type="button" data-v="50">R$ 50</button></div>
+          <div class="money"><span>R$</span><input class="f" id="smsValor" inputmode="decimal" value="10,00" aria-label="Valor da recarga"></div>
+          <button class="btn" id="smsRec" type="button">Gerar Pix</button>
+        </div>
+        <div class="sv-msg" id="smsRecMsg"></div>
+      </div>
+    </div>
+
+    <div class="psec">
+      <div class="hd"><span class="ico">${I('<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>')}</span><div><h3>Comprar número</h3><small>Escolha o país e depois o serviço.</small></div></div>
+      <div class="sv-body">
+        <div class="sv-tools">
+          <select class="f" id="smsPais" aria-label="País"><option value="">Carregando países…</option></select>
+          <input class="f" id="smsBusca" placeholder="Buscar serviço (WhatsApp, Telegram…)" aria-label="Buscar serviço">
+        </div>
+        <div class="sv-list" id="smsServ"></div>
+        <div class="sv-msg" id="smsBuyMsg"></div>
+      </div>
+    </div>
+
+    <div class="psec">
+      <div class="hd"><span class="ico">${I('<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/>')}</span><div><h3>Meus números</h3><small>O código aparece aqui sozinho quando o SMS chegar.</small></div><span class="cnt" id="smsCnt">0</span></div>
+      <div id="smsLista" style="padding-top:18px"></div>
+    </div>
+  </div>
+</section>`);
+
+// ---------- rota ----------
+function routeN() {
+  const on = location.hash.slice(1) === ID;
+  link.classList.toggle('on', on);
+  if (!on) return;
+  $$('.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + ID));
+  $$('.nav a[data-v],.nav a[data-n],.nav a[data-f]').forEach(a => a.classList.remove('on'));
+  link.classList.add('on');
+  $('#topTitle').textContent = 'Números virtuais';
+  document.body.classList.remove('menu-open');
+  entrar();
+}
+addEventListener('hashchange', routeN);
+
+// ---------- api ----------
+async function api(method, path, body) {
+  const t = await auth.currentUser.getIdToken();
+  const r = await fetch(API + path, { method, headers: { Authorization: 'Bearer ' + t, ...(body ? { 'Content-Type': 'application/json' } : {}) }, body: body ? JSON.stringify(body) : undefined });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) {
+    const e = d.error; // /api/sms devolve {error:{message}}, criar-pix devolve {error:"texto"}
+    const err = new Error((e && e.message) || (typeof e === 'string' ? e : 'Não consegui concluir agora.'));
+    err.extra = e && typeof e === 'object' ? e : {};
+    throw err;
+  }
+  return d;
+}
+const show = (el, txt) => { el.textContent = txt || ''; };
+
+// ---------- login / estado ----------
+let user = null, timer = null, paisesOk = false, itens = [], saldoAtual = null, servicos = [];
+$('#smsLogin').onclick = () => signInWithPopup(auth, new GoogleAuthProvider()).catch(e => console.error(e));
+
+onAuthStateChanged(auth, u => {
+  user = u;
+  $('#smsLock').hidden = !!u; $('#smsApp').hidden = !u;
+  clearInterval(timer); timer = null;
+  itens = []; saldoAtual = null; servicos = []; paisesOk = false;
+  if (!u) return;
+  timer = setInterval(tick, 5000);
+  if (location.hash.slice(1) === ID) entrar();
+});
+function entrar() {
+  if (!user) return;
+  if (!paisesOk) carregarPaises();
+  atualizar();
+}
+
+// ---------- saldo e histórico ----------
+async function atualizar() {
+  if (!user) return;
+  try {
+    const d = (await api('GET', '/api/sms/minhas')).data;
+    saldoAtual = Number(d.saldo); itens = d.itens;
+    desenhar();
+  } catch (e) { console.error(e); }
+}
+// a cada 5s, só com a seção aberta: confere os números que esperam SMS e o saldo
+async function tick() {
+  if (document.hidden || location.hash.slice(1) !== ID || !user) return;
+  const esperando = itens.filter(i => i.status === 'waiting');
+  for (const i of esperando) {
+    try {
+      const n = (await api('GET', '/api/sms/status?id=' + encodeURIComponent(i.id))).data;
+      const k = itens.findIndex(x => x.id === n.id); if (k >= 0) itens[k] = n;
+    } catch (e) {}
+  }
+  if (esperando.length) desenhar();
+  atualizar();
+}
+const ST = { waiting:['Aguardando SMS','st-open'], received:['Recebido','st-paid'], canceled:['Cancelado · estornado','st-over'], expired:['Expirado · estornado','st-over'], failed:['Falhou · estornado','st-over'] };
+function resta(ms) { const s = Math.max(0, Math.ceil((ms - Date.now()) / 1000)); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }
+
+function desenhar() {
+  $('#smsSaldo').textContent = saldoAtual != null ? R(saldoAtual) : 'R$ 0,00';
+  $('#smsWait').textContent = itens.filter(i => i.status === 'waiting').length;
+  $('#smsOk').textContent = itens.filter(i => i.status === 'received').length;
+  $('#smsCnt').textContent = itens.length;
+  const el = $('#smsLista');
+  if (!itens.length) { el.innerHTML = '<div class="sv-empty">Nenhuma compra ainda.</div>'; return; }
+  el.innerHTML = itens.map(i => {
+    const [txt, cls] = ST[i.status] || [i.status, 'st-none'];
+    return `<div class="sv-n ${cls}">
+      <div class="r"><b>${esc(i.service)} · ${esc(i.country)}</b><span class="sbadge">${esc(txt)}</span></div>
+      <div class="r"><span class="sv-phone">${esc(i.phone || '—')}</span>${i.phone ? `<button class="btn ghost" data-copy="${esc(i.phone)}" type="button">Copiar número</button>` : ''}</div>
+      ${i.code ? `<div class="r"><span class="sv-code">${esc(i.code)}</span><button class="btn ghost" data-copy="${esc(i.code)}" type="button">Copiar código</button></div>` : ''}
+      <div class="r dt"><span>${R(i.price)}${i.status === 'waiting' && i.expiresAt ? ' · expira em ' + resta(i.expiresAt) : ''}</span>
+        ${i.status === 'waiting' ? `<button class="btn ghost" data-cancel="${esc(i.id)}" type="button">Cancelar e estornar</button>` : ''}</div>
+    </div>`;
+  }).join('');
+}
+$('#smsLista').onclick = async e => {
+  const c = e.target.closest('[data-copy]');
+  if (c) { try { await navigator.clipboard.writeText(c.dataset.copy); const o = c.textContent; c.textContent = 'Copiado!'; setTimeout(() => c.textContent = o, 1500); } catch (x) {} return; }
+  const x = e.target.closest('[data-cancel]');
+  if (x) {
+    x.disabled = true;
+    try { const n = (await api('POST', '/api/sms/cancelar', { id: x.dataset.cancel })).data; const k = itens.findIndex(i => i.id === n.id); if (k >= 0) itens[k] = n; desenhar(); atualizar(); }
+    catch (err) { alert(err.message); x.disabled = false; }
+  }
+};
+
+// ---------- catálogo e compra ----------
+async function carregarPaises() {
+  paisesOk = true;
+  try {
+    const lista = (await api('GET', '/api/sms/catalogo')).data;
+    $('#smsPais').innerHTML = '<option value="">Escolha o país…</option>' + lista.map(p => {
+      const id = p.id ?? p.code, nome = p.name ?? p.title ?? id;
+      return `<option value="${esc(id)}">${esc(nome)}</option>`;
+    }).join('');
+  } catch (e) { paisesOk = false; $('#smsPais').innerHTML = '<option value="">Não consegui carregar os países</option>'; }
+}
+async function carregarServicos() {
+  servicos = []; $('#smsServ').innerHTML = ''; show($('#smsBuyMsg'), '');
+  const p = $('#smsPais').value; if (!p) return;
+  $('#smsServ').innerHTML = '<div class="sv-empty" style="grid-column:1/-1">Carregando…</div>';
+  try { servicos = (await api('GET', '/api/sms/catalogo?country=' + encodeURIComponent(p))).data; listarServicos(); }
+  catch (e) { $('#smsServ').innerHTML = ''; show($('#smsBuyMsg'), e.message); }
+}
+$('#smsPais').onchange = carregarServicos;
+$('#smsBusca').oninput = listarServicos;
+function listarServicos() {
+  const q = $('#smsBusca').value.trim().toLowerCase();
+  const l = servicos.filter(s => !q || String(s.name).toLowerCase().includes(q));
+  $('#smsServ').innerHTML = l.length ? l.map(s =>
+    `<button class="sv-it" type="button" data-s="${esc(s.code)}" ${s.count === 0 ? 'disabled' : ''}><span><b>${esc(s.name)}</b><small>${s.count != null ? esc(s.count) + ' disponíveis' : ''}</small></span><span class="pr">${R(s.price)}</span></button>`).join('')
+    : '<div class="sv-empty" style="grid-column:1/-1">Nenhum serviço encontrado.</div>';
+}
+$('#smsServ').onclick = async e => {
+  const b = e.target.closest('button[data-s]'); if (!b) return;
+  const s = servicos.find(x => String(x.code) === b.dataset.s); if (!s) return;
+  if (!confirm(`Comprar número para ${s.name} por ${R(s.price)}? O valor sai do seu saldo.`)) return;
+  b.disabled = true; show($('#smsBuyMsg'), '');
+  try {
+    const d = (await api('POST', '/api/sms/comprar', { country: $('#smsPais').value, service: s.code, precoEsperado: s.priceCents })).data;
+    itens.unshift(d); desenhar(); atualizar();
+    $('#smsLista').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } catch (err) {
+    show($('#smsBuyMsg'), err.message);
+    if (err.extra.priceCents) carregarServicos(); // preço mudou: recarrega a lista
+  } finally { b.disabled = false; }
+};
+
+// ---------- recarga por Pix ----------
+$('#smsAmts').onclick = e => {
+  const b = e.target.closest('button[data-v]'); if (!b) return;
+  $('#smsValor').value = Number(b.dataset.v).toFixed(2).replace('.', ',');
+  $$('#smsAmts button').forEach(x => x.classList.toggle('on', x === b));
+};
+$('#smsValor').oninput = () => { const v = parse($('#smsValor').value); $$('#smsAmts button').forEach(x => x.classList.toggle('on', Number(x.dataset.v) === v)); };
+const parse = s => Number(String(s).replace(/[^\d,.-]/g, '').replace(/\./g, '').replace(',', '.'));
+$('#smsRec').onclick = async () => {
+  const v = parse($('#smsValor').value); show($('#smsRecMsg'), '');
+  if (!(v >= 1 && v <= 1000)) return show($('#smsRecMsg'), 'Informe um valor entre R$ 1,00 e R$ 1.000,00.');
+  const b = $('#smsRec'); b.disabled = true;
+  try { pixModal(await api('POST', '/api/criar-pix', { kind: 'saldo', amount: v }), v); }
+  catch (e) { show($('#smsRecMsg'), e.message); }
+  finally { b.disabled = false; }
+};
+
+function pixModal(inv, v) {
+  const antes = saldoAtual;
+  const logo = '<svg class="pixlogo" viewBox="0 0 512 512" aria-hidden="true"><use href="#i-pix"/></svg>';
+  const temQr = /^[A-Za-z0-9+/=]+$/.test(inv.qrBase64 || '');
+  const img = temQr ? `<img class="qrimg" alt="QR Code do Pix" src="data:image/png;base64,${inv.qrBase64}">` : `<div class="qrwait">${logo}Use o Pix copia e cola abaixo</div>`;
+  const m = document.createElement('div'); m.className = 'mbg';
+  m.innerHTML = `<div class="mdl" role="dialog" aria-modal="true" aria-label="Recarga por Pix">
+    <button class="mx" type="button" data-x aria-label="Fechar">${I('<path d="M18 6 6 18M6 6l12 12"/>')}</button>
+    <div class="mbody">
+      <div class="phead"><span class="pxb">${logo}</span><div><span class="eyebrow">Recarga via Pix</span><div class="dt">Saldo para números virtuais</div></div></div>
+      <div class="pmeta"><div class="pamt">${R(v)}</div><span class="live"><i></i>Aguardando</span></div>
+      <div class="qrbox">${img}${temQr ? `<span class="qrlogo">${logo}</span>` : ''}</div>
+      <span class="lbl">Pix copia e cola</span>
+      <div class="copy"><input id="smsPxc" readonly aria-label="Pix copia e cola"><button class="btn" id="smsPxCp" type="button">${I('<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>')}Copiar</button></div>
+      <div class="msg" id="smsPxs">O saldo é creditado sozinho assim que o Pix for confirmado.</div>
+      <button class="btn ghost wide" type="button" data-x>Fechar</button>
+    </div></div>`;
+  document.body.appendChild(m); document.body.style.overflow = 'hidden';
+  m.querySelector('#smsPxc').value = inv.qr || '';
+  let w = null;
+  const fim = () => { clearInterval(w); removeEventListener('keydown', esc2); m.remove(); document.body.style.overflow = ''; };
+  const esc2 = e => { if (e.key === 'Escape') fim(); };
+  addEventListener('keydown', esc2);
+  m.addEventListener('click', e => { if (e.target === m || e.target.closest('[data-x]')) fim(); });
+  m.querySelector('#smsPxCp').onclick = async () => {
+    const b = m.querySelector('#smsPxCp');
+    try { await navigator.clipboard.writeText(inv.qr); b.classList.add('done'); b.textContent = 'Copiado!'; }
+    catch (e) { m.querySelector('#smsPxc').select(); }
+  };
+  w = setInterval(async () => { // confere o pagamento (não depende só do webhook) e atualiza o saldo
+    await api('POST', '/api/verificar', { invoiceId: inv.id }).catch(() => {});
+    await atualizar();
+    if (saldoAtual != null && antes != null && saldoAtual > antes) {
+      clearInterval(w);
+      const s = m.querySelector('#smsPxs'); if (s) s.textContent = 'Pagamento confirmado! Saldo atualizado.';
+      setTimeout(fim, 2000);
+    }
+  }, 4000);
+}
+
+routeN();
+</script>
+
 </body>
 </html>
