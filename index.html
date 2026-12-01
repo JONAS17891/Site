@@ -1932,31 +1932,64 @@ onAuthStateChanged(auth, u => {
 redraw();
 </script>
 <style>
-/* ===== Números virtuais (seção #numeros) ===== */
-.sv-msg{color:var(--warn);font-size:13px;margin-top:12px;min-height:0}
-.sv-msg:empty{display:none}
-.sv-tools{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
-.sv-tools select.f,.sv-tools input.f{margin-top:0}
-.sv-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;max-height:480px;overflow:auto;padding:2px 4px 2px 0}
-.sv-it{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;padding:14px 16px;border:1px solid var(--line);border-top:2px solid var(--pri);border-radius:var(--r);background:var(--s2);transition:border-color .35s var(--ease),transform .45s var(--ease),box-shadow .45s var(--ease)}
-.sv-it:hover:not(:disabled){border-color:rgba(var(--rgb),.55);transform:translateY(-3px);box-shadow:0 18px 40px -22px rgba(var(--rgb),.8)}
-.sv-it:disabled{opacity:.45;cursor:not-allowed}
-.sv-it span b{display:block;font-size:14.5px}
-.sv-it small{color:var(--faint);font-size:12px}
-.sv-it .pr{font:800 26px/1 'Barlow Condensed',sans-serif;background:linear-gradient(90deg,var(--pri2),var(--sec));-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
-.sv-n{border:1px solid var(--line);border-left:3px solid var(--st,var(--faint));border-radius:var(--r);background:var(--s2);padding:16px 18px;display:grid;gap:12px;margin:0 22px 12px}
-.sv-n:last-child{margin-bottom:22px}
-.sv-n .r{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.sv-n .r b{font-size:14.5px}
-.sv-phone{font:500 20px 'JetBrains Mono',monospace}
-.sv-code{font:500 34px 'JetBrains Mono',monospace;letter-spacing:.14em;color:var(--ok)}
-.sv-n .btn{padding:7px 13px;font-size:12px}
-.sv-empty{padding:26px 22px;text-align:center;color:var(--faint)}
+ <!-- SUBSTITUA os dois últimos blocos do arquivo (o <style> "Números virtuais" e o <script type="module"> logo abaixo dele) por tudo isto. -->
+<style>
+/* ===== Números virtuais (#numeros) v2 ===== */
+.sv-msg{color:var(--warn);font-size:13px;margin-top:12px}.sv-msg:empty{display:none}
 .sv-body{padding:22px}
+.sv-empty{padding:26px 22px;text-align:center;color:var(--faint)}
+#v-numeros .psec.ov{overflow:visible}#v-numeros .psec.ov .hd{border-radius:var(--r) var(--r) 0 0}
 .sv-rec{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-.sv-rec .money{width:150px}
-.sv-rec .money input{margin-top:0;padding-top:10px;padding-bottom:10px;font-size:16px}
+.sv-rec .money{width:150px}.sv-rec .money input{margin-top:0;padding-top:10px;padding-bottom:10px;font-size:16px}
 .sv-rec .amts{margin-top:0}
+
+/* seletor de país */
+.sv-tools{display:grid;grid-template-columns:minmax(240px,1fr) 1.4fr;gap:12px;margin-bottom:20px}
+.cp{position:relative}
+.cp-btn{width:100%;display:flex;align-items:center;gap:12px;padding:11px 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg);text-align:left;font-weight:600;transition:border-color .3s,box-shadow .3s}
+.cp-btn:hover,.cp.open .cp-btn{border-color:var(--pri)}.cp.open .cp-btn{box-shadow:0 0 0 3px rgba(var(--rgb),.18)}
+.cp-btn .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cp-btn .nm.ph0{color:var(--faint);font-weight:500}
+.cp-btn .ch{width:16px;height:16px;color:var(--faint);transition:transform .35s var(--ease)}.cp.open .ch{transform:rotate(180deg)}
+.fl{width:28px;height:20px;border-radius:4px;object-fit:cover;flex-shrink:0;box-shadow:0 0 0 1px rgba(255,255,255,.12);display:grid;place-items:center;font-size:15px;line-height:1}
+.cp-pop{position:absolute;z-index:60;left:0;right:0;top:calc(100% + 8px);background:var(--s1);border:1px solid var(--line);border-top:2px solid var(--pri);border-radius:var(--r);box-shadow:0 30px 60px -20px rgba(0,0,0,.8),0 0 0 1px rgba(var(--rgb),.1);opacity:0;visibility:hidden;transform:translateY(-8px) scale(.98);transform-origin:top;pointer-events:none;transition:opacity .25s,transform .4s var(--ease),visibility .25s}
+.cp.open .cp-pop{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+.cp-s{position:relative;padding:10px;border-bottom:1px solid var(--line)}
+.cp-s .ic{position:absolute;left:22px;top:50%;transform:translateY(-50%);color:var(--faint);width:15px;height:15px}
+.cp-s input{width:100%;padding:10px 12px 10px 36px;background:var(--bg);border:1px solid var(--line);border-radius:var(--r)}
+.cp-s input:focus{outline:0;border-color:var(--pri)}
+.cp-l{max-height:300px;overflow:auto;padding:6px}
+.cp-o{display:flex;align-items:center;gap:12px;width:100%;padding:9px 10px;border-radius:calc(var(--r) - 1px);text-align:left;font-size:13.5px;font-weight:600;color:var(--dim);transition:background .2s,color .2s,transform .3s var(--ease)}
+.cp-o:hover,.cp-o.first{background:rgba(var(--rgb),.14);color:#fff;transform:translateX(3px)}
+.cp-o.on{color:#fff;background:rgba(var(--rgb),.2)}.cp-o .ic{margin-left:auto;width:15px;height:15px;color:var(--ok)}
+.cp-o span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* logos e serviços */
+.lg-t{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.07);border:1px solid var(--line);font-weight:800;color:var(--pri2);flex-shrink:0;overflow:hidden;transition:transform .45s var(--ease)}
+.lg-t img{width:22px;height:22px}.lg-t.lg{width:54px;height:54px;border-radius:14px}.lg-t.lg img{width:30px;height:30px}
+.sv-lbl{display:flex;align-items:center;gap:10px;margin:0 0 12px}.sv-lbl:after{content:'';flex:1;height:1px;background:var(--line)}
+.ap-grid,.sv-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.sv-list{max-height:460px;overflow:auto;padding:2px 4px 2px 0}.ap-grid{margin-bottom:24px}
+.sv-it{display:flex;align-items:center;gap:13px;text-align:left;padding:14px 16px;border:1px solid var(--line);border-top:2px solid var(--pri);border-radius:var(--r);background:var(--s2)}
+.sv-it:hover:not(:disabled){border-color:rgba(var(--rgb),.55);transform:translateY(-3px);box-shadow:0 18px 40px -22px rgba(var(--rgb),.8)}
+.sv-it:hover:not(:disabled) .lg-t{transform:scale(1.1) rotate(-4deg)}
+.sv-it:disabled{opacity:.45;cursor:not-allowed}
+.sv-it .tx{flex:1;min-width:0}.sv-it .tx b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sv-it small{color:var(--faint);font-size:12px}
+.sv-it .pr{font:800 26px/1 'Barlow Condensed',sans-serif;background:linear-gradient(90deg,var(--pri2),var(--sec));-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.sv-it.ap{border-top-color:var(--sec);background:linear-gradient(135deg,rgba(var(--rgb),.1),rgba(var(--rgb2),.04)),var(--s2)}
+.sk{height:72px;border-radius:var(--r);border:1px solid var(--line);background:linear-gradient(100deg,var(--s2) 30%,rgba(var(--rgb),.16) 50%,var(--s2) 70%) 0 0/300% 100%;animation:shim 1.3s linear infinite}
+@keyframes shim{to{background-position:-300% 0}}
+
+/* números comprados */
+.sv-n{border:1px solid var(--line);border-left:3px solid var(--st,var(--faint));border-radius:var(--r);background:var(--s2);padding:16px 18px;display:grid;gap:12px;margin:0 22px 12px}
+.sv-n:last-child{margin-bottom:22px}.sv-n .r{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.sv-n .r b{font-size:14.5px}.sv-n .who2{display:flex;align-items:center;gap:12px}
+.sv-phone{font:500 20px 'JetBrains Mono',monospace}.sv-code{font:500 34px 'JetBrains Mono',monospace;letter-spacing:.14em;color:var(--ok)}
+.sv-n .btn{padding:7px 13px;font-size:12px}
+
+/* confirmação de compra */
+.msum.cf{display:flex;align-items:center;justify-content:space-between;gap:12px}.msum.cf .amt{margin:0}
+.cf-r{display:flex;align-items:center;gap:12px;min-width:0}.cf-c{display:flex;align-items:center;gap:7px;margin-top:3px}.cf-c .fl{width:20px;height:14px}
+.cf-l{display:flex;justify-content:space-between;padding:8px 2px;font-size:13px;color:var(--dim);border-bottom:1px dashed var(--line)}.cf-l:last-of-type{margin-bottom:14px}.cf-l b{color:var(--tx)}
 @media(max-width:700px){.sv-tools{grid-template-columns:1fr}.sv-n{margin:0 14px 12px}}
 </style>
 
@@ -1971,8 +2004,43 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt
 const R = v => 'R$ ' + Number(v).toFixed(2).replace('.', ',');
 const I = p => `<svg class="ic" viewBox="0 0 24 24">${p}</svg>`;
 const ID = 'numeros';
+const PIX = '<svg class="pixlogo" viewBox="0 0 512 512" aria-hidden="true"><use href="#i-pix"/></svg>';
+const X = I('<path d="M18 6 6 18M6 6l12 12"/>'), SHIELD = I('<path d="M12 2 3 7v6c0 5 3.8 8.7 9 9 5.2-.3 9-4 9-9V7z"/>');
+const CHK = I('<path d="M20 6 9 17l-5-5"/>');
 
-// ---------- menu + seção ----------
+/* ---------- bandeiras (flagcdn) ---------- */
+const ISO = {};
+('brazil br|brasil br|usa us|united states us|united states of america us|canada ca|england gb|united kingdom gb|uk gb|portugal pt|argentina ar|mexico mx|colombia co|chile cl|peru pe|venezuela ve|ecuador ec|uruguay uy|paraguay py|bolivia bo|spain es|france fr|germany de|italy it|netherlands nl|belgium be|switzerland ch|austria at|sweden se|norway no|denmark dk|finland fi|poland pl|ukraine ua|russia ru|belarus by|kazakhstan kz|turkey tr|india in|pakistan pk|bangladesh bd|indonesia id|malaysia my|philippines ph|vietnam vn|thailand th|cambodia kh|laos la|myanmar mm|china cn|hong kong hk|taiwan tw|japan jp|south korea kr|korea kr|australia au|new zealand nz|south africa za|nigeria ng|egypt eg|morocco ma|algeria dz|tunisia tn|kenya ke|ghana gh|tanzania tz|ethiopia et|israel il|saudi arabia sa|united arab emirates ae|uae ae|iran ir|iraq iq|romania ro|bulgaria bg|greece gr|czech republic cz|czechia cz|slovakia sk|hungary hu|serbia rs|croatia hr|slovenia si|lithuania lt|latvia lv|estonia ee|ireland ie|georgia ge|armenia am|azerbaijan az|uzbekistan uz|nepal np|sri lanka lk|cuba cu|dominican republic do|costa rica cr|panama pa|guatemala gt|honduras hn|el salvador sv|nicaragua ni|puerto rico pr|jamaica jm|haiti ht|cameroon cm|senegal sn|ivory coast ci|mozambique mz|angola ao|zambia zm|zimbabwe zw|uganda ug|mongolia mn|moldova md|macedonia mk|north macedonia mk|albania al|bosnia ba|montenegro me|cyprus cy|luxembourg lu|iceland is|malta mt|singapore sg|qatar qa|kuwait kw|jordan jo|lebanon lb|oman om|bahrain bh|yemen ye|afghanistan af|libya ly|sudan sd|trinidad tt|guyana gy|suriname sr|belize bz|bahamas bs|barbados bb').split('|').forEach(x => { const i = x.lastIndexOf(' '); ISO[x.slice(0, i)] = x.slice(i + 1); });
+const PIN = ['br', 'us', 'ca', 'gb', 'pt', 'ar', 'mx', 'co', 'cl', 'in', 'id', 'ph'];
+const isoOf = p => {
+  const c = String(p.iso || p.code || '').toLowerCase();
+  if (/^[a-z]{2}$/.test(c)) return c;
+  return ISO[String(p.name).toLowerCase().replace(/\(.*?\)/g, '').trim()] || '';
+};
+const flag = iso => iso
+  ? `<img class="fl" loading="lazy" alt="" src="https://flagcdn.com/w40/${iso}.png" srcset="https://flagcdn.com/w80/${iso}.png 2x" onerror="this.outerHTML='<span class=&quot;fl&quot;>🌐</span>'">`
+  : '<span class="fl">🌐</span>';
+
+/* ---------- logos de apps (Simple Icons) ---------- */
+const BR = [
+  ['whatsapp', 'WhatsApp', '25D366', /whats ?app/], ['telegram', 'Telegram', '26A5E4', /telegram/], ['instagram', 'Instagram', 'E4405F', /instagram/],
+  ['facebook', 'Facebook', '1877F2', /facebook/], ['tiktok', 'TikTok', 'FFFFFF', /tiktok/], ['google', 'Google', '4285F4', /google|gmail|youtube/],
+  ['discord', 'Discord', '5865F2', /discord/], ['x', 'Twitter / X', 'FFFFFF', /twitter|^x$/], ['kwai', 'Kwai', 'FF4906', /kwai/],
+  ['uber', 'Uber', 'FFFFFF', /uber/], ['openai', 'OpenAI', 'FFFFFF', /openai|chatgpt/], ['ifood', 'iFood', 'EA1D2C', /ifood/],
+  ['mercadopago', 'Mercado Livre', '00B1EA', /mercado/], ['nubank', 'Nubank', '8A05BE', /nubank/], ['picpay', 'PicPay', '21C25E', /picpay/],
+  ['snapchat', 'Snapchat', 'FFFC00', /snap/], ['tinder', 'Tinder', 'FF6B6B', /tinder/], ['amazon', 'Amazon', 'FF9900', /amazon/],
+  ['paypal', 'PayPal', '00457C', /paypal/], ['netflix', 'Netflix', 'E50914', /netflix/], ['spotify', 'Spotify', '1DB954', /spotify/],
+  ['reddit', 'Reddit', 'FF4500', /reddit/], ['pinterest', 'Pinterest', 'E60023', /pinterest/], ['twitch', 'Twitch', '9146FF', /twitch/],
+  ['shopee', 'Shopee', 'EE4D2D', /shopee/], ['viber', 'Viber', '7360F2', /viber/], ['signal', 'Signal', '3A76F0', /signal/], ['wechat', 'WeChat', '07C160', /wechat/]
+];
+const POP = ['whatsapp', 'telegram', 'instagram', 'facebook', 'tiktok', 'google', 'discord', 'x', 'kwai', 'uber', 'openai', 'ifood'];
+const brandOf = n => BR.find(b => b[3].test(String(n).toLowerCase()));
+const logo = (name, cls = '') => {
+  const b = brandOf(name), ini = esc((String(name)[0] || '?').toUpperCase());
+  return `<span class="lg-t ${cls}">${b ? `<img alt="${ini}" loading="lazy" src="https://cdn.simpleicons.org/${b[0]}/${b[2]}" onerror="this.parentNode.textContent=this.alt">` : ini}</span>`;
+};
+
+/* ---------- menu + seção ---------- */
 const hConta = $$('.nav h6').find(h => h.textContent.trim() === 'Conta');
 (hConta || $('.nav a[data-site]')).insertAdjacentHTML('beforebegin',
   `<a href="#${ID}" data-s="${ID}">${I('<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>')}Números virtuais</a>`);
@@ -1989,7 +2057,7 @@ $('.wrap').insertAdjacentHTML('beforeend', `
       <div class="card stat"><span class="lbl">Recebidos</span><b id="smsOk">0</b></div>
     </div>
 
-    <div class="psec">
+    <div class="psec" id="smsRecSec">
       <div class="hd"><span class="ico">${I('<path d="M12 3v12M7 11l5 5 5-5M4 21h16"/>')}</span><div><h3>Recarregar saldo</h3><small>Pague por Pix. O saldo cai na hora, depois da confirmação.</small></div></div>
       <div class="sv-body">
         <div class="sv-rec">
@@ -2001,13 +2069,18 @@ $('.wrap').insertAdjacentHTML('beforeend', `
       </div>
     </div>
 
-    <div class="psec">
-      <div class="hd"><span class="ico">${I('<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>')}</span><div><h3>Comprar número</h3><small>Escolha o país e depois o serviço.</small></div></div>
+    <div class="psec ov">
+      <div class="hd"><span class="ico">${I('<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>')}</span><div><h3>Comprar número</h3><small>Escolha o país e depois o aplicativo.</small></div></div>
       <div class="sv-body">
         <div class="sv-tools">
-          <select class="f" id="smsPais" aria-label="País"><option value="">Carregando países…</option></select>
-          <input class="f" id="smsBusca" placeholder="Buscar serviço (WhatsApp, Telegram…)" aria-label="Buscar serviço">
+          <div class="cp" id="cp">
+            <button class="cp-btn" id="cpBtn" type="button" aria-haspopup="listbox"><span id="cpFl"></span><span class="nm ph0" id="cpNm">Carregando países…</span>${I('<path d="m6 9 6 6 6-6"/>').replace('class="ic"', 'class="ic ch"')}</button>
+            <div class="cp-pop"><div class="cp-s">${I('<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>')}<input id="cpQ" placeholder="Buscar país…" autocomplete="off" aria-label="Buscar país"></div><div class="cp-l" id="cpL" role="listbox"></div></div>
+          </div>
+          <div class="search" style="min-width:0"><svg class="ic"><use href="#i-srch"/></svg><input id="smsBusca" type="search" placeholder="Buscar aplicativo (WhatsApp, Telegram…)" aria-label="Buscar aplicativo" style="padding-top:11px;padding-bottom:11px"></div>
         </div>
+        <div id="apWrap"><div class="lbl sv-lbl">Mais usados</div><div class="ap-grid" id="smsPop"></div></div>
+        <div class="lbl sv-lbl" id="allLbl">Todos os serviços</div>
         <div class="sv-list" id="smsServ"></div>
         <div class="sv-msg" id="smsBuyMsg"></div>
       </div>
@@ -2020,7 +2093,7 @@ $('.wrap').insertAdjacentHTML('beforeend', `
   </div>
 </section>`);
 
-// ---------- rota ----------
+/* ---------- rota ---------- */
 function routeN() {
   const on = location.hash.slice(1) === ID;
   link.classList.toggle('on', on);
@@ -2034,13 +2107,13 @@ function routeN() {
 }
 addEventListener('hashchange', routeN);
 
-// ---------- api ----------
+/* ---------- api ---------- */
 async function api(method, path, body) {
   const t = await auth.currentUser.getIdToken();
   const r = await fetch(API + path, { method, headers: { Authorization: 'Bearer ' + t, ...(body ? { 'Content-Type': 'application/json' } : {}) }, body: body ? JSON.stringify(body) : undefined });
   const d = await r.json().catch(() => ({}));
   if (!r.ok) {
-    const e = d.error; // /api/sms devolve {error:{message}}, criar-pix devolve {error:"texto"}
+    const e = d.error;
     const err = new Error((e && e.message) || (typeof e === 'string' ? e : 'Não consegui concluir agora.'));
     err.extra = e && typeof e === 'object' ? e : {};
     throw err;
@@ -2049,49 +2122,37 @@ async function api(method, path, body) {
 }
 const show = (el, txt) => { el.textContent = txt || ''; };
 
-// ---------- login / estado ----------
-let user = null, timer = null, paisesOk = false, itens = [], saldoAtual = null, servicos = [];
+/* ---------- estado ---------- */
+let user = null, timer = null, paisesOk = false, itens = [], saldoAtual = null, servicos = [], paises = [], pais = null, loadingServ = false;
 $('#smsLogin').onclick = () => signInWithPopup(auth, new GoogleAuthProvider()).catch(e => console.error(e));
 
 onAuthStateChanged(auth, u => {
   user = u;
   $('#smsLock').hidden = !!u; $('#smsApp').hidden = !u;
   clearInterval(timer); timer = null;
-  itens = []; saldoAtual = null; servicos = []; paisesOk = false;
+  itens = []; saldoAtual = null; servicos = []; paises = []; pais = null; paisesOk = false;
   if (!u) return;
   timer = setInterval(tick, 5000);
   if (location.hash.slice(1) === ID) entrar();
 });
-function entrar() {
-  if (!user) return;
-  if (!paisesOk) carregarPaises();
-  atualizar();
-}
+function entrar() { if (!user) return; if (!paisesOk) carregarPaises(); atualizar(); }
 
-// ---------- saldo e histórico ----------
 async function atualizar() {
   if (!user) return;
-  try {
-    const d = (await api('GET', '/api/sms/minhas')).data;
-    saldoAtual = Number(d.saldo); itens = d.itens;
-    desenhar();
-  } catch (e) { console.error(e); }
+  try { const d = (await api('GET', '/api/sms/minhas')).data; saldoAtual = Number(d.saldo); itens = d.itens; desenhar(); }
+  catch (e) { console.error(e); }
 }
-// a cada 5s, só com a seção aberta: confere os números que esperam SMS e o saldo
 async function tick() {
   if (document.hidden || location.hash.slice(1) !== ID || !user) return;
   const esperando = itens.filter(i => i.status === 'waiting');
   for (const i of esperando) {
-    try {
-      const n = (await api('GET', '/api/sms/status?id=' + encodeURIComponent(i.id))).data;
-      const k = itens.findIndex(x => x.id === n.id); if (k >= 0) itens[k] = n;
-    } catch (e) {}
+    try { const n = (await api('GET', '/api/sms/status?id=' + encodeURIComponent(i.id))).data; const k = itens.findIndex(x => x.id === n.id); if (k >= 0) itens[k] = n; } catch (e) {}
   }
   if (esperando.length) desenhar();
   atualizar();
 }
 const ST = { waiting:['Aguardando SMS','st-open'], received:['Recebido','st-paid'], canceled:['Cancelado · estornado','st-over'], expired:['Expirado · estornado','st-over'], failed:['Falhou · estornado','st-over'] };
-function resta(ms) { const s = Math.max(0, Math.ceil((ms - Date.now()) / 1000)); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }
+const resta = ms => { const s = Math.max(0, Math.ceil((ms - Date.now()) / 1000)); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); };
 
 function desenhar() {
   $('#smsSaldo').textContent = saldoAtual != null ? R(saldoAtual) : 'R$ 0,00';
@@ -2103,7 +2164,7 @@ function desenhar() {
   el.innerHTML = itens.map(i => {
     const [txt, cls] = ST[i.status] || [i.status, 'st-none'];
     return `<div class="sv-n ${cls}">
-      <div class="r"><b>${esc(i.service)} · ${esc(i.country)}</b><span class="sbadge">${esc(txt)}</span></div>
+      <div class="r"><span class="who2">${logo(i.service)}<b>${esc(i.service)} · ${esc(i.country)}</b></span><span class="sbadge">${esc(txt)}</span></div>
       <div class="r"><span class="sv-phone">${esc(i.phone || '—')}</span>${i.phone ? `<button class="btn ghost" data-copy="${esc(i.phone)}" type="button">Copiar número</button>` : ''}</div>
       ${i.code ? `<div class="r"><span class="sv-code">${esc(i.code)}</span><button class="btn ghost" data-copy="${esc(i.code)}" type="button">Copiar código</button></div>` : ''}
       <div class="r dt"><span>${R(i.price)}${i.status === 'waiting' && i.expiresAt ? ' · expira em ' + resta(i.expiresAt) : ''}</span>
@@ -2122,107 +2183,205 @@ $('#smsLista').onclick = async e => {
   }
 };
 
-// ---------- catálogo e compra ----------
+/* ---------- seletor de país ---------- */
+const cp = $('#cp');
+const cpClose = () => cp.classList.remove('open');
+function cpDraw() {
+  const q = $('#cpQ').value.trim().toLowerCase();
+  const l = paises.filter(p => !q || p.name.toLowerCase().includes(q));
+  $('#cpL').innerHTML = l.length ? l.map((p, i) => `<button type="button" role="option" class="cp-o ${pais && String(pais.id) === String(p.id) ? 'on' : ''} ${q && i === 0 ? 'first' : ''}" data-i="${esc(p.id)}">${flag(p.iso)}<span>${esc(p.name)}</span>${pais && String(pais.id) === String(p.id) ? CHK : ''}</button>`).join('')
+    : '<div class="sv-empty">Nenhum país encontrado.</div>';
+}
+function cpSet() {
+  $('#cpFl').innerHTML = pais ? flag(pais.iso) : '';
+  const n = $('#cpNm'); n.textContent = pais ? pais.name : (paises.length ? 'Escolha o país' : n.textContent); n.classList.toggle('ph0', !pais);
+}
+function cpPick(id) {
+  pais = paises.find(p => String(p.id) === String(id)); if (!pais) return;
+  cpClose(); cpSet(); carregarServicos();
+}
+$('#cpBtn').onclick = () => {
+  if (!paises.length) return;
+  const o = cp.classList.toggle('open');
+  if (o) { $('#cpQ').value = ''; cpDraw(); setTimeout(() => $('#cpQ').focus(), 60); const s = $('#cpL .on'); s && s.scrollIntoView({ block: 'center' }); }
+};
+$('#cpQ').oninput = cpDraw;
+$('#cpQ').onkeydown = e => { if (e.key === 'Enter') { const f = $('#cpL .cp-o'); f && cpPick(f.dataset.i); } };
+$('#cpL').onclick = e => { const b = e.target.closest('.cp-o'); if (b) cpPick(b.dataset.i); };
+addEventListener('click', e => { if (!e.target.closest('#cp')) cpClose(); });
+
 async function carregarPaises() {
   paisesOk = true;
   try {
     const lista = (await api('GET', '/api/sms/catalogo')).data;
-    $('#smsPais').innerHTML = '<option value="">Escolha o país…</option>' + lista.map(p => {
-      const id = p.id ?? p.code, nome = p.name ?? p.title ?? id;
-      return `<option value="${esc(id)}">${esc(nome)}</option>`;
-    }).join('');
-  } catch (e) { paisesOk = false; $('#smsPais').innerHTML = '<option value="">Não consegui carregar os países</option>'; }
+    paises = lista.map(p => { const o = { id: p.id ?? p.code, name: String(p.name ?? p.title ?? p.id ?? p.code) }; o.iso = isoOf({ ...p, name: o.name }); return o; })
+      .sort((a, b) => { const x = PIN.indexOf(a.iso), y = PIN.indexOf(b.iso); return (x < 0 ? 99 : x) - (y < 0 ? 99 : y) || a.name.localeCompare(b.name); });
+    cpSet(); cpDraw(); listarServicos();
+  } catch (e) { paisesOk = false; $('#cpNm').textContent = 'Não consegui carregar os países'; }
 }
+
+/* ---------- serviços ---------- */
 async function carregarServicos() {
-  servicos = []; $('#smsServ').innerHTML = ''; show($('#smsBuyMsg'), '');
-  const p = $('#smsPais').value; if (!p) return;
-  $('#smsServ').innerHTML = '<div class="sv-empty" style="grid-column:1/-1">Carregando…</div>';
-  try { servicos = (await api('GET', '/api/sms/catalogo?country=' + encodeURIComponent(p))).data; listarServicos(); }
-  catch (e) { $('#smsServ').innerHTML = ''; show($('#smsBuyMsg'), e.message); }
+  servicos = []; show($('#smsBuyMsg'), ''); loadingServ = true; listarServicos();
+  if (!pais) { loadingServ = false; return; }
+  const alvo = pais;
+  try { const r = (await api('GET', '/api/sms/catalogo?country=' + encodeURIComponent(alvo.id))).data; if (pais === alvo) servicos = r; }
+  catch (e) { show($('#smsBuyMsg'), e.message); }
+  loadingServ = false; listarServicos();
 }
-$('#smsPais').onchange = carregarServicos;
 $('#smsBusca').oninput = listarServicos;
+const item = (s, cls = '') => `<button class="sv-it ${cls}" type="button" data-s="${esc(s.code)}" ${s.count === 0 ? 'disabled' : ''}>${logo(s.name)}<span class="tx"><b>${esc(s.name)}</b><small>${s.count != null ? esc(s.count) + ' disponíveis' : ''}</small></span><span class="pr">${R(s.price)}</span></button>`;
 function listarServicos() {
   const q = $('#smsBusca').value.trim().toLowerCase();
+  const pop = $('#smsPop'), all = $('#smsServ');
+  $('#apWrap').hidden = !!q; $('#allLbl').textContent = q ? 'Resultados' : 'Todos os serviços';
+  if (loadingServ) {
+    pop.innerHTML = all.innerHTML = Array.from({ length: q ? 0 : 6 }, () => '<div class="sk"></div>').join('');
+    all.innerHTML = Array.from({ length: 6 }, () => '<div class="sk"></div>').join(''); return;
+  }
+  // populares: sempre mostra os apps prontos; sem país ou sem estoque ficam desativados
+  pop.innerHTML = POP.map(k => {
+    const b = BR.find(x => x[0] === k), s = servicos.find(x => b[3].test(String(x.name).toLowerCase()));
+    return s ? item(s, 'ap')
+      : `<button class="sv-it ap" type="button" disabled>${logo(b[1])}<span class="tx"><b>${b[1]}</b><small>${pais ? 'Indisponível neste país' : 'Escolha um país'}</small></span><span class="pr">—</span></button>`;
+  }).join('');
+  if (!pais) { all.innerHTML = '<div class="sv-empty" style="grid-column:1/-1">Escolha um país para ver todos os serviços.</div>'; return; }
   const l = servicos.filter(s => !q || String(s.name).toLowerCase().includes(q));
-  $('#smsServ').innerHTML = l.length ? l.map(s =>
-    `<button class="sv-it" type="button" data-s="${esc(s.code)}" ${s.count === 0 ? 'disabled' : ''}><span><b>${esc(s.name)}</b><small>${s.count != null ? esc(s.count) + ' disponíveis' : ''}</small></span><span class="pr">${R(s.price)}</span></button>`).join('')
-    : '<div class="sv-empty" style="grid-column:1/-1">Nenhum serviço encontrado.</div>';
+  all.innerHTML = l.length ? l.map(s => item(s)).join('') : '<div class="sv-empty" style="grid-column:1/-1">Nenhum serviço encontrado.</div>';
 }
-$('#smsServ').onclick = async e => {
+const onServ = e => {
   const b = e.target.closest('button[data-s]'); if (!b) return;
-  const s = servicos.find(x => String(x.code) === b.dataset.s); if (!s) return;
-  if (!confirm(`Comprar número para ${s.name} por ${R(s.price)}? O valor sai do seu saldo.`)) return;
-  b.disabled = true; show($('#smsBuyMsg'), '');
-  try {
-    const d = (await api('POST', '/api/sms/comprar', { country: $('#smsPais').value, service: s.code, precoEsperado: s.priceCents })).data;
-    itens.unshift(d); desenhar(); atualizar();
-    $('#smsLista').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  } catch (err) {
-    show($('#smsBuyMsg'), err.message);
-    if (err.extra.priceCents) carregarServicos(); // preço mudou: recarrega a lista
-  } finally { b.disabled = false; }
+  const s = servicos.find(x => String(x.code) === b.dataset.s); if (s) confirmar(s);
 };
+$('#smsServ').onclick = onServ; $('#smsPop').onclick = onServ;
 
-// ---------- recarga por Pix ----------
+/* ---------- modal (mesmo visual dos planos) ---------- */
+let mdl = null, clk = null, poll = null;
+const stopT = () => { clearInterval(clk); clearInterval(poll); clk = poll = null; };
+function view(html) {
+  stopT();
+  if (mdl) { mdl.querySelector('.mdl').classList.remove('okm'); const b = mdl.querySelector('.mbody'); b.innerHTML = html; return b; }
+  const m = document.createElement('div'); m.className = 'mbg';
+  m.innerHTML = `<div class="mdl" role="dialog" aria-modal="true"><button class="mx" type="button" data-x aria-label="Fechar">${X}</button><div class="mbody">${html}</div></div>`;
+  document.body.appendChild(m); document.body.style.overflow = 'hidden';
+  m.addEventListener('click', e => { if (e.target === m || e.target.closest('[data-x]')) closeM(); });
+  mdl = m; return m.querySelector('.mbody');
+}
+function closeM() {
+  stopT(); if (!mdl) return;
+  const m = mdl; mdl = null; m.classList.add('out'); document.body.style.overflow = '';
+  setTimeout(() => m.remove(), 300);
+}
+addEventListener('keydown', e => { if (e.key === 'Escape') { if (mdl) closeM(); else cpClose(); } });
+
+/* compra */
+function confirmar(s) {
+  const falta = saldoAtual != null && saldoAtual < s.price;
+  const b = view(`<div class="mhead"><span class="eyebrow">Sashiro Bot · Número virtual</span><h3>Comprar número</h3></div>
+    <div class="msum cf"><div class="cf-r">${logo(s.name, 'lg')}<div style="min-width:0"><div class="mt">${esc(s.name)}</div><div class="dt cf-c">${flag(pais.iso)} ${esc(pais.name)}</div></div></div><b class="amt">${R(s.price)}</b></div>
+    <div class="cf-l"><span>Saldo atual</span><b>${R(saldoAtual || 0)}</b></div>
+    <div class="cf-l"><span>Saldo depois da compra</span><b>${falta ? '—' : R((saldoAtual || 0) - s.price)}</b></div>
+    <div class="msg ${falta ? 'bad' : ''}" id="cfErr">${falta ? 'Saldo insuficiente. Recarregue por Pix para continuar.' : ''}</div>
+    <button class="btn mgo" id="cfGo" type="button">${falta ? 'Recarregar saldo' : 'Comprar número'}</button>
+    <div class="dt mft">${SHIELD} Se o SMS não chegar, o valor volta para o seu saldo</div>`);
+  const go = b.querySelector('#cfGo');
+  go.onclick = async () => {
+    if (falta) { closeM(); const sec = $('#smsRecSec'); sec.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(() => $('#smsValor').focus(), 500); return; }
+    const old = go.innerHTML; go.disabled = true; go.classList.add('busy'); go.innerHTML = '<i class="spin"></i>Comprando…';
+    try {
+      const d = (await api('POST', '/api/sms/comprar', { country: pais.id, service: s.code, precoEsperado: s.priceCents })).data;
+      itens.unshift(d); desenhar(); atualizar(); closeM();
+      $('#smsLista').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } catch (err) {
+      const m = $('#cfErr'); if (m) { m.textContent = err.message; m.classList.add('bad'); }
+      go.disabled = false; go.classList.remove('busy'); go.innerHTML = old;
+      if (err.extra && err.extra.priceCents) carregarServicos();
+    }
+  };
+}
+
+/* recarga por Pix */
+const parse = s => Number(String(s).replace(/[^\d,.-]/g, '').replace(/\./g, '').replace(',', '.'));
 $('#smsAmts').onclick = e => {
   const b = e.target.closest('button[data-v]'); if (!b) return;
   $('#smsValor').value = Number(b.dataset.v).toFixed(2).replace('.', ',');
   $$('#smsAmts button').forEach(x => x.classList.toggle('on', x === b));
 };
 $('#smsValor').oninput = () => { const v = parse($('#smsValor').value); $$('#smsAmts button').forEach(x => x.classList.toggle('on', Number(x.dataset.v) === v)); };
-const parse = s => Number(String(s).replace(/[^\d,.-]/g, '').replace(/\./g, '').replace(',', '.'));
-$('#smsRec').onclick = async () => {
+$('#smsRec').onclick = () => {
   const v = parse($('#smsValor').value); show($('#smsRecMsg'), '');
   if (!(v >= 1 && v <= 1000)) return show($('#smsRecMsg'), 'Informe um valor entre R$ 1,00 e R$ 1.000,00.');
-  const b = $('#smsRec'); b.disabled = true;
-  try { pixModal(await api('POST', '/api/criar-pix', { kind: 'saldo', amount: v }), v); }
-  catch (e) { show($('#smsRecMsg'), e.message); }
-  finally { b.disabled = false; }
+  const b = view(`<div class="mhead"><span class="eyebrow">Sashiro Bot · Recarga</span><h3>Recarregar</h3></div>
+    <div class="msum"><span class="lbl">Você está adicionando</span><div class="mt">Saldo para números virtuais</div><b class="amt">${R(v)}</b></div>
+    <button class="mopt on" type="button" aria-pressed="true"><span class="mico">${PIX}</span><span class="mtx"><b>Pix</b><small>QR Code ou copia e cola, direto aqui no site</small></span><span class="mchk"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span></button>
+    <div class="msg" id="rcErr"></div>
+    <button class="btn mgo" id="rcGo" type="button">Gerar QR Code Pix</button>
+    <div class="dt mft">${SHIELD} Pagamento seguro · saldo liberado após a confirmação</div>`);
+  const go = b.querySelector('#rcGo');
+  go.onclick = async () => {
+    const old = go.innerHTML; go.disabled = true; go.classList.add('busy'); go.innerHTML = '<i class="spin"></i>Gerando Pix…';
+    try { showPix(await api('POST', '/api/criar-pix', { kind: 'saldo', amount: v }), v); }
+    catch (e) { const m = $('#rcErr'); if (m) { m.textContent = e.message; m.classList.add('bad'); } go.disabled = false; go.classList.remove('busy'); go.innerHTML = old; }
+  };
 };
 
-function pixModal(inv, v) {
-  const antes = saldoAtual;
-  const logo = '<svg class="pixlogo" viewBox="0 0 512 512" aria-hidden="true"><use href="#i-pix"/></svg>';
+function showPix(inv, v) {
+  const antes = saldoAtual, exp = Number(inv.expiresAt) || 0, span = Math.max(1000, exp - Date.now());
   const temQr = /^[A-Za-z0-9+/=]+$/.test(inv.qrBase64 || '');
-  const img = temQr ? `<img class="qrimg" alt="QR Code do Pix" src="data:image/png;base64,${inv.qrBase64}">` : `<div class="qrwait">${logo}Use o Pix copia e cola abaixo</div>`;
-  const m = document.createElement('div'); m.className = 'mbg';
-  m.innerHTML = `<div class="mdl" role="dialog" aria-modal="true" aria-label="Recarga por Pix">
-    <button class="mx" type="button" data-x aria-label="Fechar">${I('<path d="M18 6 6 18M6 6l12 12"/>')}</button>
-    <div class="mbody">
-      <div class="phead"><span class="pxb">${logo}</span><div><span class="eyebrow">Recarga via Pix</span><div class="dt">Saldo para números virtuais</div></div></div>
-      <div class="pmeta"><div class="pamt">${R(v)}</div><span class="live"><i></i>Aguardando</span></div>
-      <div class="qrbox">${img}${temQr ? `<span class="qrlogo">${logo}</span>` : ''}</div>
-      <span class="lbl">Pix copia e cola</span>
-      <div class="copy"><input id="smsPxc" readonly aria-label="Pix copia e cola"><button class="btn" id="smsPxCp" type="button">${I('<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>')}Copiar</button></div>
-      <div class="msg" id="smsPxs">O saldo é creditado sozinho assim que o Pix for confirmado.</div>
-      <button class="btn ghost wide" type="button" data-x>Fechar</button>
-    </div></div>`;
-  document.body.appendChild(m); document.body.style.overflow = 'hidden';
-  m.querySelector('#smsPxc').value = inv.qr || '';
-  let w = null;
-  const fim = () => { clearInterval(w); removeEventListener('keydown', esc2); m.remove(); document.body.style.overflow = ''; };
-  const esc2 = e => { if (e.key === 'Escape') fim(); };
-  addEventListener('keydown', esc2);
-  m.addEventListener('click', e => { if (e.target === m || e.target.closest('[data-x]')) fim(); });
-  m.querySelector('#smsPxCp').onclick = async () => {
-    const b = m.querySelector('#smsPxCp');
-    try { await navigator.clipboard.writeText(inv.qr); b.classList.add('done'); b.textContent = 'Copiado!'; }
-    catch (e) { m.querySelector('#smsPxc').select(); }
+  const img = temQr ? `<img class="qrimg" alt="QR Code do Pix" src="data:image/png;base64,${inv.qrBase64}">` : `<div class="qrwait">${PIX}Use o Pix copia e cola abaixo</div>`;
+  const b = view(`<div class="phead"><span class="pxb">${PIX}</span><div><span class="eyebrow">Recarga via Pix</span><div class="dt">Saldo para números virtuais</div></div></div>
+    <div class="pmeta"><div class="pamt">${R(v)}</div><span class="live"><i></i>Aguardando</span></div>
+    <div class="qrbox">${img}${temQr ? `<span class="qrlogo">${PIX}</span>` : ''}</div>
+    <div class="timer"><div class="tbar"><i id="tBar2"></i></div><span id="tTxt2">—</span></div>
+    <span class="lbl">Pix copia e cola</span>
+    <div class="copy"><input id="pxCode2" readonly aria-label="Pix copia e cola"><button class="btn" id="pxCopy2" type="button">${I('<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>')}Copiar</button></div>
+    <ol class="how"><li><b>1</b>Abra o app do seu banco</li><li><b>2</b>Escolha pagar com Pix</li><li><b>3</b>Leia o QR ou cole o código</li></ol>
+    <div class="msg" id="pxMsg2">O saldo é creditado sozinho assim que o Pix for confirmado.</div>
+    <button class="btn ghost wide" type="button" data-x>Fechar</button>`);
+  b.querySelector('#pxCode2').value = inv.qr || '';
+  b.querySelector('#pxCopy2').onclick = async () => {
+    const c = $('#pxCopy2');
+    try {
+      await navigator.clipboard.writeText(inv.qr); c.classList.add('done'); c.innerHTML = CHK + 'Copiado!';
+      setTimeout(() => { if (c.isConnected) { c.classList.remove('done'); c.innerHTML = I('<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>') + 'Copiar'; } }, 2000);
+    } catch (e) { $('#pxCode2').select(); }
   };
-  w = setInterval(async () => { // confere o pagamento (não depende só do webhook) e atualiza o saldo
+  const tick2 = () => {
+    const t = $('#tTxt2'), bar = $('#tBar2'); if (!t || !bar || !exp) return;
+    const left = exp - Date.now();
+    if (left <= 0) { t.textContent = 'Expirado'; bar.style.width = '0%'; clearInterval(clk); return; }
+    const s = Math.ceil(left / 1000);
+    t.textContent = 'Expira em ' + String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+    bar.style.width = Math.min(100, left / span * 100) + '%';
+  };
+  tick2(); clk = setInterval(tick2, 1000);
+  poll = setInterval(async () => {
     await api('POST', '/api/verificar', { invoiceId: inv.id }).catch(() => {});
     await atualizar();
-    if (saldoAtual != null && antes != null && saldoAtual > antes) {
-      clearInterval(w);
-      const s = m.querySelector('#smsPxs'); if (s) s.textContent = 'Pagamento confirmado! Saldo atualizado.';
-      setTimeout(fim, 2000);
-    }
+    if (saldoAtual != null && antes != null && saldoAtual > antes) { stopT(); sucesso(v); }
   }, 4000);
+}
+
+function sucesso(v) {
+  const cores = ['var(--pri2)', 'var(--sec)', 'var(--ok)', 'var(--warn)', '#fff'];
+  const parts = Array.from({ length: 24 }, (_, i) => {
+    const a = (i / 24) * 360 + Math.random() * 10, d = 90 + Math.random() * 70, s = 5 + Math.random() * 5, dl = Math.random() * .2;
+    return `<i style="--a:${a.toFixed(1)}deg;--d:${d.toFixed(0)}px;--s:${s.toFixed(1)}px;--c:${cores[i % 5]};--dl:${dl.toFixed(2)}s"></i>`;
+  }).join('');
+  view(`<div class="okwrap">
+    <div class="okring"><span class="pulse"></span><span class="pulse p2"></span><svg class="okc" viewBox="0 0 80 80"><circle cx="40" cy="40" r="34"/><path d="M25 41l10 10 20-22"/></svg><div class="burst">${parts}</div></div>
+    <span class="eyebrow ok">Pagamento confirmado</span>
+    <h3 class="okt">Saldo adicionado!</h3>
+    <p class="dt">Pronto, já dá pra comprar seus números virtuais.</p>
+    <div class="okchips"><span>Recarga</span><span>${R(v)}</span><span>Saldo: ${R(saldoAtual || 0)}</span></div>
+    <button class="btn mgo" id="pxDone2" type="button">Comprar números</button></div>`);
+  mdl.querySelector('.mdl').classList.add('okm');
+  $('#pxDone2').onclick = () => { closeM(); $('#cp').scrollIntoView({ behavior: 'smooth', block: 'center' }); };
 }
 
 routeN();
 </script>
+
 
 </body>
 </html>
