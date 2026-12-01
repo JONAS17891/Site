@@ -256,7 +256,7 @@ main{padding:24px 16px 90px}h1{font-size:23px;margin-bottom:20px}.avg{font-size:
     <section id="t-users" class="pane">
       <div class="card">
         <h2>Contas cadastradas <span class="sm" id="userCount"></span></h2>
-        <input id="userSearch" placeholder="Buscar por nome ou e-mail…" style="margin:0 0 14px">
+        <input id="userSearch" placeholder="Buscar por nome, e-mail ou UID…" style="margin:0 0 14px">
         <div id="userList" class="stag"></div>
       </div>
     </section>
@@ -269,7 +269,7 @@ main{padding:24px 16px 90px}h1{font-size:23px;margin-bottom:20px}.avg{font-size:
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
 import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
-import { getFirestore, collection, doc, getDoc, getDocs, addDoc, setDoc, updateDoc, deleteDoc, query, orderBy, onSnapshot, serverTimestamp, Timestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+import { getFirestore, collection, doc, getDoc, getDocs, addDoc, setDoc, updateDoc, deleteDoc, query, orderBy, onSnapshot, serverTimestamp, Timestamp, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
 const app = initializeApp({
   apiKey: "AIzaSyDMLR2LZVvCTKfuyFUnjqo6fWaZxiO1NFA",
@@ -667,42 +667,138 @@ async function delTicket() {
   } catch (e) { fail(e); }
 }
 
-/* ---------- Contas ---------- */
+/* ---------- Contas e Saldo SMS ---------- */
 let users = [];
+const fmtCents = c => ((Number(c) || 0) / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
 async function loadUsers() {
   try {
-    const s = await getDocs(collection(db, 'users'));
-    users = s.docs.map(d => ({ id: d.id, ...d.data() }));
+    const [uSnap, wSnap] = await Promise.all([
+      getDocs(collection(db, 'users')),
+      getDocs(collection(db, 'wallets'))
+    ]);
+    const walletMap = new Map();
+    wSnap.forEach(d => walletMap.set(d.id, Number(d.data()?.balanceCents) || 0));
+
+    users = uSnap.docs.map(d => ({
+      id: d.id,
+      ...d.data(),
+      balanceCents: walletMap.get(d.id) || 0
+    }));
     users.sort((a, b) => (b.lastLogin?.toMillis?.() || 0) - (a.lastLogin?.toMillis?.() || 0));
     drawUsers();
   } catch (e) { fail(e); }
 }
+
+async function ajustarSaldo(uid, modo, valorInput) {
+  const reais = Number(String(valorInput || '').trim().replace(',', '.'));
+  if (modo !== 'zero' && (!Number.isFinite(reais) || reais < 0)) {
+    return say('Digite um valor válido em R$ (ex.: 15 ou 5,50).', true);
+  }
+  const alvoCents = Math.round((reais || 0) * 100);
+  const wref = doc(db, 'wallets', uid);
+  const txId = 'admin_' + Date.now() + '_' + uid.slice(0, 6);
+  const tref = doc(db, 'wallet_tx', txId);
+
+  let delta = 0;
+  let tipo = 'ajuste_admin';
+  const atual = users.find(u => u.id === uid)?.balanceCents || 0;
+
+  if (modo === 'set') {
+    delta = alvoCents - atual;
+    tipo = 'definir_admin';
+  } else if (modo === 'add') {
+    if (alvoCents <= 0) return say('Informe um valor maior que zero para adicionar.', true);
+    delta = alvoCents;
+    tipo = 'credito_admin';
+  } else if (modo === 'sub') {
+    if (alvoCents <= 0) return say('Informe um valor maior que zero para remover.', true);
+    delta = -alvoCents;
+    tipo = 'debito_admin';
+  } else if (modo === 'zero') {
+    delta = -atual;
+    tipo = 'zerar_admin';
+  }
+
+  if (delta === 0) return say('O saldo já está nesse valor.');
+
+  const ok = await ask(`Confirmar alteração de saldo (${delta > 0 ? '+' : ''}${fmtCents(delta)}) para esta conta?`);
+  if (!ok) return;
+
+  try {
+    const novoSaldo = await runTransaction(db, async t => {
+      const wsnap = await t.get(wref);
+      const saldoAtual = wsnap.exists() ? (Number(wsnap.data()?.balanceCents) || 0) : 0;
+      const calc = modo === 'set' ? alvoCents : (modo === 'zero' ? 0 : saldoAtual + delta);
+      const finalCents = Math.max(0, calc);
+      const deltaReal = finalCents - saldoAtual;
+
+      t.set(wref, { balanceCents: finalCents, updatedAt: serverTimestamp() }, { merge: true });
+      t.set(tref, {
+        uid,
+        type: tipo,
+        deltaCents: deltaReal,
+        balanceAfterCents: finalCents,
+        ref: 'admin_panel',
+        adminUid: auth.currentUser?.uid || '',
+        createdAt: serverTimestamp()
+      });
+      return finalCents;
+    });
+
+    const alvoUser = users.find(u => u.id === uid);
+    if (alvoUser) alvoUser.balanceCents = novoSaldo;
+    say('Saldo atualizado para ' + fmtCents(novoSaldo) + '.');
+    drawUsers();
+  } catch (e) { fail(e); }
+}
+
 function drawUsers() {
   const q = $('#userSearch').value.toLowerCase();
-  const list = users.filter(u => (u.name + ' ' + u.email).toLowerCase().includes(q));
+  const list = users.filter(u => (u.name + ' ' + u.email + ' ' + u.id).toLowerCase().includes(q));
   $('#userCount').textContent = `(${list.length} de ${users.length})`;
   $('#userList').innerHTML = list.map(u => `<div class="row" data-id="${esc(u.id)}">
     <div class="who2"><div class="av">${esc((u.name || '?').trim().charAt(0).toUpperCase())}</div>
-      <div><b>${esc(u.name || '—')}</b> <span class="sm">${esc(u.email)}</span>
+      <div><b>${esc(u.name || '—')}</b> <span class="sm">${esc(u.email || '')}</span>
+      <div class="sm">Saldo SMS: <b style="color:var(--ink)">${fmtCents(u.balanceCents)}</b> · UID: <code>${esc(u.id)}</code></div>
       <div class="sm">Último login: ${fdate(u.lastLogin) || '—'}</div></div></div>
-    <div class="inline">
-      <input data-k="plan" placeholder="Plano (ex: VIP)" value="${esc(u.plan || '')}" style="width:130px">
-      <input data-k="planExpires" type="date" value="${esc(u.planExpires || '')}" style="width:150px">
+    <div class="inline" style="flex-wrap:wrap">
+      <input data-k="plan" placeholder="Plano (ex: VIP)" value="${esc(u.plan || '')}" style="width:110px">
+      <input data-k="planExpires" type="date" value="${esc(u.planExpires || '')}" style="width:140px">
       <button class="btn pri" data-save>Salvar</button>
+    </div>
+    <div class="inline" style="width:100%;justify-content:flex-end;flex-wrap:wrap;padding-top:6px">
+      <input data-k="saldoVal" inputmode="decimal" placeholder="Valor R$ (ex: 10)" style="width:130px">
+      <button class="btn" data-bal="set">Definir</button>
+      <button class="btn" data-bal="add">+ Adicionar</button>
+      <button class="btn danger" data-bal="sub">- Remover</button>
+      <button class="btn danger" data-bal="zero">Zerar</button>
     </div></div>`).join('') || '<div class="empty">Nenhuma conta.</div>';
   stag($('#userList'));
 }
+
 $('#userSearch').oninput = drawUsers;
 $('#userList').onclick = async e => {
-  const b = e.target.closest('[data-save]'); if (!b) return;
-  const row = b.closest('.row');
-  try {
-    await updateDoc(doc(db, 'users', row.dataset.id), {
-      plan: row.querySelector('[data-k=plan]').value.trim(),
-      planExpires: row.querySelector('[data-k=planExpires]').value
-    });
-    say('Conta atualizada.');
-  } catch (err) { fail(err); }
+  const row = e.target.closest('.row');
+  if (!row) return;
+  const uid = row.dataset.id;
+
+  const balBtn = e.target.closest('[data-bal]');
+  if (balBtn) {
+    const val = row.querySelector('[data-k=saldoVal]')?.value;
+    await ajustarSaldo(uid, balBtn.dataset.bal, val);
+    return;
+  }
+
+  if (e.target.closest('[data-save]')) {
+    try {
+      await updateDoc(doc(db, 'users', uid), {
+        plan: row.querySelector('[data-k=plan]').value.trim(),
+        planExpires: row.querySelector('[data-k=planExpires]').value
+      });
+      say('Conta atualizada.');
+    } catch (err) { fail(err); }
+  }
 };
 </script>
 </body>
