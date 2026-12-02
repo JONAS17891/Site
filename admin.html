@@ -5,288 +5,218 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Admin — Sashiro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-:root{--paper:#f5f4f0;--sf:#fff;--ink:#14161c;--ink2:#5d6270;--line:#e4e2dc;--line2:#d3d0c8;--side:#12141a;--stx:#9aa0ae;--acc:#4b3fd6;--soft:#ecebfb;--ok:#13795b;--bad:#c2352b;--ease:cubic-bezier(.22,1,.36,1)}
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--paper);color:var(--ink);font:14px/1.5 "Segoe UI",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+:root{--bg:#0d0a1a;--s1:#15112a;--s2:#1d1738;--line:#2d2650;--tx:#f0edfa;--dim:#aaa5c8;--faint:#7a7499;--pri:#8b5cf6;--pri2:#a78bfa;--sec:#3b82f6;--ok:#3ddc97;--warn:#fbbf24;--bad:#ef4444;--r:8px;--rgb:139,92,246;--rgb2:59,130,246;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--tx);font:14.5px/1.55 Inter,system-ui,sans-serif;min-height:100vh;
+ background-image:radial-gradient(900px 520px at 88% -10%,rgba(var(--rgb),.22),transparent 60%),radial-gradient(760px 520px at -5% 105%,rgba(var(--rgb2),.18),transparent 60%);background-attachment:fixed}
 .hidden{display:none!important}
-button{font:inherit;cursor:pointer}
-.btn{height:36px;padding:0 14px;border:1px solid var(--line2);background:var(--sf);color:var(--ink);border-radius:8px;font-weight:500;font-size:13px;transition:background .2s,border-color .2s,transform .15s,box-shadow .2s}
-.btn:hover{border-color:#b9b5aa;box-shadow:0 1px 2px rgba(0,0,0,.06)}
-.btn:active{transform:scale(.97)}
-.btn:disabled{opacity:.5}
-.pri{background:var(--ink);border-color:var(--ink);color:#fff}.pri:hover{background:#2a2e3a;border-color:#2a2e3a}
-.danger{color:var(--bad);border-color:#efc9c5}.danger:hover{background:#fdeceb;border-color:var(--bad)}
-label{display:block;font-size:12px;font-weight:500;color:var(--ink2);margin-bottom:12px}
-input,select,textarea{width:100%;margin-top:5px;background:var(--sf);color:var(--ink);border:1px solid var(--line2);border-radius:8px;padding:9px 11px;font:inherit;transition:border-color .2s,box-shadow .2s}
-input:focus,select:focus,textarea:focus{outline:0;border-color:var(--acc);box-shadow:0 0 0 3px var(--soft)}
-textarea{min-height:84px;resize:vertical}
-input[type=checkbox]{width:auto;margin:0;accent-color:var(--acc)}
-.card{background:var(--sf);border:1px solid var(--line);border-radius:12px;padding:22px;margin-bottom:16px}
-h2{font-size:15px;font-weight:600;margin-bottom:14px;letter-spacing:-.01em}
-.sm{font-size:12px;color:var(--ink2)}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+h1,h2,h3,.cond{font-family:'Barlow Condensed',Impact,sans-serif;text-transform:uppercase;line-height:1;letter-spacing:.01em}
+:focus-visible{outline:2px solid var(--pri2);outline-offset:2px}
+.ic{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:38px;padding:0 16px;border-radius:var(--r);font-weight:600;font-size:13px;color:#fff;border:1px solid transparent;background:linear-gradient(135deg,var(--pri2),var(--pri) 50%,var(--sec));box-shadow:0 8px 20px -10px rgba(var(--rgb),.9);transition:transform .3s var(--ease),filter .2s,box-shadow .3s,background .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.12)}.btn:active{transform:scale(.97)}.btn:disabled{opacity:.5;pointer-events:none}
+.btn.ghost{background:transparent;box-shadow:none;border-color:var(--line);color:var(--tx);filter:none}.btn.ghost:hover{background:rgba(var(--rgb),.14);border-color:var(--pri)}
+.btn.danger{background:transparent;box-shadow:none;border-color:rgba(239,68,68,.4);color:#ff8c8c;filter:none}.btn.danger:hover{background:rgba(239,68,68,.12);border-color:var(--bad)}
+.btn.sm{height:32px;padding:0 12px;font-size:12px}
+label{display:block;font-size:11px;font-weight:600;color:var(--faint);text-transform:uppercase;letter-spacing:.08em;margin-bottom:14px}
+input,select,textarea{width:100%;margin-top:6px;background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;font:inherit;text-transform:none;letter-spacing:0;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--pri);box-shadow:0 0 0 3px rgba(var(--rgb),.18)}
+input[type=checkbox]{width:16px;height:16px;margin:0;accent-color:var(--pri)}input[type=date]{color-scheme:dark}
+textarea{min-height:84px;resize:vertical}select option{background:var(--s1)}
+.card{background:var(--s1);border:1px solid var(--line);border-top:2px solid var(--pri);border-radius:var(--r);padding:22px;margin-bottom:16px;transition:border-color .35s var(--ease)}
+.card h2{font-size:24px;font-weight:800;margin-bottom:16px}
+.sm{font-size:12.5px;color:var(--faint)}.lbl{font-size:10.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 14px}
-.inline{display:flex;gap:8px;align-items:center}.inline input{margin:0}
+.inline{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.inline input{margin:0}
 .row{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:14px 0;border-top:1px solid var(--line)}
 .row:first-child{border-top:0;padding-top:0}.row:last-child{padding-bottom:0}
-.tag{display:inline-block;font-size:11px;padding:1px 9px;border-radius:99px;background:#eeece6;color:#4a4d57;margin-left:6px;vertical-align:1px}
-.tag.pin{background:var(--soft);color:var(--acc);font-weight:600}
-.empty{color:var(--ink2);padding:18px 0;text-align:center}
-.av{width:34px;height:34px;border-radius:50%;background:var(--soft);color:var(--acc);display:grid;place-items:center;font-weight:600;flex:none}
-.who2{display:flex;gap:12px;align-items:flex-start;flex:1;min-width:220px}
-.tbl{overflow-x:auto;margin-bottom:12px}table{width:100%;border-collapse:collapse;min-width:560px}
-th{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--ink2);font-weight:600;text-align:left;padding:4px 4px 6px}td{padding:3px 4px}td input{margin:0}
+.empty{color:var(--faint);padding:22px 0;text-align:center}
+.tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:4px;background:var(--s2);border:1px solid var(--line);color:var(--pri2);margin-left:6px;vertical-align:1px}
+.tag.ok{color:var(--ok);border-color:rgba(61,220,151,.4)}.tag.bad{color:#ff8c8c;border-color:rgba(239,68,68,.4)}.tag.warn{color:var(--warn);border-color:rgba(251,191,36,.4)}.tag.vip{background:linear-gradient(135deg,var(--pri),var(--sec));color:#fff;border-color:transparent}
+.av{position:relative;width:40px;height:40px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;overflow:hidden;background:linear-gradient(135deg,var(--pri2),var(--sec));color:#fff;font-weight:700}
+.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.av.lg{width:72px;height:72px;font-size:26px}.av.xs{width:32px;height:32px;font-size:13px}
 /* login */
 #login{min-height:100vh;display:grid;place-items:center;padding:20px}
-#login .card{width:100%;max-width:380px;padding:30px;animation:paneIn .6s var(--ease) both}
-.brand{display:flex;align-items:center;gap:11px}
-.mark{width:34px;height:34px;border-radius:9px;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:700;font-size:16px}
-.brand b{display:block;font-size:15px;line-height:1.2}.brand small{font-size:11px;color:var(--stx)}
-.lerr{color:var(--bad);font-size:13px;min-height:20px;margin-top:10px}
+#login .card{width:100%;max-width:390px;padding:32px;animation:rise .7s var(--ease) both}
+.brand{display:flex;align-items:center;gap:11px}.logo{width:36px;height:36px;border-radius:var(--r);background:linear-gradient(135deg,var(--pri2),var(--sec));display:grid;place-items:center;color:#fff}
+.brand b{font:800 24px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;display:block}.brand small{font-size:11.5px;color:var(--faint)}
+.lerr{color:#ff8c8c;font-size:13px;min-height:20px;margin-top:10px}
 /* shell */
-#app{display:grid;grid-template-columns:248px 1fr;min-height:100vh}
-aside{background:var(--side);color:var(--stx);padding:22px 14px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
-aside .brand b{color:#fff}
-.navlabel{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;margin:34px 12px 10px;color:#6b7180}
-nav{display:flex;flex-direction:column;gap:2px;position:relative}
-.nav-i{position:relative;z-index:1;display:flex;align-items:center;gap:12px;height:40px;padding:0 12px;background:none;border:0;color:var(--stx);border-radius:8px;text-align:left;transition:color .25s}
-.nav-i:hover,.nav-i.on{color:#fff}
-.nav-i svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
-#ind{position:absolute;left:0;top:0;border-radius:8px;background:rgba(255,255,255,.07);pointer-events:none}
-#ind.ready{transition:transform .45s var(--ease),width .45s var(--ease),height .45s var(--ease)}
-#ind::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:3px;background:#8b7dff}
-.who{margin-top:auto;border-top:1px solid rgba(255,255,255,.08);padding-top:16px;display:grid;gap:10px}
-.uid{display:block;width:100%;text-align:left;background:rgba(255,255,255,.05);border:0;border-radius:8px;padding:8px 10px;color:var(--stx);font:11px ui-monospace,Consolas,monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:background .2s,color .2s}
-.uid:hover{background:rgba(255,255,255,.1);color:#fff}
-.out{height:36px;border:1px solid rgba(255,255,255,.14);background:none;color:#fff;border-radius:8px;transition:background .2s}.out:hover{background:rgba(255,255,255,.08)}
-main{padding:40px 48px 90px;max-width:1080px;width:100%}
-.eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);font-weight:600}
-h1{font-size:28px;font-weight:600;letter-spacing:-.025em;margin:4px 0 28px}
-.pane{display:none}.pane.on{display:block;animation:paneIn .45s var(--ease) both}
-@keyframes paneIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.stag>*{animation:rise .5s var(--ease) both;animation-delay:calc(var(--i,0)*40ms)}
-/* gráfico */
-.ch-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
-.avg{font-size:60px;font-weight:600;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
-.avg small{font-size:18px;color:var(--ink2);font-weight:400;letter-spacing:0}
-.stars{color:var(--acc);letter-spacing:2px;font-size:16px;margin-top:8px}.stars i{color:#d9d6ee;font-style:normal}
-.bars{display:grid;gap:14px}
-.bar{display:grid;grid-template-columns:42px 1fr 96px;align-items:center;gap:14px}
-.bar .l{font-weight:600;font-variant-numeric:tabular-nums}.bar .l span{color:var(--acc)}
-.track{height:12px;background:#efede7;border-radius:99px;overflow:hidden}
-.fill{height:100%;width:0;background:var(--acc);border-radius:99px;transition:width 1s var(--ease)}
-.bar .v{text-align:right;font-variant-numeric:tabular-nums}.bar .v em{font-style:normal;color:var(--ink2);margin-left:6px;font-size:12px}
-.foot{margin-top:24px;padding-top:16px;border-top:1px solid var(--line)}
-/* barra salvar, aviso, modal */
-.savebar{position:sticky;bottom:16px;display:flex;gap:10px;padding:12px;background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 24px rgba(20,22,28,.08)}
-#toast{position:fixed;right:22px;bottom:22px;z-index:60;background:var(--ink);color:#fff;padding:11px 16px;border-radius:10px;font-size:13px;opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .3s,transform .4s var(--ease);max-width:340px}
-#toast.show{opacity:1;transform:none}#toast.err{background:var(--bad)}
-.modal{position:fixed;inset:0;z-index:70;background:rgba(20,22,28,.45);display:grid;place-items:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .25s}
-.modal.open{opacity:1;pointer-events:auto}
-.dlg{background:var(--sf);border-radius:14px;padding:24px;width:100%;max-width:380px;transform:translateY(14px) scale(.98);transition:transform .35s var(--ease)}
+.side{position:fixed;inset:0 auto 0 0;width:260px;background:linear-gradient(180deg,#0a0716,var(--s1));border-right:1px solid var(--line);display:flex;flex-direction:column;z-index:50;transition:transform .3s var(--ease);padding:18px 10px 10px}
+.side .brand{padding:0 8px 16px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.nl{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin:16px 10px 6px}
+.nav-i{display:flex;align-items:center;gap:11px;width:100%;padding:10px 12px;border-radius:var(--r);font-weight:600;font-size:13px;color:var(--dim);margin-bottom:2px;border:1px solid transparent;text-align:left;transition:transform .35s var(--ease),background .3s,color .3s,border-color .3s}
+.nav-i:hover{color:#fff;background:rgba(var(--rgb),.08);transform:translateX(3px)}
+.nav-i.on{color:#fff;background:linear-gradient(90deg,rgba(var(--rgb),.24),rgba(var(--rgb2),.06));border-color:rgba(var(--rgb),.4);box-shadow:inset 2px 0 0 var(--sec)}
+.me{margin-top:auto;padding:10px;border:1px solid var(--line);border-radius:var(--r);background:var(--s1);display:grid;gap:8px}
+.uid{text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 9px;color:var(--faint);font:500 11px 'JetBrains Mono',monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.uid:hover{color:#fff;border-color:var(--pri)}
+.main{margin-left:260px}
+.top{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:14px;padding:18px 48px;background:rgba(13,10,26,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,var(--pri),var(--sec),transparent 80%);opacity:.8}
+.top small{font-size:10.5px;letter-spacing:.12em;color:var(--faint);text-transform:uppercase;font-weight:600;display:block;margin-bottom:3px}.top h1{font-size:34px;font-weight:800}
+.burger{display:none;width:38px;height:38px;border:1px solid var(--line);border-radius:var(--r);place-items:center}
+.wrap{padding:30px 48px 90px;max-width:1180px}
+.pane{display:none}.pane.on{display:block;animation:rise .6s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.stag>*{animation:rise .55s var(--ease) both;animation-delay:calc(var(--i,0)*40ms)}
+.scrim{display:none}
+/* kpis */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:16px}
+.kpi{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:20px;transition:transform .45s var(--ease),border-color .35s,box-shadow .45s}
+.kpi:hover{transform:translateY(-3px);border-color:rgba(var(--rgb),.55);box-shadow:0 18px 40px -22px rgba(var(--rgb),.8)}
+.kpi b{display:block;font:800 42px/1 'Barlow Condensed',sans-serif;margin-top:8px;background:linear-gradient(90deg,var(--pri2),var(--sec));-webkit-background-clip:text;background-clip:text;color:transparent}
+.kpi span.s{font-size:12px;color:var(--faint)}
+/* avaliações / gráfico */
+.ch-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:24px}
+.avg{font:800 64px/1 'Barlow Condensed',sans-serif}.avg small{font-size:20px;color:var(--faint)}
+.stars{color:#f5b942;letter-spacing:2px;font-size:16px;margin-top:6px}.stars i{color:var(--line);font-style:normal}
+.bars{display:grid;gap:12px}.bar{display:grid;grid-template-columns:42px 1fr 90px;align-items:center;gap:14px}
+.bar .l{font-weight:700}.bar .l span{color:#f5b942}
+.track{height:10px;background:var(--bg);border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.fill{height:100%;width:0;background:linear-gradient(90deg,var(--pri),var(--sec));transition:width 1s var(--ease)}
+.bar .v{text-align:right}.bar .v em{font-style:normal;color:var(--faint);margin-left:6px;font-size:12px}
+/* clientes */
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}.toolbar input{margin:0;flex:1;min-width:220px}.toolbar select{margin:0;width:auto}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.chip{height:32px;padding:0 13px;border-radius:var(--r);border:1px solid var(--line);font-size:12.5px;font-weight:600;color:var(--dim);transition:all .3s var(--ease)}
+.chip:hover{border-color:var(--pri);color:#fff}.chip.on{background:linear-gradient(135deg,var(--pri),var(--sec));border-color:transparent;color:#fff}
+.cl{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:13px 16px;border:1px solid var(--line);border-radius:var(--r);background:var(--s1);margin-bottom:8px;transition:transform .4s var(--ease),border-color .3s,box-shadow .4s}
+.cl:hover{transform:translateY(-2px);border-color:rgba(var(--rgb),.55);box-shadow:0 14px 34px -22px rgba(var(--rgb),.8)}
+.cl .nm{flex:1;min-width:0}.cl .nm b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cl .meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.cl .sd{min-width:92px;text-align:right;font:800 20px 'Barlow Condensed',sans-serif}
+/* drawer */
+.dbg{position:fixed;inset:0;z-index:80;background:rgba(5,3,14,.65);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .3s}.dbg.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(480px,100%);z-index:90;background:linear-gradient(180deg,var(--s2),var(--s1) 40%);border-left:1px solid var(--line);border-top:2px solid var(--pri);transform:translateX(100%);transition:transform .5s var(--ease);overflow-y:auto;padding:24px}
+.drawer.open{transform:none}
+.dh{display:flex;gap:16px;align-items:center;margin-bottom:20px;padding-right:40px}.dh h3{font-size:30px;font-weight:800}
+.dx{position:absolute;top:16px;right:16px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--dim);transition:transform .4s var(--ease),border-color .3s}.dx:hover{transform:rotate(90deg);border-color:var(--pri);color:#fff}
+.ds{border:1px solid var(--line);border-radius:var(--r);background:var(--s1);padding:16px;margin-bottom:14px}.ds h4{font:800 20px 'Barlow Condensed',sans-serif;text-transform:uppercase;margin-bottom:12px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}.facts div{padding:10px 12px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg)}.facts b{display:block;font-size:13px;margin-top:2px}
+.bal{font:800 40px/1 'Barlow Condensed',sans-serif;background:linear-gradient(90deg,var(--ok),var(--sec));-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:12px}
+.ck{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:12px}.ck label{display:flex;align-items:center;gap:8px;margin:0;text-transform:none;letter-spacing:0;font-size:13px;color:var(--dim)}
+/* toast + modal */
+#toast{position:fixed;right:22px;bottom:22px;z-index:120;background:var(--s2);border:1px solid var(--pri);color:#fff;padding:11px 16px;border-radius:var(--r);font-size:13px;opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .3s,transform .4s var(--ease);max-width:340px}
+#toast.show{opacity:1;transform:none}#toast.err{border-color:var(--bad);background:#2a1216}
+.modal{position:fixed;inset:0;z-index:110;background:rgba(5,3,14,.7);backdrop-filter:blur(6px);display:grid;place-items:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .25s}.modal.open{opacity:1;pointer-events:auto}
+.dlg{background:var(--s1);border:1px solid var(--line);border-top:2px solid var(--pri);border-radius:var(--r);padding:24px;width:100%;max-width:400px;transform:translateY(14px) scale(.97);transition:transform .4s var(--ease)}
 .modal.open .dlg{transform:none}.dlg p{margin-bottom:20px;font-size:15px}.dlg .acts{display:flex;justify-content:flex-end;gap:8px}
-.nb{margin-left:auto;min-width:18px;height:18px;border-radius:99px;background:#ef4444;color:#fff;font-size:10.5px;font-weight:700;display:none;place-items:center;padding:0 5px}.nb.on{display:grid}
-/* suporte */
-.sup{display:grid;grid-template-columns:340px 1fr;gap:16px;height:calc(100vh - 215px);min-height:500px}
-.sup-p{background:var(--sf);border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;min-height:0;overflow:hidden}
-.sup-h{padding:14px 16px;border-bottom:1px solid var(--line);display:grid;gap:10px}
-.chips{display:flex;gap:6px;flex-wrap:wrap}
-.chip{height:28px;padding:0 11px;border-radius:99px;border:1px solid var(--line2);background:var(--sf);font-size:12px;font-weight:500;color:var(--ink2);transition:all .2s}
-.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
-.sup-s{flex:1;min-height:0;overflow-y:auto;padding:8px}
-.ti{display:block;width:100%;text-align:left;border:1px solid transparent;background:none;border-radius:10px;padding:11px 12px;margin-bottom:2px;transition:background .2s,transform .25s var(--ease)}
-.ti:hover{background:#f3f2ee;transform:translateX(2px)}.ti.on{background:var(--soft);border-color:#d9d6f5}
-.ti b{display:flex;align-items:center;gap:8px;font-size:13px;line-height:1.35}
-.ti small{display:block;font-size:12px;color:var(--ink2);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--acc);flex:none}
-.st{font-size:10.5px;padding:1px 8px;border-radius:99px;margin-left:auto;flex:none;font-weight:600;background:#fdeceb;color:var(--bad)}
-.st.respondido{background:#e3f4ee;color:var(--ok)}.st.fechado{background:#eeece6;color:var(--ink2)}
-.msgs{display:flex;flex-direction:column;gap:10px}
-.mb{max-width:76%;padding:10px 14px;border-radius:14px;line-height:1.55;white-space:pre-wrap;word-break:break-word;animation:rise .4s var(--ease) both}
-.mb small{display:block;font-size:11px;opacity:.6;margin-top:4px}
-.mb.u{align-self:flex-start;background:#f1efe9;border-bottom-left-radius:4px}
-.mb.a{align-self:flex-end;background:var(--ink);color:#fff;border-bottom-right-radius:4px}
-.sup-f{border-top:1px solid var(--line);padding:12px 14px;display:grid;gap:10px}
-.sup-f textarea{min-height:70px;margin:0}
-.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.tools select{width:auto;margin:0;height:36px;padding:0 10px}
-.back{display:none}
-.mb.ai{align-self:flex-end;background:#ecebfb;color:var(--ink);border:1px solid #d9d6f5;border-bottom-right-radius:4px}
-.mb.sys{align-self:center;max-width:90%;background:none;border:1px dashed var(--line2);color:var(--ink2);font-size:12px;padding:4px 12px;border-radius:99px}
-.mb.sys small{display:none}
-.st.humano{background:#fff3d6;color:#8a5a00}
-.typ{align-self:flex-start;display:none;gap:4px;padding:12px 15px;border-radius:14px;border-bottom-left-radius:4px;background:#f1efe9}
-.typ.on{display:inline-flex}
-.typ span{width:7px;height:7px;border-radius:50%;background:#9a978d;animation:tdot 1.1s ease infinite}
-.typ span:nth-child(2){animation-delay:.15s}.typ span:nth-child(3){animation-delay:.3s}
-@keyframes tdot{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-5px);opacity:1}}
-/* vendas */
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-bottom:16px}
-.kpi{background:var(--sf);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
-.kpi .t{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);font-weight:600}
-.kpi .n{font-size:28px;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin-top:4px}
-.kpi .s{font-size:12px;color:var(--ink2);margin-top:2px}
-.val{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
-.val.neg{color:var(--bad);text-decoration:line-through;font-weight:500}
-.tag.ok{background:#e3f4ee;color:var(--ok)}.tag.bad{background:#fdeceb;color:var(--bad)}
-@media(max-width:860px){.sup{grid-template-columns:1fr;height:auto}.sup.sel #sList{display:none}.sup:not(.sel) #sThread{display:none}.sup-p{min-height:70vh}.back{display:inline-block}.mb{max-width:92%}}
-@media(max-width:860px){
-#app{grid-template-columns:1fr}
-aside{height:auto;flex-direction:row;align-items:center;gap:10px;padding:10px 12px;z-index:30}
-.brand small,.navlabel,.uid{display:none}
-nav{flex-direction:row;overflow-x:auto;flex:1;scrollbar-width:none}.nav-i{white-space:nowrap;height:36px}
-#ind::before{left:10px;right:10px;top:auto;bottom:0;width:auto;height:2px}
-.who{margin:0;border:0;padding:0}
-main{padding:24px 16px 90px}h1{font-size:23px;margin-bottom:20px}.avg{font-size:46px}
-}
-@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-delay:0ms!important;transition-duration:.01ms!important}}
+.tbl{overflow-x:auto;margin-bottom:12px}table{width:100%;border-collapse:collapse;min-width:560px}
+th{font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--faint);font-weight:600;text-align:left;padding:4px 4px 8px}td{padding:3px 4px}td input{margin:0}
+.savebar{position:sticky;bottom:16px;display:flex;gap:10px;padding:12px;background:rgba(21,17,42,.92);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:var(--r)}
+@media(max-width:980px){.side{transform:translateX(-100%)}.menu .side{transform:none}.menu .scrim{display:block;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:45}.main{margin-left:0}.burger{display:grid}.top{padding:12px 16px}.top h1{font-size:26px}.wrap{padding:20px 16px 80px}.cl .meta{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <div id="login">
   <div class="card">
-    <div class="brand" style="margin-bottom:26px"><span class="mark">S</span><div><b style="color:var(--ink)">Sashiro</b><small style="color:var(--ink2)">Painel administrativo</small></div></div>
+    <div class="brand" style="margin-bottom:26px"><span class="logo"><svg class="ic" viewBox="0 0 24 24"><path d="M15 3a9 9 0 1 0 6 15.6A7 7 0 0 1 15 3Z"/></svg></span><div><b>Sashiro</b><small>Painel administrativo</small></div></div>
     <label>E-mail<input id="email" type="email" autocomplete="username"></label>
     <label>Senha<input id="pass" type="password" autocomplete="current-password"></label>
-    <button class="btn pri" id="btnLogin" style="width:100%;height:40px;margin-top:4px">Entrar</button>
+    <button class="btn" id="btnLogin" style="width:100%;height:42px">Entrar</button>
     <div class="lerr" id="loginMsg"></div>
   </div>
 </div>
 
 <div id="app" class="hidden">
-  <aside>
-    <div class="brand"><span class="mark">S</span><div><b>Sashiro</b><small>Painel administrativo</small></div></div>
-    <div class="navlabel">Seções</div>
+  <aside class="side">
+    <div class="brand"><span class="logo"><svg class="ic" viewBox="0 0 24 24"><path d="M15 3a9 9 0 1 0 6 15.6A7 7 0 0 1 15 3Z"/></svg></span><div><b>Sashiro</b><small>Painel administrativo</small></div></div>
+    <div class="nl">Gerenciar</div>
     <nav id="nav">
-      <span id="ind"></span>
-      <button class="nav-i on" data-tab="overview"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Visão geral</button>
-      <button class="nav-i" data-tab="sales"><svg viewBox="0 0 24 24"><path d="M12 3v18M16.5 7.5C16.5 6 14.5 5 12 5S7.5 6 7.5 8s2 2.7 4.5 3.2 4.5 1.2 4.5 3.3-2 3-4.5 3-4.5-1-4.5-2.5"/></svg>Vendas</button>
-      <button class="nav-i" data-tab="updates"><svg viewBox="0 0 24 24"><path d="M4 11v3a1 1 0 0 0 1 1h2l5 4V6L7 10H5a1 1 0 0 0-1 1zM16 9a4 4 0 0 1 0 6"/></svg>Avisos</button>
-      <button class="nav-i" data-tab="plans"><svg viewBox="0 0 24 24"><path d="M3 7h18v12H3zM3 11h18M7 15h3"/></svg>Planos e preços</button>
-      <button class="nav-i" data-tab="reviews"><svg viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.2 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg>Avaliações</button>
-      <button class="nav-i" data-tab="support"><svg viewBox="0 0 24 24"><path d="M21 12a8.5 8.5 0 0 1-12.4 7.5L3 21l1.6-5.3A8.5 8.5 0 1 1 21 12z"/></svg>Suporte<span class="nb" id="supBadge"></span></button>
-      <button class="nav-i" data-tab="users"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6 6 0 0 0-4-5.6"/></svg>Contas</button>
+      <button class="nav-i on" data-tab="overview"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Visão geral</button>
+      <button class="nav-i" data-tab="clients"><svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14a6 6 0 0 1 3.5 6"/></svg>Clientes</button>
+      <button class="nav-i" data-tab="plans"><svg class="ic" viewBox="0 0 24 24"><path d="M3 7h18v12H3zM3 11h18M7 15h3"/></svg>Planos e preços</button>
+      <button class="nav-i" data-tab="updates"><svg class="ic" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg>Avisos</button>
+      <button class="nav-i" data-tab="reviews"><svg class="ic" viewBox="0 0 24 24"><path d="m12 2.5 2.9 6.4 6.9.7-5.2 4.7 1.5 6.9L12 17.8l-6.1 3.4 1.5-6.9L2.2 9.6l6.9-.7L12 2.5Z"/></svg>Avaliações</button>
     </nav>
-    <div class="who">
-      <button class="uid" id="uidInfo" title="Clique para copiar o UID"></button>
-      <button class="out" id="btnOut">Sair</button>
-    </div>
+    <div class="me"><button class="uid" id="uidInfo" title="Copiar UID"></button><button class="btn ghost sm" id="btnOut">Sair</button></div>
   </aside>
+  <div class="scrim" id="scrim"></div>
 
-  <main>
-    <div class="eyebrow" id="eyebrow"></div>
-    <h1 id="pageTitle"></h1>
+  <div class="main">
+    <header class="top">
+      <button class="burger" id="burger" aria-label="Menu"><svg class="ic" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      <div><small id="eyebrow"></small><h1 id="pageTitle"></h1></div>
+    </header>
+    <div class="wrap">
 
-    <section id="t-overview" class="pane on">
-      <div class="card">
-        <div class="ch-head">
-          <div><div class="avg" id="avgNum">—</div><div class="stars" id="avgStars"></div></div>
-          <div class="sm" style="text-align:right"><b id="totRev" style="font-size:15px;color:var(--ink)">—</b><br>Distribuição das notas</div>
+      <section id="t-overview" class="pane on">
+        <div class="kpis stag" id="kpis"></div>
+        <div class="card"><h2>Planos vencendo em até 7 dias</h2><div id="soon"></div></div>
+        <div class="card">
+          <h2>Nota dos clientes</h2>
+          <div class="ch-head"><div><div class="avg" id="avgNum">—</div><div class="stars" id="avgStars"></div></div><div class="sm" style="text-align:right"><b id="totRev" style="color:var(--tx)">—</b><br>Distribuição das notas</div></div>
+          <div class="bars" id="bars"></div>
         </div>
-        <div class="bars" id="bars"></div>
-        <div class="foot sm">Gráfico calculado ao vivo a partir das avaliações enviadas pelos clientes no site. Ao apagar uma avaliação, ele se atualiza.</div>
-      </div>
-    </section>
+      </section>
 
-    <section id="t-sales" class="pane">
-      <div class="chips" id="salesChips" style="margin-bottom:16px">
-        <button class="chip on" data-p="month">Este mês</button>
-        <button class="chip" data-p="today">Hoje</button>
-        <button class="chip" data-p="7d">Últimos 7 dias</button>
-        <button class="chip" data-p="all">Tudo</button>
-      </div>
-      <div class="kpis" id="salesKpis"></div>
-      <div class="card"><h2>Por plano</h2><div id="salesPlans"></div></div>
-      <div class="card">
-        <h2>Vendas <span class="sm" id="salesCount"></span></h2>
-        <div id="salesList" class="stag"></div>
-        <div class="foot sm">As vendas do Mercado Pago entram sozinhas quando o Pix é pago. Este painel só registra e soma: não saca nem mexe em dinheiro.</div>
-      </div>
-      <div class="card">
-        <h2>Lançar venda manual</h2>
-        <div class="sm" style="margin-bottom:14px">Para Pix que você confirmou na mão, fora do gateway. Só entra na soma, não ativa plano de ninguém.</div>
-        <div class="grid">
-          <label>Valor (R$)<input id="mValor" inputmode="decimal" placeholder="18,00"></label>
-          <label>Descrição<input id="mDesc" maxlength="80" placeholder="Ex.: VIP 30 dias — João"></label>
-          <label>Data<input id="mData" type="date"></label>
+      <section id="t-clients" class="pane">
+        <div class="toolbar">
+          <input id="userSearch" placeholder="Buscar por nome, apelido, e-mail ou UID…">
+          <select id="userSort"><option value="login">Último acesso</option><option value="name">Nome (A–Z)</option><option value="bal">Maior saldo</option><option value="exp">Vence primeiro</option></select>
         </div>
-        <button class="btn pri" id="btnManual">Adicionar venda</button>
-      </div>
-    </section>
-
-    <section id="t-updates" class="pane">
-      <div class="card">
-        <h2>Novo aviso</h2>
-        <div class="grid">
-          <label>Título<input id="uTitle" maxlength="90"></label>
-          <label>Tipo<select id="uType"><option value="novidade">Novidade</option><option value="aviso">Aviso</option><option value="manutencao">Manutenção</option><option value="promocao">Promoção</option></select></label>
+        <div class="chips" id="cFilters">
+          <button class="chip on" data-f="all">Todos</button><button class="chip" data-f="active">Com plano</button><button class="chip" data-f="vip">VIP</button><button class="chip" data-f="expired">Vencidos</button><button class="chip" data-f="none">Sem plano</button><button class="chip" data-f="bal">Com saldo</button>
         </div>
-        <label>Texto<textarea id="uText" maxlength="600"></textarea></label>
-        <div class="inline" style="justify-content:space-between;flex-wrap:wrap">
-          <label class="inline" style="margin:0"><input type="checkbox" id="uPin"> Fixar no topo</label>
-          <button class="btn pri" id="btnPub">Publicar</button>
-        </div>
-      </div>
-      <div class="card"><h2>Publicados</h2><div id="updList" class="stag"></div></div>
-    </section>
-
-    <section id="t-plans" class="pane">
-      <div class="card sm" style="padding:16px 22px">Altere preços, períodos e benefícios e clique em <b>Salvar planos</b>. O site atualiza sozinho, sem editar código. Em "Dias" use um número ou <code>perm</code> (permanente).</div>
-      <div id="plansBox"></div>
-      <div class="savebar"><button class="btn pri" id="btnSavePlans">Salvar planos</button><button class="btn" id="btnResetPlans">Restaurar padrão do site</button></div>
-    </section>
-
-    <section id="t-reviews" class="pane"><div class="card"><h2>Avaliações <span class="sm" id="revCount"></span></h2><div id="revList" class="stag"></div></div></section>
-
-    <section id="t-support" class="pane">
-      <div class="sup" id="supBox">
-        <div class="sup-p" id="sList">
-          <div class="sup-h">
-            <div class="chips" id="supChips"><button class="chip on" data-f="all">Todos</button><button class="chip" data-f="aberto">Abertos</button><button class="chip" data-f="respondido">Respondidos</button><button class="chip" data-f="fechado">Fechados</button></div>
-            <input id="supSearch" placeholder="Buscar assunto, nome ou e-mail…" style="margin:0">
-          </div>
-          <div class="sup-s stag" id="supItems"></div>
-        </div>
-        <div class="sup-p" id="sThread"><div class="empty" style="margin:auto">Selecione um chamado para ver a conversa.</div></div>
-      </div>
-    </section>
-
-    <section id="t-users" class="pane">
-      <div class="card">
-        <h2>Contas cadastradas <span class="sm" id="userCount"></span></h2>
-        <input id="userSearch" placeholder="Buscar por nome, e-mail ou UID…" style="margin:0 0 14px">
+        <div class="sm" id="userCount" style="margin-bottom:10px"></div>
         <div id="userList" class="stag"></div>
-      </div>
-    </section>
-  </main>
+      </section>
+
+      <section id="t-plans" class="pane">
+        <div class="card sm" style="padding:16px 22px">Altere preços, períodos e benefícios e clique em <b>Salvar planos</b>. O site atualiza sozinho. Em "Dias" use um número ou <code>perm</code> (permanente).</div>
+        <div id="plansBox"></div>
+        <div class="savebar"><button class="btn" id="btnSavePlans">Salvar planos</button><button class="btn ghost" id="btnResetPlans">Restaurar padrão do site</button></div>
+      </section>
+
+      <section id="t-updates" class="pane">
+        <div class="card">
+          <h2>Novo aviso</h2>
+          <div class="grid">
+            <label>Título<input id="uTitle" maxlength="90"></label>
+            <label>Tipo<select id="uType"><option value="novidade">Novidade</option><option value="aviso">Aviso</option><option value="manutencao">Manutenção</option><option value="promocao">Promoção</option></select></label>
+          </div>
+          <label>Texto<textarea id="uText" maxlength="600"></textarea></label>
+          <div class="inline" style="justify-content:space-between">
+            <label class="inline" style="margin:0;text-transform:none;letter-spacing:0;font-size:13px"><input type="checkbox" id="uPin"> Fixar no topo</label>
+            <button class="btn" id="btnPub">Publicar</button>
+          </div>
+        </div>
+        <div class="card"><h2>Publicados</h2><div id="updList" class="stag"></div></div>
+      </section>
+
+      <section id="t-reviews" class="pane"><div class="card"><h2>Avaliações <span class="sm" id="revCount"></span></h2><div id="revList" class="stag"></div></div></section>
+    </div>
+  </div>
 </div>
 
+<div class="dbg" id="dbg"></div><aside class="drawer" id="drawer" aria-label="Cliente"></aside>
 <div id="toast"></div>
-<div class="modal" id="modal"><div class="dlg"><p id="mText"></p><div class="acts"><button class="btn" id="mNo">Cancelar</button><button class="btn pri" id="mYes">Confirmar</button></div></div></div>
+<div class="modal" id="modal"><div class="dlg"><p id="mText"></p><div class="acts"><button class="btn ghost" id="mNo">Cancelar</button><button class="btn" id="mYes">Confirmar</button></div></div></div>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
 import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
-import { getFirestore, collection, doc, getDoc, getDocs, addDoc, setDoc, updateDoc, deleteDoc, query, orderBy, onSnapshot, serverTimestamp, Timestamp, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+import { getFirestore, collection, doc, getDoc, getDocs, addDoc, setDoc, updateDoc, deleteDoc, query, orderBy, serverTimestamp, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
-const app = initializeApp({
-  apiKey: "AIzaSyDMLR2LZVvCTKfuyFUnjqo6fWaZxiO1NFA",
-  authDomain: "sashiro-bot.firebaseapp.com",
-  projectId: "sashiro-bot",
-  storageBucket: "sashiro-bot.firebasestorage.app",
-  messagingSenderId: "38179618790",
-  appId: "1:38179618790:web:c9f40daa3f6a198468a027"
-});
+const app = initializeApp({ apiKey:"AIzaSyDMLR2LZVvCTKfuyFUnjqo6fWaZxiO1NFA", authDomain:"sashiro-bot.firebaseapp.com", projectId:"sashiro-bot", storageBucket:"sashiro-bot.firebasestorage.app", messagingSenderId:"38179618790", appId:"1:38179618790:web:c9f40daa3f6a198468a027" });
 const auth = getAuth(app), db = getFirestore(app);
-const $ = s => document.querySelector(s);
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const fdate = t => t?.toDate ? t.toDate().toLocaleString('pt-BR') : '';
+const D = ms => ms ? new Date(ms).toLocaleDateString('pt-BR') : '—';
+const brl = c => ((Number(c) || 0) / 100).toLocaleString('pt-BR', { style:'currency', currency:'BRL' });
 const stag = el => [...el.children].forEach((c, i) => c.style.setProperty('--i', Math.min(i, 12)));
+const ago = ms => { if (!ms) return '—'; const m = Math.round((Date.now() - ms) / 60000); return m < 2 ? 'agora' : m < 60 ? m + ' min' : m < 1440 ? Math.round(m / 60) + ' h' : Math.round(m / 1440) + ' d'; };
 
 let tt;
-const say = (t, bad) => { const m = $('#toast'); clearTimeout(tt); if (!t) return m.classList.remove('show'); m.textContent = t; m.className = (bad ? 'err ' : '') + 'show'; tt = setTimeout(() => m.classList.remove('show'), 4500); };
+const say = (t, bad) => { const m = $('#toast'); clearTimeout(tt); m.textContent = t; m.className = (bad ? 'err ' : '') + 'show'; tt = setTimeout(() => m.classList.remove('show'), 4500); };
 const fail = e => { console.error(e); say(e.code === 'permission-denied' ? 'Sem permissão: confira o UID nas regras do Firestore.' : 'Erro: ' + (e.message || e), true); };
 const ask = text => new Promise(res => {
   const m = $('#modal'); $('#mText').textContent = text; m.classList.add('open');
@@ -295,222 +225,203 @@ const ask = text => new Promise(res => {
   m.onclick = e => { if (e.target === m) done(false); };
 });
 
-/* Planos padrão (mesmos do site) */
+/* foto de perfil: foto enviada no painel (avatarImg) > foto do Google (photo) > inicial */
+const safe = s => typeof s === 'string' && (s.startsWith('https://') || s.startsWith('data:image/')) ? s : '';
+const av = (u, cls = '') => {
+  const src = safe(u.avatarImg) || safe(u.photo);
+  const l = esc((u.nickname || u.name || u.email || '?').trim().charAt(0).toUpperCase());
+  return `<span class="av ${cls}"><b>${l}</b>${src ? `<img src="${esc(src)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}</span>`;
+};
+
 const DEFAULT_PLANS = [
-  { id:'base', vip:false, badge:'Plano Base', title:'Sashiro Base', photo:'sashiro-base.png',
-    desc:'A base completa do Sashiro: downloads, administração, RPG e todos os 10 menus liberados.',
+  { id:'base', vip:false, badge:'Plano Base', title:'Sashiro Base', photo:'sashiro-base.png', desc:'A base completa do Sashiro: downloads, administração, RPG e todos os 10 menus liberados.',
     feats:['Sistema de moderação de grupo','Download de músicas, vídeos e reels','RPG, coins, pets e Pokémon','Figurinhas, logos e brincadeiras','10 menus, mais de 200 comandos'],
-    periods:[
-      {label:'1 dia',tag:'Teste',days:1,p99:1.00,p100:1.50},
-      {label:'7 dias',tag:'',days:7,p99:5.00,p100:7.00},
-      {label:'15 dias',tag:'Mais escolhido',days:15,p99:10.00,p100:14.00},
-      {label:'30 dias',tag:'Sugestão do criador',days:30,p99:18.00,p100:25.00},
-      {label:'Permanente',tag:'Nunca expira',days:'perm',p99:90.00,p100:130.00}] },
-  { id:'vip', vip:true, badge:'Plano VIP ✨', title:'Sashiro VIP', photo:'sashiro-vip.png',
-    desc:'Tudo do plano Base, mais IA com prioridade, nome e foto personalizados e suporte na frente da fila.',
+    periods:[{label:'1 dia',tag:'Teste',days:1,p99:1,p100:1.5},{label:'7 dias',tag:'',days:7,p99:5,p100:7},{label:'15 dias',tag:'Mais escolhido',days:15,p99:10,p100:14},{label:'30 dias',tag:'Sugestão do criador',days:30,p99:18,p100:25},{label:'Permanente',tag:'Nunca expira',days:'perm',p99:90,p100:130}] },
+  { id:'vip', vip:true, badge:'Plano VIP ✨', title:'Sashiro VIP', photo:'sashiro-vip.png', desc:'Tudo do plano Base, mais IA com prioridade, nome e foto personalizados e suporte na frente da fila.',
     feats:['Tudo do plano Base incluso','IA premium com respostas prioritárias','Nome e foto do bot personalizados','Suporte prioritário no WhatsApp','Acesso antecipado a comandos novos'],
-    periods:[
-      {label:'1 dia',tag:'Teste',days:1,p99:2.00,p100:3.00},
-      {label:'7 dias',tag:'',days:7,p99:9.00,p100:13.00},
-      {label:'15 dias',tag:'Mais escolhido',days:15,p99:18.00,p100:25.00},
-      {label:'30 dias',tag:'Sugestão do criador',days:30,p99:32.00,p100:45.00},
-      {label:'Permanente',tag:'Nunca expira',days:'perm',p99:160.00,p100:220.00}] }
+    periods:[{label:'1 dia',tag:'Teste',days:1,p99:2,p100:3},{label:'7 dias',tag:'',days:7,p99:9,p100:13},{label:'15 dias',tag:'Mais escolhido',days:15,p99:18,p100:25},{label:'30 dias',tag:'Sugestão do criador',days:30,p99:32,p100:45},{label:'Permanente',tag:'Nunca expira',days:'perm',p99:160,p100:220}] }
 ];
 
-/* ---------- Login ---------- */
+/* ---------- login ---------- */
 $('#btnLogin').onclick = async () => {
   $('#loginMsg').textContent = '';
-  try { await signInWithEmailAndPassword(auth, $('#email').value.trim(), $('#pass').value); }
-  catch (e) { $('#loginMsg').textContent = 'E-mail ou senha incorretos.'; }
+  try { await signInWithEmailAndPassword(auth, $('#email').value.trim(), $('#pass').value); } catch (e) { $('#loginMsg').textContent = 'E-mail ou senha incorretos.'; }
 };
 $('#pass').addEventListener('keydown', e => { if (e.key === 'Enter') $('#btnLogin').click(); });
 $('#btnOut').onclick = () => signOut(auth);
 $('#uidInfo').onclick = () => { const u = auth.currentUser?.uid; if (u) navigator.clipboard?.writeText(u).then(() => say('UID copiado.')); };
-
 let started = false;
 onAuthStateChanged(auth, user => {
-  $('#login').classList.toggle('hidden', !!user);
-  $('#app').classList.toggle('hidden', !user);
-  if (user) {
-    $('#uidInfo').textContent = 'UID: ' + user.uid;
-    if (!started) { started = true; showTab('overview', true); watchTickets(); }
-  }
+  $('#login').classList.toggle('hidden', !!user); $('#app').classList.toggle('hidden', !user);
+  if (user) { $('#uidInfo').textContent = 'UID: ' + user.uid; if (!started) { started = true; showTab('overview'); } }
 });
 
-/* ---------- Seções ---------- */
-const META = {
-  overview: ['Resumo', 'Visão geral'], sales: ['Financeiro', 'Vendas'], updates: ['Comunicação', 'Avisos'],
-  plans: ['Catálogo', 'Planos e preços'], support: ['Atendimento', 'Suporte'], reviews: ['Clientes', 'Avaliações'], users: ['Clientes', 'Contas']
-};
+/* ---------- navegação ---------- */
+const META = { overview:['Resumo','Visão geral'], clients:['Gerenciar','Clientes'], plans:['Catálogo','Planos e preços'], updates:['Comunicação','Avisos'], reviews:['Comunidade','Avaliações'] };
 let cur = '';
-function moveInd() {
-  const on = document.querySelector('.nav-i.on'), ind = $('#ind'); if (!on) return;
-  ind.style.width = on.offsetWidth + 'px'; ind.style.height = on.offsetHeight + 'px';
-  ind.style.transform = `translate(${on.offsetLeft}px,${on.offsetTop}px)`;
-}
-function showTab(tab, first) {
-  if (tab === cur) return; cur = tab;
-  document.querySelectorAll('.nav-i').forEach(x => x.classList.toggle('on', x.dataset.tab === tab));
-  document.querySelectorAll('.pane').forEach(p => p.classList.toggle('on', p.id === 't-' + tab));
+function showTab(tab) {
+  cur = tab;
+  $$('.nav-i').forEach(x => x.classList.toggle('on', x.dataset.tab === tab));
+  $$('.pane').forEach(p => p.classList.toggle('on', p.id === 't-' + tab));
   $('#eyebrow').textContent = META[tab][0]; $('#pageTitle').textContent = META[tab][1];
-  moveInd(); if (first) requestAnimationFrame(() => $('#ind').classList.add('ready'));
-  ({ overview: loadOverview, sales: loadSales, updates: loadUpdates, plans: loadPlans, reviews: loadReviews, support: () => drawSup(), users: loadUsers })[tab]();
+  document.body.classList.remove('menu'); scrollTo(0, 0);
+  ({ overview:loadOverview, clients:loadUsers, plans:loadPlans, updates:loadUpdates, reviews:loadReviews })[tab]();
 }
-document.querySelectorAll('.nav-i').forEach(b => b.onclick = () => showTab(b.dataset.tab));
-addEventListener('resize', moveInd);
+$$('.nav-i').forEach(b => b.onclick = () => showTab(b.dataset.tab));
+$('#burger').onclick = () => document.body.classList.toggle('menu');
+$('#scrim').onclick = () => document.body.classList.remove('menu');
 
-/* ---------- Avaliações (base do gráfico e da lista) ---------- */
-let reviews = [];
-async function fetchReviews() {
-  const s = await getDocs(query(collection(db, 'reviews'), orderBy('createdAt', 'desc')));
-  reviews = s.docs.map(d => ({ id: d.id, ...d.data() }));
+/* ---------- clientes ---------- */
+let users = [], cf = 'all', openUid = null;
+function pst(u) {
+  const now = Date.now(), perm = u.planPermanent === true, exp = Number(u.planExpiresAt) || 0;
+  const active = !!u.plan && (perm || exp > now);
+  return { active, perm, exp, expired: !!u.plan && !active, days: perm ? null : Math.max(0, Math.ceil((exp - now) / 864e5)) };
 }
+async function fetchUsers() {
+  const [uS, wS] = await Promise.all([getDocs(collection(db, 'users')), getDocs(collection(db, 'wallets'))]);
+  const w = new Map(); wS.forEach(d => w.set(d.id, Number(d.data()?.balanceCents) || 0));
+  users = uS.docs.map(d => ({ id:d.id, ...d.data(), balanceCents:w.get(d.id) || 0 }));
+}
+async function loadUsers() { try { await fetchUsers(); drawUsers(); } catch (e) { fail(e); } }
+const planTags = u => { const s = pst(u);
+  return (s.active ? `<span class="tag ok">${esc(u.plan)}${s.perm ? ' · perm.' : ' · ' + s.days + 'd'}</span>` : s.expired ? `<span class="tag bad">Vencido</span>` : '<span class="tag">Sem plano</span>') + (u.vip === true && s.active ? '<span class="tag vip">VIP</span>' : ''); };
+function drawUsers() {
+  const q = $('#userSearch').value.trim().toLowerCase(), sort = $('#userSort').value;
+  let list = users.filter(u => {
+    if (q && !((u.name || '') + ' ' + (u.nickname || '') + ' ' + (u.email || '') + ' ' + u.id).toLowerCase().includes(q)) return false;
+    const s = pst(u);
+    return cf === 'all' || (cf === 'active' && s.active) || (cf === 'vip' && s.active && u.vip === true) || (cf === 'expired' && s.expired) || (cf === 'none' && !u.plan) || (cf === 'bal' && u.balanceCents > 0);
+  });
+  const ms = v => v?.toMillis?.() || 0;
+  list.sort(sort === 'name' ? (a, b) => (a.name || '').localeCompare(b.name || '') : sort === 'bal' ? (a, b) => b.balanceCents - a.balanceCents
+    : sort === 'exp' ? (a, b) => (pst(a).active ? (pst(a).perm ? 9e15 : pst(a).exp) : 9e16) - (pst(b).active ? (pst(b).perm ? 9e15 : pst(b).exp) : 9e16) : (a, b) => ms(b.lastLogin) - ms(a.lastLogin));
+  $('#userCount').textContent = `${list.length} de ${users.length} contas`;
+  $('#userList').innerHTML = list.map(u => `<button class="cl" data-id="${esc(u.id)}">${av(u)}
+    <div class="nm"><b>${esc(u.nickname || u.name || '—')}</b><span class="sm">${esc(u.email || '')}</span></div>
+    <div class="meta">${planTags(u)}</div>
+    <div class="sd" title="Saldo SMS">${brl(u.balanceCents)}</div></button>`).join('') || '<div class="empty">Nenhuma conta encontrada.</div>';
+  stag($('#userList'));
+}
+$('#userSearch').oninput = drawUsers; $('#userSort').onchange = drawUsers;
+$('#cFilters').onclick = e => { const b = e.target.closest('.chip'); if (!b) return; cf = b.dataset.f; $$('#cFilters .chip').forEach(c => c.classList.toggle('on', c === b)); drawUsers(); };
+$('#userList').onclick = e => { const b = e.target.closest('[data-id]'); if (b) openUser(b.dataset.id); };
+
+/* painel lateral do cliente */
+const inputDate = ms => { if (!ms) return ''; const d = new Date(ms); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+function closeUser() { openUid = null; $('#drawer').classList.remove('open'); $('#dbg').classList.remove('open'); }
+$('#dbg').onclick = closeUser;
+addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#modal').classList.contains('open')) closeUser(); });
+function openUser(id) {
+  const u = users.find(x => x.id === id); if (!u) return; openUid = id;
+  const s = pst(u), dr = $('#drawer');
+  dr.innerHTML = `<button class="dx" id="dClose" aria-label="Fechar"><svg class="ic" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    <div class="dh">${av(u, 'lg')}<div style="min-width:0"><h3>${esc(u.nickname || u.name || '—')}</h3><div class="sm" style="word-break:break-all">${esc(u.email || '')}</div><div style="margin-top:6px">${planTags(u).replace(/ml?/g, m => m)}</div></div></div>
+    <div class="facts"><div><span class="lbl">Último acesso</span><b>${fdate(u.lastLogin) || '—'}</b></div><div><span class="lbl">Conta criada</span><b>${u.createdAt ? D(Date.parse(u.createdAt)) : '—'}</b></div></div>
+    <button class="btn ghost sm" id="dUid" style="margin-bottom:14px;width:100%;font-family:'JetBrains Mono',monospace;font-weight:500">UID ${esc(u.id)}</button>
+    <div class="ds"><h4>Plano</h4>
+      <label>Nome do plano<input id="dPlan" list="planNames" value="${esc(u.plan || '')}" placeholder="Ex.: Base, VIP"><datalist id="planNames"><option>Base</option><option>VIP</option></datalist></label>
+      <div class="ck"><label><input type="checkbox" id="dVip" ${u.vip === true ? 'checked' : ''}> VIP (molduras e cores)</label><label><input type="checkbox" id="dPerm" ${s.perm ? 'checked' : ''}> Permanente</label></div>
+      <label>Vence em<input type="date" id="dExp" value="${inputDate(s.exp)}"></label>
+      <div class="inline" style="margin-bottom:12px"><button class="btn ghost sm" data-add="1">+1 dia</button><button class="btn ghost sm" data-add="7">+7 dias</button><button class="btn ghost sm" data-add="15">+15 dias</button><button class="btn ghost sm" data-add="30">+30 dias</button></div>
+      <div class="inline"><button class="btn" id="dSave">Salvar plano</button><button class="btn danger" id="dRm">Remover plano</button></div></div>
+    <div class="ds"><h4>Saldo SMS</h4><div class="bal" id="dBal">${brl(u.balanceCents)}</div>
+      <div class="inline" style="margin-bottom:10px"><input id="dVal" inputmode="decimal" placeholder="Valor em R$ (ex.: 10)" style="flex:1"></div>
+      <div class="inline" style="margin-bottom:10px"><button class="btn ghost sm" data-q="5">R$ 5</button><button class="btn ghost sm" data-q="10">R$ 10</button><button class="btn ghost sm" data-q="25">R$ 25</button><button class="btn ghost sm" data-q="50">R$ 50</button></div>
+      <div class="inline"><button class="btn sm" data-bal="add">+ Adicionar</button><button class="btn ghost sm" data-bal="set">Definir</button><button class="btn danger sm" data-bal="sub">− Remover</button><button class="btn danger sm" data-bal="zero">Zerar</button></div></div>`;
+  dr.classList.add('open'); $('#dbg').classList.add('open');
+  $('#dClose').onclick = closeUser;
+  $('#dUid').onclick = () => navigator.clipboard?.writeText(u.id).then(() => say('UID copiado.'));
+  $('#dPerm').onchange = e => { $('#dExp').disabled = e.target.checked; }; $('#dExp').disabled = s.perm;
+  dr.onclick = async e => {
+    const a = e.target.closest('[data-add]'), q = e.target.closest('[data-q]'), b = e.target.closest('[data-bal]');
+    if (a) { const base = Math.max(Date.now(), Date.parse($('#dExp').value + 'T00:00:00') || 0); $('#dExp').value = inputDate(base + Number(a.dataset.add) * 864e5); $('#dPerm').checked = false; $('#dExp').disabled = false; if (!$('#dPlan').value) $('#dPlan').value = $('#dVip').checked ? 'VIP' : 'Base'; }
+    if (q) $('#dVal').value = q.dataset.q;
+    if (b) await ajustarSaldo(u.id, b.dataset.bal, $('#dVal').value);
+  };
+  $('#dSave').onclick = () => salvarPlano(u.id, false);
+  $('#dRm').onclick = async () => { if (await ask('Remover o plano desta conta?')) salvarPlano(u.id, true); };
+}
+async function salvarPlano(uid, remove) {
+  const plan = remove ? '' : $('#dPlan').value.trim(), perm = !remove && $('#dPerm').checked, d = $('#dExp').value;
+  if (!remove && plan && !perm && !d) return say('Defina a data de vencimento ou marque Permanente.', true);
+  const data = remove ? { plan:'', vip:false, planPermanent:false, planExpiresAt:0 }
+    : { plan, vip:$('#dVip').checked, planPermanent:perm, planExpiresAt: perm || !d ? 0 : new Date(d + 'T23:59:59').getTime() };
+  try { await updateDoc(doc(db, 'users', uid), data); Object.assign(users.find(x => x.id === uid), data); say(remove ? 'Plano removido.' : 'Plano salvo.'); drawUsers(); openUser(uid); }
+  catch (e) { fail(e); }
+}
+async function ajustarSaldo(uid, modo, v) {
+  const reais = Number(String(v || '').trim().replace(',', '.'));
+  if (modo !== 'zero' && (!Number.isFinite(reais) || reais <= 0 && modo !== 'set')) return say('Digite um valor válido em R$ (ex.: 15 ou 5,50).', true);
+  const cents = Math.round((reais || 0) * 100), atual = users.find(x => x.id === uid)?.balanceCents || 0;
+  const alvo = modo === 'set' ? cents : modo === 'zero' ? 0 : modo === 'add' ? atual + cents : Math.max(0, atual - cents);
+  if (alvo === atual) return say('O saldo já está nesse valor.');
+  if (!await ask(`Alterar saldo de ${brl(atual)} para ${brl(alvo)}?`)) return;
+  const tipo = { set:'definir_admin', add:'credito_admin', sub:'debito_admin', zero:'zerar_admin' }[modo];
+  try {
+    const novo = await runTransaction(db, async t => {
+      const wref = doc(db, 'wallets', uid), ws = await t.get(wref), ant = ws.exists() ? Number(ws.data()?.balanceCents) || 0 : 0;
+      const fin = Math.max(0, modo === 'set' ? cents : modo === 'zero' ? 0 : modo === 'add' ? ant + cents : ant - cents);
+      t.set(wref, { balanceCents:fin, updatedAt:serverTimestamp() }, { merge:true });
+      t.set(doc(db, 'wallet_tx', 'admin_' + Date.now() + '_' + uid.slice(0, 6)), { uid, type:tipo, deltaCents:fin - ant, balanceAfterCents:fin, ref:'admin_panel', adminUid:auth.currentUser?.uid || '', createdAt:serverTimestamp() });
+      return fin;
+    });
+    users.find(x => x.id === uid).balanceCents = novo; say('Saldo atualizado para ' + brl(novo) + '.'); drawUsers(); openUser(uid);
+  } catch (e) { fail(e); }
+}
+
+/* ---------- visão geral ---------- */
+let reviews = [];
+async function fetchReviews() { const s = await getDocs(query(collection(db, 'reviews'), orderBy('createdAt', 'desc'))); reviews = s.docs.map(d => ({ id:d.id, ...d.data() })); }
 const starStr = n => '★'.repeat(n) + '<i>' + '★'.repeat(5 - n) + '</i>';
 async function loadOverview() {
-  try { await fetchReviews(); drawOverview(); } catch (e) { fail(e); }
-}
-function drawOverview() {
-  const counts = [0, 0, 0, 0, 0, 0]; let sum = 0, tot = 0;
-  reviews.forEach(r => { const n = Math.round(Number(r.rating)); if (n >= 1 && n <= 5) { counts[n]++; sum += n; tot++; } });
+  try { await Promise.all([fetchUsers(), fetchReviews()]); } catch (e) { return fail(e); }
+  const ativos = users.filter(u => pst(u).active), vips = ativos.filter(u => u.vip === true);
+  const total = users.reduce((a, u) => a + u.balanceCents, 0);
+  $('#kpis').innerHTML = [['Contas', users.length, 'cadastradas no site'], ['Planos ativos', ativos.length, 'clientes pagantes'], ['VIPs', vips.length, 'com VIP ativo'], ['Saldo SMS', brl(total), 'somado de todos']]
+    .map(k => `<div class="kpi"><span class="lbl">${k[0]}</span><b>${k[1]}</b><span class="s">${k[2]}</span></div>`).join(''); stag($('#kpis'));
+  const lim = Date.now() + 7 * 864e5, soon = ativos.filter(u => !pst(u).perm && pst(u).exp <= lim).sort((a, b) => a.planExpiresAt - b.planExpiresAt);
+  $('#soon').innerHTML = soon.length ? soon.map(u => `<button class="cl" data-id="${esc(u.id)}">${av(u, 'xs')}<div class="nm"><b>${esc(u.nickname || u.name)}</b><span class="sm">${esc(u.plan)} · vence ${D(u.planExpiresAt)}</span></div><span class="tag warn">${pst(u).days}d</span></button>`).join('') : '<div class="empty">Nenhum plano vencendo nos próximos 7 dias.</div>';
+  const c = [0, 0, 0, 0, 0, 0]; let sum = 0, tot = 0;
+  reviews.forEach(r => { const n = Math.round(Number(r.rating)); if (n >= 1 && n <= 5) { c[n]++; sum += n; tot++; } });
   $('#totRev').textContent = tot + (tot === 1 ? ' avaliação' : ' avaliações');
-  if (!tot) {
-    $('#avgNum').innerHTML = '—'; $('#avgStars').innerHTML = '';
-    $('#bars').innerHTML = '<div class="empty">Ainda não há avaliações. O gráfico aparece quando o primeiro cliente avaliar no site.</div>'; return;
-  }
-  const avg = sum / tot;
-  $('#avgNum').innerHTML = avg.toFixed(1).replace('.', ',') + '<small> / 5</small>';
-  $('#avgStars').innerHTML = starStr(Math.round(avg));
-  $('#bars').innerHTML = [5, 4, 3, 2, 1].map(n => {
-    const p = Math.round(counts[n] / tot * 100);
-    return `<div class="bar"><span class="l">${n} <span>★</span></span><div class="track"><div class="fill" data-w="${p}" style="transition-delay:${(5 - n) * 90}ms"></div></div><span class="v">${counts[n]}<em>${p}%</em></span></div>`;
-  }).join('');
-  requestAnimationFrame(() => requestAnimationFrame(() => document.querySelectorAll('.fill').forEach(f => f.style.width = f.dataset.w + '%')));
+  if (!tot) { $('#avgNum').textContent = '—'; $('#avgStars').innerHTML = ''; $('#bars').innerHTML = '<div class="empty">Ainda não há avaliações.</div>'; return; }
+  $('#avgNum').innerHTML = (sum / tot).toFixed(1).replace('.', ',') + '<small> / 5</small>'; $('#avgStars').innerHTML = starStr(Math.round(sum / tot));
+  $('#bars').innerHTML = [5, 4, 3, 2, 1].map(n => { const p = Math.round(c[n] / tot * 100);
+    return `<div class="bar"><span class="l">${n} <span>★</span></span><div class="track"><div class="fill" data-w="${p}" style="transition-delay:${(5 - n) * 90}ms"></div></div><span class="v">${c[n]}<em>${p}%</em></span></div>`; }).join('');
+  requestAnimationFrame(() => requestAnimationFrame(() => $$('.fill').forEach(f => f.style.width = f.dataset.w + '%')));
 }
-async function loadReviews() {
-  try { await fetchReviews(); drawReviews(); } catch (e) { fail(e); }
-}
+$('#soon').onclick = e => { const b = e.target.closest('[data-id]'); if (b) openUser(b.dataset.id); };
+
+/* ---------- avaliações ---------- */
+async function loadReviews() { try { await fetchReviews(); drawReviews(); } catch (e) { fail(e); } }
 function drawReviews() {
   $('#revCount').textContent = reviews.length ? '(' + reviews.length + ')' : '';
-  $('#revList').innerHTML = reviews.length ? reviews.map(r => {
-    const n = Math.max(0, Math.min(5, Math.round(Number(r.rating)) || 0));
-    return `<div class="row"><div class="who2"><div class="av">${esc((r.name || '?').trim().charAt(0).toUpperCase())}</div>
-      <div><b>${esc(r.name)}</b> <span class="stars" style="font-size:13px;margin:0 0 0 6px">${starStr(n)}</span>
-      <div class="sm" style="margin-top:2px">${esc(r.text)}</div><div class="sm" style="opacity:.7">${fdate(r.createdAt)}</div></div></div>
-      <button class="btn danger" data-del="${esc(r.id)}">Apagar</button></div>`;
-  }).join('') : '<div class="empty">Sem avaliações.</div>';
+  $('#revList').innerHTML = reviews.length ? reviews.map(r => { const n = Math.max(0, Math.min(5, Math.round(Number(r.rating)) || 0));
+    return `<div class="row"><div class="inline" style="flex:1;min-width:220px;align-items:flex-start;flex-wrap:nowrap">${av({ photo:r.photo, name:r.name })}
+      <div><b>${esc(r.name)}</b> <span class="stars" style="font-size:13px;margin-left:6px">${starStr(n)}</span><div class="sm" style="color:var(--dim);margin-top:2px">${esc(r.text)}</div><div class="sm">${fdate(r.createdAt)}</div></div></div>
+      <button class="btn danger sm" data-del="${esc(r.id)}">Apagar</button></div>`; }).join('') : '<div class="empty">Sem avaliações.</div>';
   stag($('#revList'));
 }
 $('#revList').onclick = async e => {
   const b = e.target.closest('[data-del]'); if (!b || !await ask('Apagar esta avaliação? Ela some do site e do gráfico.')) return;
-  try { await deleteDoc(doc(db, 'reviews', b.dataset.del)); say('Avaliação apagada.'); await fetchReviews(); drawReviews(); } catch (err) { fail(err); }
+  try { await deleteDoc(doc(db, 'reviews', b.dataset.del)); say('Avaliação apagada.'); loadReviews(); } catch (err) { fail(err); }
 };
 
-/* ---------- Vendas (só registro e soma; não saca nem mexe em dinheiro) ---------- */
-let sales = [], salesP = 'month';
-const brl = c => ((Number(c) || 0) / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-const hojeISO = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
-const salesStart = () => {
-  const n = new Date();
-  if (salesP === 'today') return new Date(n.getFullYear(), n.getMonth(), n.getDate());
-  if (salesP === '7d') return new Date(Date.now() - 7 * 864e5);
-  if (salesP === 'month') return new Date(n.getFullYear(), n.getMonth(), 1);
-  return null;
-};
-// Valores que contam: venda reembolsada não entra; reembolso parcial é descontado.
-const efetivo = s => {
-  const bruto = Number(s.amountCents) || 0, liq = s.netCents != null ? Number(s.netCents) : bruto, rb = Number(s.refundedCents) || 0;
-  if (s.status === 'refunded') return { g: 0, n: 0, r: bruto, pago: false };
-  return { g: Math.max(0, bruto - rb), n: Math.max(0, liq - rb), r: rb, pago: true };
-};
-async function loadSales() {
-  $('#mData').value = $('#mData').value || hojeISO();
-  try {
-    const s = await getDocs(query(collection(db, 'sales'), orderBy('paidAt', 'desc')));
-    sales = s.docs.map(d => ({ id: d.id, ...d.data() }));
-    drawSales();
-  } catch (e) { fail(e); }
-}
-function drawSales() {
-  const ini = salesStart();
-  const list = sales.filter(s => !ini || (s.paidAt?.toDate && s.paidAt.toDate() >= ini));
-  let g = 0, n = 0, r = 0, qtd = 0; const porPlano = new Map();
-  list.forEach(s => {
-    const e = efetivo(s); g += e.g; n += e.n; r += e.r; if (e.pago) qtd++;
-    if (e.pago) {
-      const nome = (s.plan ? s.plan + (s.period ? ' · ' + s.period : '') : s.description) || 'Sem descrição';
-      const p = porPlano.get(nome) || { q: 0, g: 0 }; p.q++; p.g += e.g; porPlano.set(nome, p);
-    }
-  });
-  const ticket = qtd ? Math.round(g / qtd) : 0;
-  $('#salesKpis').innerHTML = [
-    ['Faturado', brl(g), 'valor bruto das vendas'],
-    ['Recebido (líquido)', brl(n), 'depois da taxa do Mercado Pago'],
-    ['Vendas', String(qtd), 'ticket médio ' + brl(ticket)],
-    ['Reembolsado', brl(r), 'já descontado do faturado']
-  ].map(k => `<div class="kpi"><div class="t">${k[0]}</div><div class="n">${k[1]}</div><div class="s">${k[2]}</div></div>`).join('');
-  const planos = [...porPlano.entries()].sort((a, b) => b[1].g - a[1].g);
-  $('#salesPlans').innerHTML = planos.length ? planos.map(([nome, p]) =>
-    `<div class="row"><div><b>${esc(nome)}</b> <span class="sm">${p.q} ${p.q === 1 ? 'venda' : 'vendas'}</span></div><span class="val">${brl(p.g)}</span></div>`).join('') : '<div class="empty">Nenhuma venda neste período.</div>';
-  $('#salesCount').textContent = list.length ? '(' + list.length + ')' : '';
-  $('#salesList').innerHTML = list.length ? list.map(s => {
-    const e = efetivo(s), manual = s.source === 'manual';
-    const nome = (s.plan ? s.plan + (s.period ? ' · ' + s.period : '') : s.description) || 'Sem descrição';
-    const sub = [fdate(s.paidAt), manual ? 'lançada manualmente' : (s.method || 'Mercado Pago'), s.email].filter(Boolean).join(' · ');
-    return `<div class="row"><div style="flex:1;min-width:220px"><b>${esc(nome)}</b>
-      <span class="tag ${e.pago ? 'ok' : 'bad'}">${e.pago ? (e.r ? 'Reembolso parcial' : 'Pago') : 'Reembolsado'}</span>${manual ? '<span class="tag">Manual</span>' : ''}
-      <div class="sm">${esc(sub)}</div></div>
-      <div class="inline"><span class="val ${e.pago ? '' : 'neg'}">${brl(s.amountCents)}</span>
-      ${manual ? `<button class="btn danger" data-del="${esc(s.id)}">Apagar</button>` : ''}</div></div>`;
-  }).join('') : '<div class="empty">Nenhuma venda neste período.</div>';
-  stag($('#salesList'));
-}
-$('#salesChips').onclick = e => {
-  const b = e.target.closest('.chip'); if (!b) return; salesP = b.dataset.p;
-  document.querySelectorAll('#salesChips .chip').forEach(c => c.classList.toggle('on', c === b)); drawSales();
-};
-$('#salesList').onclick = async e => {
-  const b = e.target.closest('[data-del]'); if (!b || !await ask('Apagar esta venda lançada manualmente?')) return;
-  try { await deleteDoc(doc(db, 'sales', b.dataset.del)); say('Venda apagada.'); loadSales(); } catch (err) { fail(err); }
-};
-const lerValor = v => {
-  const t = String(v || '').trim().replace(/[^\d.,]/g, '');
-  const num = t.includes(',') ? Number(t.replace(/\./g, '').replace(',', '.')) : Number(t);
-  return Math.round(num * 100);
-};
-$('#btnManual').onclick = async () => {
-  const cents = lerValor($('#mValor').value), desc = $('#mDesc').value.trim(), dia = $('#mData').value || hojeISO();
-  if (!(cents > 0)) return say('Digite um valor maior que zero.', true);
-  if (!desc) return say('Escreva uma descrição.', true);
-  try {
-    await addDoc(collection(db, 'sales'), {
-      source: 'manual', status: 'paid', description: desc, method: 'manual',
-      amountCents: cents, netCents: cents, refundedCents: 0,
-      paidAt: Timestamp.fromDate(new Date(dia + 'T12:00:00')), createdAt: serverTimestamp()
-    });
-    $('#mValor').value = ''; $('#mDesc').value = '';
-    say('Venda adicionada.'); loadSales();
-  } catch (e) { fail(e); }
-};
-
-/* ---------- Avisos ---------- */
+/* ---------- avisos ---------- */
 $('#btnPub').onclick = async () => {
   const title = $('#uTitle').value.trim(), text = $('#uText').value.trim();
   if (!title || !text) return say('Preencha título e texto.', true);
-  try {
-    await addDoc(collection(db, 'updates'), { title, text, type: $('#uType').value, pinned: $('#uPin').checked, createdAt: serverTimestamp() });
-    $('#uTitle').value = ''; $('#uText').value = ''; $('#uPin').checked = false;
-    say('Aviso publicado.'); loadUpdates();
-  } catch (e) { fail(e); }
+  try { await addDoc(collection(db, 'updates'), { title, text, type:$('#uType').value, pinned:$('#uPin').checked, createdAt:serverTimestamp() });
+    $('#uTitle').value = ''; $('#uText').value = ''; $('#uPin').checked = false; say('Aviso publicado.'); loadUpdates(); } catch (e) { fail(e); }
 };
 async function loadUpdates() {
   try {
     const s = await getDocs(query(collection(db, 'updates'), orderBy('createdAt', 'desc')));
-    $('#updList').innerHTML = s.empty ? '<div class="empty">Nenhum aviso ainda.</div>' : s.docs.map(d => {
-      const u = d.data();
-      return `<div class="row"><div style="flex:1;min-width:220px"><b>${esc(u.title)}</b><span class="tag">${esc(u.type)}</span>${u.pinned ? '<span class="tag pin">Fixado</span>' : ''}
-      <div class="sm" style="margin-top:2px">${esc(u.text)}</div><div class="sm" style="opacity:.7">${fdate(u.createdAt)}</div></div>
-      <div class="inline"><button class="btn" data-pin="${d.id}" data-v="${u.pinned ? 0 : 1}">${u.pinned ? 'Desafixar' : 'Fixar'}</button><button class="btn danger" data-del="${d.id}">Apagar</button></div></div>`;
-    }).join('');
+    $('#updList').innerHTML = s.empty ? '<div class="empty">Nenhum aviso ainda.</div>' : s.docs.map(d => { const u = d.data();
+      return `<div class="row"><div style="flex:1;min-width:220px"><b>${esc(u.title)}</b><span class="tag">${esc(u.type)}</span>${u.pinned ? '<span class="tag vip">Fixado</span>' : ''}
+      <div class="sm" style="color:var(--dim);margin-top:2px">${esc(u.text)}</div><div class="sm">${fdate(u.createdAt)}</div></div>
+      <div class="inline"><button class="btn ghost sm" data-pin="${d.id}" data-v="${u.pinned ? 0 : 1}">${u.pinned ? 'Desafixar' : 'Fixar'}</button><button class="btn danger sm" data-del="${d.id}">Apagar</button></div></div>`; }).join('');
     stag($('#updList'));
   } catch (e) { fail(e); }
 }
@@ -518,288 +429,44 @@ $('#updList').onclick = async e => {
   const b = e.target.closest('button'); if (!b) return;
   try {
     if (b.dataset.del) { if (!await ask('Apagar este aviso?')) return; await deleteDoc(doc(db, 'updates', b.dataset.del)); }
-    else if (b.dataset.pin) await updateDoc(doc(db, 'updates', b.dataset.pin), { pinned: b.dataset.v === '1' });
+    else if (b.dataset.pin) await updateDoc(doc(db, 'updates', b.dataset.pin), { pinned:b.dataset.v === '1' });
     loadUpdates();
   } catch (err) { fail(err); }
 };
 
-/* ---------- Planos ---------- */
+/* ---------- planos ---------- */
 let plans = [];
 async function loadPlans() {
-  try {
-    const s = await getDoc(doc(db, 'config', 'plans'));
-    plans = s.exists() && s.data().list ? s.data().list : JSON.parse(JSON.stringify(DEFAULT_PLANS));
-    drawPlans();
-  } catch (e) { fail(e); }
+  try { const s = await getDoc(doc(db, 'config', 'plans')); plans = s.exists() && s.data().list ? s.data().list : JSON.parse(JSON.stringify(DEFAULT_PLANS)); drawPlans(); } catch (e) { fail(e); }
 }
 function drawPlans() {
-  $('#plansBox').innerHTML = plans.map((p, i) => `<div class="card" data-i="${i}">
-    <h2>${esc(p.title)}</h2>
-    <div class="grid">
-      <label>Título<input data-f="title" value="${esc(p.title)}"></label>
-      <label>Selo<input data-f="badge" value="${esc(p.badge)}"></label>
-      <label>Foto (arquivo no site)<input data-f="photo" value="${esc(p.photo)}"></label>
-    </div>
+  $('#plansBox').innerHTML = plans.map((p, i) => `<div class="card" data-i="${i}"><h2>${esc(p.title)}</h2>
+    <div class="grid"><label>Título<input data-f="title" value="${esc(p.title)}"></label><label>Selo<input data-f="badge" value="${esc(p.badge)}"></label><label>Foto (arquivo no site)<input data-f="photo" value="${esc(p.photo)}"></label></div>
     <label>Descrição<textarea data-f="desc">${esc(p.desc)}</textarea></label>
     <label>Benefícios (um por linha)<textarea data-f="feats">${esc((p.feats || []).join('\n'))}</textarea></label>
     <div class="tbl"><table><tr><th>Período</th><th>Tag</th><th>Dias</th><th>R$ até 99</th><th>R$ 100+</th><th></th></tr>
-    ${(p.periods || []).map((r, j) => `<tr data-j="${j}">
-      <td><input data-r="label" value="${esc(r.label)}"></td>
-      <td><input data-r="tag" value="${esc(r.tag)}"></td>
-      <td><input data-r="days" value="${esc(r.days)}" style="width:70px"></td>
-      <td><input data-r="p99" value="${esc(r.p99)}" style="width:84px"></td>
-      <td><input data-r="p100" value="${esc(r.p100)}" style="width:84px"></td>
-      <td><button class="btn danger" data-rm="${j}" title="Remover período">&times;</button></td></tr>`).join('')}</table></div>
-    <button class="btn" data-add="${i}">+ Período</button></div>`).join('');
+    ${(p.periods || []).map((r, j) => `<tr data-j="${j}"><td><input data-r="label" value="${esc(r.label)}"></td><td><input data-r="tag" value="${esc(r.tag)}"></td><td><input data-r="days" value="${esc(r.days)}" style="width:70px"></td><td><input data-r="p99" value="${esc(r.p99)}" style="width:84px"></td><td><input data-r="p100" value="${esc(r.p100)}" style="width:84px"></td><td><button class="btn danger sm" data-rm="${j}" title="Remover período">&times;</button></td></tr>`).join('')}</table></div>
+    <button class="btn ghost sm" data-add="${i}">+ Período</button></div>`).join('');
   stag($('#plansBox'));
 }
 function collectPlans() {
-  return [...document.querySelectorAll('#plansBox .card')].map((c, i) => {
-    const o = { id: plans[i].id, vip: !!plans[i].vip };
+  return $$('#plansBox .card').map((c, i) => {
+    const o = { id:plans[i].id, vip:!!plans[i].vip };
     c.querySelectorAll('[data-f]').forEach(el => o[el.dataset.f] = el.value.trim());
     o.feats = o.feats.split('\n').map(s => s.trim()).filter(Boolean);
-    o.periods = [...c.querySelectorAll('tr[data-j]')].map(tr => {
-      const g = k => tr.querySelector(`[data-r="${k}"]`).value.trim();
-      const n = v => Number(String(v).replace(',', '.')) || 0;
-      return { label: g('label'), tag: g('tag'), days: g('days') === 'perm' ? 'perm' : n(g('days')), p99: n(g('p99')), p100: n(g('p100')) };
-    });
+    o.periods = [...c.querySelectorAll('tr[data-j]')].map(tr => { const g = k => tr.querySelector(`[data-r="${k}"]`).value.trim(), n = v => Number(String(v).replace(',', '.')) || 0;
+      return { label:g('label'), tag:g('tag'), days:g('days') === 'perm' ? 'perm' : n(g('days')), p99:n(g('p99')), p100:n(g('p100')) }; });
     return o;
   });
 }
 $('#plansBox').onclick = e => {
-  const b = e.target.closest('button'); if (!b) return;
-  plans = collectPlans();
-  if (b.dataset.add !== undefined) plans[b.dataset.add].periods.push({ label: 'Novo', tag: '', days: 1, p99: 0, p100: 0 });
+  const b = e.target.closest('button'); if (!b) return; plans = collectPlans();
+  if (b.dataset.add !== undefined) plans[b.dataset.add].periods.push({ label:'Novo', tag:'', days:1, p99:0, p100:0 });
   if (b.dataset.rm !== undefined) plans[b.closest('.card').dataset.i].periods.splice(b.dataset.rm, 1);
   drawPlans();
 };
-$('#btnSavePlans').onclick = async () => {
-  try {
-    await setDoc(doc(db, 'config', 'plans'), { list: collectPlans(), updatedAt: serverTimestamp() });
-    say('Planos salvos. O site já usa os novos valores.');
-  } catch (e) { fail(e); }
-};
-$('#btnResetPlans').onclick = async () => {
-  if (!await ask('Voltar ao padrão do site? Só vale depois de clicar em Salvar planos.')) return;
-  plans = JSON.parse(JSON.stringify(DEFAULT_PLANS)); drawPlans();
-};
-
-/* ---------- Suporte (tickets) ---------- */
-let lastTyp = 0;
-let tks = [], supF = 'all', supSel = null, unsubM = null;
-const QUICK = ['Recebi seu chamado e já estou verificando.', 'Pode me enviar mais detalhes ou um print do problema?', 'Resolvido! Se precisar de algo mais, é só abrir outro chamado.'];
-function watchTickets() {
-  setInterval(headSup, 2000);
-  onSnapshot(query(collection(db, 'tickets'), orderBy('updatedAt', 'desc')), snap => {
-    tks = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-    const n = tks.filter(t => t.unreadAdmin).length, b = $('#supBadge');
-    b.textContent = n; b.classList.toggle('on', n > 0);
-    if (supSel && !tks.some(t => t.id === supSel)) { supSel = null; unsubM && unsubM(); showEmpty(); }
-    drawSup(); headSup();
-  }, e => fail(e));
-}
-function showEmpty() { $('#supBox').classList.remove('sel'); $('#sThread').innerHTML = '<div class="empty" style="margin:auto">Selecione um chamado para ver a conversa.</div>'; }
-function drawSup() {
-  const q = $('#supSearch').value.toLowerCase();
-  const list = tks.filter(t => (supF === 'all' || t.status === supF) && (t.subject + ' ' + t.name + ' ' + t.email).toLowerCase().includes(q));
-  $('#supItems').innerHTML = list.map(t => `<button class="ti ${t.id === supSel ? 'on' : ''}" data-id="${esc(t.id)}">
-    <b>${t.unreadAdmin ? '<i class="dot"></i>' : ''}${esc(t.subject)}${t.handoff && t.status === 'aberto' ? '<span class="st humano" style="margin-left:auto">precisa de você</span>' : ''}<span class="st ${esc(t.status)}"${t.handoff && t.status === 'aberto' ? ' style="margin-left:6px"' : ''}>${esc(t.status)}</span></b>
-    <small>${esc(t.name)} · ${esc(t.category || '')} · ${fdate(t.updatedAt)}</small><small>${esc(t.lastText || '')}</small></button>`).join('') || '<div class="empty">Nenhum chamado.</div>';
-  stag($('#supItems'));
-}
-$('#supChips').onclick = e => { const b = e.target.closest('.chip'); if (!b) return; supF = b.dataset.f; document.querySelectorAll('#supChips .chip').forEach(c => c.classList.toggle('on', c === b)); drawSup(); };
-$('#supSearch').oninput = drawSup;
-$('#supItems').onclick = e => { const b = e.target.closest('[data-id]'); if (b) openSup(b.dataset.id); };
-function openSup(id) {
-  supSel = id; unsubM && unsubM(); $('#supBox').classList.add('sel');
-  document.querySelectorAll('.ti').forEach(x => x.classList.toggle('on', x.dataset.id === id));
-  const t = tks.find(x => x.id === id);
-  if (t?.unreadAdmin) updateDoc(doc(db, 'tickets', id), { unreadAdmin: false }).catch(() => {});
-  $('#sThread').innerHTML = `<div class="sup-h"><div class="inline" style="justify-content:space-between;align-items:flex-start;gap:10px">
-      <div><button class="btn back" id="sBack" style="margin-bottom:8px">Voltar</button><div style="font-weight:600;font-size:15px" id="sTitle"></div><div class="sm" id="sMeta"></div></div>
-      <div class="tools"><select id="sStatus"><option value="aberto">Aberto</option><option value="respondido">Respondido</option><option value="fechado">Fechado</option></select><button class="btn" id="sAi" title="Alterna entre IA e atendimento humano"></button><button class="btn danger" id="sDel">Excluir</button></div></div></div>
-    <div class="sup-s" id="sMsgs"><div class="msgs"></div><div class="msgs" style="margin-top:10px"><div class="typ" id="sTyp"><span></span><span></span><span></span></div></div></div>
-    <div class="sup-f"><div class="chips" id="sQuick">${QUICK.map((q, i) => `<button class="chip" data-q="${i}">${esc(q.slice(0, 30))}…</button>`).join('')}</div>
-      <textarea id="sTxt" maxlength="1000" placeholder="Escreva a resposta…"></textarea>
-      <div class="inline" style="justify-content:flex-end"><button class="btn pri" id="sSend">Responder</button></div></div>`;
-  $('#sBack').onclick = () => { supSel = null; unsubM && unsubM(); showEmpty(); drawSup(); };
-  $('#sQuick').onclick = e => { const b = e.target.closest('[data-q]'); if (b) { $('#sTxt').value = QUICK[b.dataset.q]; $('#sTxt').focus(); } };
-  $('#sStatus').onchange = e => updateDoc(doc(db, 'tickets', supSel), { status: e.target.value, updatedAt: serverTimestamp() }).then(() => say('Status atualizado.')).catch(fail);
-  $('#sAi').onclick = () => { const t = tks.find(x => x.id === supSel); if (!t) return;
-    updateDoc(doc(db, 'tickets', supSel), { handoff: !t.handoff, aiCount: 0, updatedAt: serverTimestamp() }).then(() => say(t.handoff ? 'IA reativada neste chamado.' : 'Você assumiu o chamado.')).catch(fail); };
-  $('#sTxt').addEventListener('input', () => { const n = Date.now(); if (n - lastTyp > 2500) { lastTyp = n; updateDoc(doc(db, 'tickets', supSel), { adminTypingAt: serverTimestamp() }).catch(() => {}); } });
-  $('#sSend').onclick = sendReply;
-  $('#sDel').onclick = delTicket;
-  unsubM = onSnapshot(query(collection(db, 'tickets', id, 'messages'), orderBy('createdAt', 'asc')), snap => {
-    const box = $('#sMsgs .msgs'); if (!box) return;
-    box.innerHTML = snap.docs.map(d => { const m = d.data(); const c = m.from === 'admin' ? 'a' : m.from === 'ai' ? 'ai' : m.from === 'system' ? 'sys' : 'u'; return `<div class="mb ${c}">${esc(m.text)}<small>${esc(m.name || '')} · ${fdate(m.createdAt)}</small></div>`; }).join('');
-    $('#sMsgs').scrollTop = $('#sMsgs').scrollHeight;
-  }, e => fail(e));
-  headSup();
-}
-function headSup() {
-  const t = tks.find(x => x.id === supSel); if (!t || !$('#sTitle')) return;
-  $('#sTitle').textContent = t.subject; $('#sMeta').textContent = `${t.name} · ${t.email || 'sem e-mail'} · ${t.category || ''}`;
-  $('#sStatus').value = t.status;
-  $('#sMeta').textContent += t.handoff ? ' · atendimento humano' + (t.handoffReason ? ' (' + t.handoffReason + ')' : '') : ' · IA respondendo';
-  $('#sAi').textContent = t.handoff ? 'Devolver para IA' : 'Assumir chamado';
-  const ms = v => v?.toMillis ? v.toMillis() : 0;
-  $('#sTyp')?.classList.toggle('on', !!(t.aiTyping && Date.now() - ms(t.aiTypingAt) < 45000));
-}
-async function sendReply() {
-  const el = $('#sTxt'), txt = el.value.trim(); if (!txt || !supSel) return;
-  $('#sSend').disabled = true;
-  try {
-    const now = serverTimestamp();
-    await addDoc(collection(db, 'tickets', supSel, 'messages'), { from: 'admin', name: 'Suporte Sashiro', text: txt, createdAt: now });
-    await updateDoc(doc(db, 'tickets', supSel), { status: 'respondido', handoff: true, adminTypingAt: null, lastText: txt.slice(0, 140), lastFrom: 'admin', unreadUser: true, unreadAdmin: false, updatedAt: now });
-    el.value = ''; say('Resposta enviada.');
-  } catch (e) { fail(e); }
-  $('#sSend').disabled = false;
-}
-async function delTicket() {
-  if (!await ask('Excluir este chamado e toda a conversa? Não dá para desfazer.')) return;
-  const id = supSel;
-  try {
-    const ms = await getDocs(collection(db, 'tickets', id, 'messages'));
-    for (const m of ms.docs) await deleteDoc(m.ref);
-    await deleteDoc(doc(db, 'tickets', id)); say('Chamado excluído.');
-  } catch (e) { fail(e); }
-}
-
-/* ---------- Contas e Saldo SMS ---------- */
-let users = [];
-const fmtCents = c => ((Number(c) || 0) / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-
-async function loadUsers() {
-  try {
-    const [uSnap, wSnap] = await Promise.all([
-      getDocs(collection(db, 'users')),
-      getDocs(collection(db, 'wallets'))
-    ]);
-    const walletMap = new Map();
-    wSnap.forEach(d => walletMap.set(d.id, Number(d.data()?.balanceCents) || 0));
-
-    users = uSnap.docs.map(d => ({
-      id: d.id,
-      ...d.data(),
-      balanceCents: walletMap.get(d.id) || 0
-    }));
-    users.sort((a, b) => (b.lastLogin?.toMillis?.() || 0) - (a.lastLogin?.toMillis?.() || 0));
-    drawUsers();
-  } catch (e) { fail(e); }
-}
-
-async function ajustarSaldo(uid, modo, valorInput) {
-  const reais = Number(String(valorInput || '').trim().replace(',', '.'));
-  if (modo !== 'zero' && (!Number.isFinite(reais) || reais < 0)) {
-    return say('Digite um valor válido em R$ (ex.: 15 ou 5,50).', true);
-  }
-  const alvoCents = Math.round((reais || 0) * 100);
-  const wref = doc(db, 'wallets', uid);
-  const txId = 'admin_' + Date.now() + '_' + uid.slice(0, 6);
-  const tref = doc(db, 'wallet_tx', txId);
-
-  let delta = 0;
-  let tipo = 'ajuste_admin';
-  const atual = users.find(u => u.id === uid)?.balanceCents || 0;
-
-  if (modo === 'set') {
-    delta = alvoCents - atual;
-    tipo = 'definir_admin';
-  } else if (modo === 'add') {
-    if (alvoCents <= 0) return say('Informe um valor maior que zero para adicionar.', true);
-    delta = alvoCents;
-    tipo = 'credito_admin';
-  } else if (modo === 'sub') {
-    if (alvoCents <= 0) return say('Informe um valor maior que zero para remover.', true);
-    delta = -alvoCents;
-    tipo = 'debito_admin';
-  } else if (modo === 'zero') {
-    delta = -atual;
-    tipo = 'zerar_admin';
-  }
-
-  if (delta === 0) return say('O saldo já está nesse valor.');
-
-  const ok = await ask(`Confirmar alteração de saldo (${delta > 0 ? '+' : ''}${fmtCents(delta)}) para esta conta?`);
-  if (!ok) return;
-
-  try {
-    const novoSaldo = await runTransaction(db, async t => {
-      const wsnap = await t.get(wref);
-      const saldoAtual = wsnap.exists() ? (Number(wsnap.data()?.balanceCents) || 0) : 0;
-      const calc = modo === 'set' ? alvoCents : (modo === 'zero' ? 0 : saldoAtual + delta);
-      const finalCents = Math.max(0, calc);
-      const deltaReal = finalCents - saldoAtual;
-
-      t.set(wref, { balanceCents: finalCents, updatedAt: serverTimestamp() }, { merge: true });
-      t.set(tref, {
-        uid,
-        type: tipo,
-        deltaCents: deltaReal,
-        balanceAfterCents: finalCents,
-        ref: 'admin_panel',
-        adminUid: auth.currentUser?.uid || '',
-        createdAt: serverTimestamp()
-      });
-      return finalCents;
-    });
-
-    const alvoUser = users.find(u => u.id === uid);
-    if (alvoUser) alvoUser.balanceCents = novoSaldo;
-    say('Saldo atualizado para ' + fmtCents(novoSaldo) + '.');
-    drawUsers();
-  } catch (e) { fail(e); }
-}
-
-function drawUsers() {
-  const q = $('#userSearch').value.toLowerCase();
-  const list = users.filter(u => (u.name + ' ' + u.email + ' ' + u.id).toLowerCase().includes(q));
-  $('#userCount').textContent = `(${list.length} de ${users.length})`;
-  $('#userList').innerHTML = list.map(u => `<div class="row" data-id="${esc(u.id)}">
-    <div class="who2"><div class="av">${esc((u.name || '?').trim().charAt(0).toUpperCase())}</div>
-      <div><b>${esc(u.name || '—')}</b> <span class="sm">${esc(u.email || '')}</span>
-      <div class="sm">Saldo SMS: <b style="color:var(--ink)">${fmtCents(u.balanceCents)}</b> · UID: <code>${esc(u.id)}</code></div>
-      <div class="sm">Último login: ${fdate(u.lastLogin) || '—'}</div></div></div>
-    <div class="inline" style="flex-wrap:wrap">
-      <input data-k="plan" placeholder="Plano (ex: VIP)" value="${esc(u.plan || '')}" style="width:110px">
-      <input data-k="planExpires" type="date" value="${esc(u.planExpires || '')}" style="width:140px">
-      <button class="btn pri" data-save>Salvar</button>
-    </div>
-    <div class="inline" style="width:100%;justify-content:flex-end;flex-wrap:wrap;padding-top:6px">
-      <input data-k="saldoVal" inputmode="decimal" placeholder="Valor R$ (ex: 10)" style="width:130px">
-      <button class="btn" data-bal="set">Definir</button>
-      <button class="btn" data-bal="add">+ Adicionar</button>
-      <button class="btn danger" data-bal="sub">- Remover</button>
-      <button class="btn danger" data-bal="zero">Zerar</button>
-    </div></div>`).join('') || '<div class="empty">Nenhuma conta.</div>';
-  stag($('#userList'));
-}
-
-$('#userSearch').oninput = drawUsers;
-$('#userList').onclick = async e => {
-  const row = e.target.closest('.row');
-  if (!row) return;
-  const uid = row.dataset.id;
-
-  const balBtn = e.target.closest('[data-bal]');
-  if (balBtn) {
-    const val = row.querySelector('[data-k=saldoVal]')?.value;
-    await ajustarSaldo(uid, balBtn.dataset.bal, val);
-    return;
-  }
-
-  if (e.target.closest('[data-save]')) {
-    try {
-      await updateDoc(doc(db, 'users', uid), {
-        plan: row.querySelector('[data-k=plan]').value.trim(),
-        planExpires: row.querySelector('[data-k=planExpires]').value
-      });
-      say('Conta atualizada.');
-    } catch (err) { fail(err); }
-  }
-};
+$('#btnSavePlans').onclick = async () => { try { await setDoc(doc(db, 'config', 'plans'), { list:collectPlans(), updatedAt:serverTimestamp() }); say('Planos salvos. O site já usa os novos valores.'); } catch (e) { fail(e); } };
+$('#btnResetPlans').onclick = async () => { if (!await ask('Voltar ao padrão do site? Só vale depois de clicar em Salvar planos.')) return; plans = JSON.parse(JSON.stringify(DEFAULT_PLANS)); drawPlans(); };
 </script>
 </body>
 </html>
