@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://sashiro.vercel.app/</loc>
-    <image:image><image:loc>https://sashiro.vercel.app/banner.png</image:loc><image:title>Sashiro Bot — gerenciamento de grupos no WhatsApp</image:title></image:image>
+    <loc>https://www.sashirobot.site/</loc>
+    <image:image><image:loc>https://www.sashirobot.site/banner.png</image:loc><image:title>Sashiro Bot — gerenciamento de grupos no WhatsApp</image:title></image:image>
   </url>
+  <url><loc>https://www.sashirobot.site/planos/</loc></url>
+  <url><loc>https://www.sashirobot.site/comandos/</loc></url>
 </urlset>
