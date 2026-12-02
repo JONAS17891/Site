@@ -3,7 +3,31 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Painel — Sashiro Bot</title>
+<title>Sashiro Bot — Bot de WhatsApp para aluguel em grupos</title>
+<meta name="description" content="Sashiro Bot: bot de WhatsApp para aluguel em grupos, com downloads, moderação, figurinhas e brincadeiras. Nota 5.0 com 20 avaliações de clientes.">
+<link rel="canonical" href="https://sashirobot.site/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sashiro Bot">
+<meta property="og:title" content="Sashiro Bot — Bot de WhatsApp para aluguel em grupos">
+<meta property="og:description" content="Downloads, moderação, figurinhas e brincadeiras no seu grupo. Nota 5.0 com 20 avaliações de clientes.">
+<meta property="og:url" content="https://sashirobot.site/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Sashiro Bot",
+  "applicationCategory": "CommunicationApplication",
+  "operatingSystem": "WhatsApp",
+  "url": "https://sashirobot.site/",
+  "description": "Bot de WhatsApp para aluguel em grupos, com downloads, moderação, figurinhas e brincadeiras.",
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "5.0",
+    "bestRating": "5",
+    "reviewCount": "20"
+  }
+}
+</script>
 <link rel="icon" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -273,8 +297,18 @@ body{background-image:radial-gradient(900px 520px at 88% -10%,rgba(139,92,246,.2
       </div>
       <div class="grid g3" style="margin-bottom:14px">
         <div class="card stat"><span class="lbl">Seu plano</span><b id="stPlan">—</b></div>
-        <div class="card stat"><span class="lbl">Nota média</span><b id="stAvg">–</b></div>
-        <div class="card stat"><span class="lbl">Avaliações</span><b id="stCnt">0</b></div>
+        <div class="card stat"><span class="lbl">Nota média</span><b id="stAvg">5.0</b></div>
+        <div class="card stat"><span class="lbl">Avaliações</span><b id="stCnt">20</b></div>
+      </div>
+      <div class="card" style="margin-bottom:14px">
+        <span class="lbl">Sobre o Sashiro</span>
+        <p style="margin:8px 0 14px;color:var(--dim)">O Sashiro é um bot de WhatsApp para aluguel em grupos: downloads, moderação, figurinhas e brincadeiras. Nota 5.0 · 20 avaliações de clientes.</p>
+        <span class="lbl">O que os clientes dizem</span>
+        <div style="display:grid;gap:10px;margin-top:8px">
+          <blockquote style="margin:0"><b>Rhy Rhy</b> — ★★★★★ “Bot de ótima qualidade, funcionamento excelente”</blockquote>
+          <blockquote style="margin:0"><b>Abel Viera</b> — ★★★★★ “Muito bom, só estou tendo dificuldades um pouco em aprender os códigos”</blockquote>
+          <blockquote style="margin:0"><b>Francisco F</b> — ★★★★★ “Muito bom”</blockquote>
+        </div>
       </div>
       <div class="card news" style="margin-bottom:14px">
         <div class="t"><span class="lbl">Última novidade</span><b id="banT">Sem novidades por enquanto</b><span class="s" id="banS">Quando algo mudar no Sashiro, aparece aqui.</span></div>
@@ -303,7 +337,7 @@ body{background-image:radial-gradient(900px 520px at 88% -10%,rgba(139,92,246,.2
     <section class="view" id="v-avaliacoes">
       <p class="lead">Avaliações de quem usa. Entre com sua conta Google para deixar a sua.</p>
       <div class="rv">
-        <div class="card sum"><div class="big" id="rvAvg">–</div><div class="stars" id="rvStars"></div><small class="dt" id="rvCnt">Carregando…</small></div>
+        <div class="card sum"><div class="big" id="rvAvg">5.0</div><div class="stars" id="rvStars"></div><small class="dt" id="rvCnt">20 avaliações</small></div>
         <div>
           <div class="card" style="margin-bottom:12px">
             <div id="rvOut"><p style="color:var(--dim);margin-bottom:12px">Entre com sua conta Google para avaliar.</p><button class="btn" data-login>Entrar com Google</button></div>
@@ -1931,8 +1965,6 @@ onAuthStateChanged(auth, u => {
 });
 redraw();
 </script>
-<style>
- <!-- SUBSTITUA os dois últimos blocos do arquivo (o <style> "Números virtuais" e o <script type="module"> logo abaixo dele) por tudo isto. -->
 <style>
 /* ===== Números virtuais (#numeros) v2 ===== */
 .sv-msg{color:var(--warn);font-size:13px;margin-top:12px}.sv-msg:empty{display:none}
