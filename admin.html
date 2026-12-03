@@ -91,12 +91,12 @@ textarea{min-height:84px;resize:vertical}select option{background:var(--s1)}
 .nav-i.on{color:#fff;background:linear-gradient(90deg,rgba(var(--rgb),.24),rgba(var(--rgb2),.06));border-color:rgba(var(--rgb),.4);box-shadow:inset 2px 0 0 var(--sec)}
 .me{margin-top:auto;padding:10px;border:1px solid var(--line);border-radius:var(--r);background:var(--s1);display:grid;gap:8px}
 .uid{text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 9px;color:var(--faint);font:500 11px 'JetBrains Mono',monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.uid:hover{color:#fff;border-color:var(--pri)}
-.main{margin-left:260px}
+.main{margin-left:260px;min-width:0}
 .top{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:14px;padding:18px 48px;background:rgba(13,10,26,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .top::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,var(--pri),var(--sec),transparent 80%);opacity:.8}
 .top small{font-size:10.5px;letter-spacing:.12em;color:var(--faint);text-transform:uppercase;font-weight:600;display:block;margin-bottom:3px}.top h1{font-size:34px;font-weight:800}
 .burger{display:none;width:38px;height:38px;border:1px solid var(--line);border-radius:var(--r);place-items:center}
-.wrap{padding:30px 48px 90px;max-width:1180px}
+.wrap{padding:30px 48px 90px;max-width:1400px}
 .pane{display:none}.pane.on{display:block;animation:rise .6s var(--ease) both}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .stag>*{animation:rise .55s var(--ease) both;animation-delay:calc(var(--i,0)*40ms)}
@@ -125,7 +125,7 @@ textarea{min-height:84px;resize:vertical}select option{background:var(--s1)}
 .cl:hover{transform:translateY(-2px);border-color:rgba(var(--rgb),.55);box-shadow:0 14px 34px -22px rgba(var(--rgb),.8)}
 .cl .nm{flex:1;min-width:0}.cl .nm b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cl .meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-.cl .sd{min-width:92px;text-align:right;font:800 20px 'Barlow Condensed',sans-serif}
+.cl .sd{flex-shrink:0;white-space:nowrap;min-width:92px;text-align:right;font:800 20px 'Barlow Condensed',sans-serif}
 /* drawer */
 .dbg{position:fixed;inset:0;z-index:80;background:rgba(5,3,14,.65);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .3s}.dbg.open{opacity:1;pointer-events:auto}
 .drawer{position:fixed;top:0;right:0;bottom:0;width:min(480px,100%);z-index:90;background:linear-gradient(180deg,var(--s2),var(--s1) 40%);border-left:1px solid var(--line);border-top:2px solid var(--pri);transform:translateX(100%);transition:transform .5s var(--ease);overflow-y:auto;padding:24px}
@@ -134,7 +134,7 @@ textarea{min-height:84px;resize:vertical}select option{background:var(--s1)}
 .dx{position:absolute;top:16px;right:16px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--dim);transition:transform .4s var(--ease),border-color .3s}.dx:hover{transform:rotate(90deg);border-color:var(--pri);color:#fff}
 .ds{border:1px solid var(--line);border-radius:var(--r);background:var(--s1);padding:16px;margin-bottom:14px}.ds h4{font:800 20px 'Barlow Condensed',sans-serif;text-transform:uppercase;margin-bottom:12px}
 .facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}.facts div{padding:10px 12px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg)}.facts b{display:block;font-size:13px;margin-top:2px}
-.bal{font:800 40px/1 'Barlow Condensed',sans-serif;background:linear-gradient(90deg,var(--ok),var(--sec));-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:12px}
+.bal{overflow-wrap:anywhere;font:800 40px/1 'Barlow Condensed',sans-serif;background:linear-gradient(90deg,var(--ok),var(--sec));-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:12px}
 .ck{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:12px}.ck label{display:flex;align-items:center;gap:8px;margin:0;text-transform:none;letter-spacing:0;font-size:13px;color:var(--dim)}
 /* toast + modal */
 #toast{position:fixed;right:22px;bottom:22px;z-index:120;background:var(--s2);border:1px solid var(--pri);color:#fff;padding:11px 16px;border-radius:var(--r);font-size:13px;opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .3s,transform .4s var(--ease);max-width:340px}
@@ -150,13 +150,13 @@ th{font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--fai
 .hero-w{position:relative;overflow:hidden;display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:22px 26px;border-radius:var(--r);border:1px solid rgba(var(--rgb),.35);background:linear-gradient(120deg,rgba(var(--rgb),.34),rgba(var(--rgb2),.22)),var(--s1);margin-bottom:16px}
 .hero-w::after{content:'';position:absolute;right:-60px;top:-90px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(var(--rgb2),.5),transparent 70%);animation:drift 9s ease-in-out infinite alternate;pointer-events:none}
 @keyframes drift{to{transform:translate(-40px,30px) scale(1.15)}}
-.hero-w>*{position:relative;z-index:1}.hero-w h2{font-size:36px;font-weight:800;margin:2px 0}.hero-w .tdy{margin-left:auto;text-align:right}.hero-w .tdy b{display:block;font:800 38px/1 'Barlow Condensed',sans-serif}
+.hero-w>*{position:relative;z-index:1}.hero-w h2{font-size:36px;font-weight:800;margin:2px 0;overflow-wrap:anywhere}.hero-w .tdy{margin-left:auto;text-align:right}.hero-w .tdy b{display:block;font:800 38px/1 'Barlow Condensed',sans-serif}
 .kg{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:12px;margin-bottom:16px}
-.kc{padding:18px 14px;border-radius:var(--r);text-align:center;background:rgba(var(--c),.12);border:1px solid rgba(var(--c),.22);animation:rise .6s var(--ease) both;transition:transform .45s var(--ease),box-shadow .45s,border-color .3s}
+.kc{min-width:0;overflow:hidden;padding:18px 14px;border-radius:var(--r);text-align:center;background:rgba(var(--c),.12);border:1px solid rgba(var(--c),.22);animation:rise .6s var(--ease) both;transition:transform .45s var(--ease),box-shadow .45s,border-color .3s}
 .kc:nth-child(2){animation-delay:.05s}.kc:nth-child(3){animation-delay:.1s}.kc:nth-child(4){animation-delay:.15s}.kc:nth-child(5){animation-delay:.2s}.kc:nth-child(6){animation-delay:.25s}
 .kc:hover{transform:translateY(-4px);border-color:rgba(var(--c),.6);box-shadow:0 18px 36px -22px rgba(var(--c),.9)}
 .kc .ki{width:46px;height:46px;margin:0 auto 10px;border-radius:14px;display:grid;place-items:center;background:rgba(var(--c),.2);color:rgb(var(--c))}.kc .ki .ic{width:22px;height:22px}
-.kc .n{display:block;font-size:12.5px;font-weight:600;color:var(--dim)}.kc b{display:block;font:800 28px/1.1 'Barlow Condensed',sans-serif;color:rgb(var(--c));margin-top:2px}
+.kc .n{display:block;font-size:12.5px;font-weight:600;color:var(--dim)}.kc b{display:block;font:800 28px/1.1 'Barlow Condensed',sans-serif;color:rgb(var(--c));margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dg{display:grid;grid-template-columns:minmax(0,2fr) minmax(280px,1fr);gap:16px;margin-bottom:16px;align-items:stretch}.dg.eq{grid-template-columns:1fr 1fr}.dg .card{margin:0}
 .ct-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}.ct-h h2{margin:0}
 .leg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--dim);margin:8px 0 14px}.leg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
@@ -311,6 +311,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt
 const fdate = t => t?.toDate ? t.toDate().toLocaleString('pt-BR') : '';
 const D = ms => ms ? new Date(ms).toLocaleDateString('pt-BR') : '—';
 const brl = c => ((Number(c) || 0) / 100).toLocaleString('pt-BR', { style:'currency', currency:'BRL' });
+const brlC = c => { const r = (Number(c) || 0) / 100, a = Math.abs(r); if (a >= 1e9) return 'R$ ' + (r / 1e9).toFixed(1).replace('.', ',') + ' bi'; if (a >= 1e6) return 'R$ ' + (r / 1e6).toFixed(1).replace('.', ',') + ' mi'; return brl(c); };
 const stag = el => [...el.children].forEach((c, i) => c.style.setProperty('--i', Math.min(i, 12)));
 const ago = ms => { if (!ms) return '—'; const m = Math.round((Date.now() - ms) / 60000); return m < 2 ? 'agora' : m < 60 ? m + ' min' : m < 1440 ? Math.round(m / 60) + ' h' : Math.round(m / 1440) + ' d'; };
 
@@ -520,7 +521,7 @@ const starStr = n => '★'.repeat(n) + '<i>' + '★'.repeat(5 - n) + '</i>';
 /* ---------- financeiro (lê as faturas do gateway ao vivo) ---------- */
 const I = p => `<svg class="ic" viewBox="0 0 24 24">${p}</svg>`;
 const ICO = { users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14a6 6 0 0 1 3.5 6"/>', vip:'<path d="m3 8 4.5 4L12 5l4.5 7L21 8v10H3z"/>', card:'<path d="M3 7h18v12H3zM3 11h18M7 15h3"/>', wallet:'<path d="M3 7a2 2 0 0 1 2-2h14v4M3 7v11a2 2 0 0 0 2 2h16V9H5a2 2 0 0 1-2-2zM17 14h.01"/>', dollar:'<path d="M12 3v18M16.5 7.5C16.5 6 14.5 5 12 5S7.5 6 7.5 8s2 2.7 4.5 3.2 4.5 1.2 4.5 3.3-2 3-4.5 3-4.5-1-4.5-2.5"/>', receipt:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/>', clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>', undo:'<path d="M3 7v6h6M3 13a9 9 0 1 0 3-7"/>' };
-const kpis = a => a.map(k => `<div class="kc" style="--c:${k[3]}"><div class="ki">${I(ICO[k[2]])}</div><span class="n">${k[0]}</span><b>${k[1]}</b></div>`).join('');
+const kpis = a => a.map(k => `<div class="kc" style="--c:${k[3]}"><div class="ki">${I(ICO[k[2]])}</div><span class="n">${k[0]}</span><b title="${esc(k[4] ?? k[1])}">${k[1]}</b></div>`).join('');
 const KIND = { plan:['Planos', '#8b5cf6'], saldo:['Saldo SMS', '#3b82f6'], donation:['Apoios', '#3ddc97'], manual:['Manuais', '#fbbf24'] };
 const tms = v => v?.toMillis?.() ?? (typeof v === 'number' ? v : 0);
 const U = id => users.find(u => u.id === id);
@@ -604,7 +605,7 @@ function drawOverview() {
   $('#hToday').textContent = brl(hoje.reduce((a, s) => a + s.v, 0)); $('#hTodayN').textContent = hoje.length + (hoje.length === 1 ? ' venda hoje' : ' vendas hoje');
   const mes = new Date(dia.getFullYear(), dia.getMonth(), 1).getTime(), vm = sales.filter(s => !s.ref && s.ms >= mes);
   const ativos = users.filter(u => pst(u).active), vips = ativos.filter(u => u.vip === true);
-  $('#kpis').innerHTML = kpis([['Contas', users.length, 'users', '139,92,246'], ['Planos ativos', ativos.length, 'card', '251,191,36'], ['VIPs', vips.length, 'vip', '34,211,238'], ['Saldo SMS', brl(users.reduce((a, u) => a + u.balanceCents, 0)), 'wallet', '244,114,182'], ['Faturado no mês', brl(vm.reduce((a, s) => a + s.v, 0)), 'dollar', '61,220,151'], ['Vendas no mês', vm.length, 'receipt', '59,130,246']]);
+  $('#kpis').innerHTML = kpis([['Contas', users.length, 'users', '139,92,246'], ['Planos ativos', ativos.length, 'card', '251,191,36'], ['VIPs', vips.length, 'vip', '34,211,238'], ['Saldo SMS', brlC(users.reduce((a, u) => a + u.balanceCents, 0)), 'wallet', '244,114,182', brl(users.reduce((a, u) => a + u.balanceCents, 0))], ['Faturado no mês', brlC(vm.reduce((a, s) => a + s.v, 0)), 'dollar', '61,220,151'], ['Vendas no mês', vm.length, 'receipt', '59,130,246']]);
   const ano = sales.filter(s => s.ms >= rangeStart('year'));
   barChart($('#ovChart'), 'year', ano); donut($('#ovDonut'), ano);
   const lim = Date.now() + 7 * 864e5, soon = ativos.filter(u => !pst(u).perm && pst(u).exp <= lim).sort((a, b) => a.planExpiresAt - b.planExpiresAt);
@@ -629,7 +630,7 @@ function drawSales() {
   const since = rangeStart(salesP), list = sales.filter(s => s.ms >= since), ok = list.filter(s => !s.ref);
   const fat = ok.reduce((a, s) => a + s.v, 0), reemb = list.filter(s => s.ref).reduce((a, s) => a + s.v, 0);
   const pend = invs.filter(i => i.status === 'pending' && Number(i.expiresAt) > Date.now()).length, pag = new Set(ok.filter(s => s.uid).map(s => s.uid)).size;
-  $('#salesKpis').innerHTML = kpis([['Faturado', brl(fat), 'dollar', '61,220,151'], ['Vendas', ok.length, 'receipt', '139,92,246'], ['Ticket médio', brl(ok.length ? Math.round(fat / ok.length) : 0), 'card', '59,130,246'], ['Clientes pagantes', pag, 'users', '251,191,36'], ['Pix aguardando', pend, 'clock', '34,211,238'], ['Reembolsado', brl(reemb), 'undo', '239,68,68']]);
+  $('#salesKpis').innerHTML = kpis([['Faturado', brlC(fat), 'dollar', '61,220,151'], ['Vendas', ok.length, 'receipt', '139,92,246'], ['Ticket médio', brl(ok.length ? Math.round(fat / ok.length) : 0), 'card', '59,130,246'], ['Clientes pagantes', pag, 'users', '251,191,36'], ['Pix aguardando', pend, 'clock', '34,211,238'], ['Reembolsado', brlC(reemb), 'undo', '239,68,68']]);
   barChart($('#slChart'), salesP, sales); donut($('#slDonut'), list);
   const grp = key => { const m = new Map(); ok.forEach(s => { const k = key(s); if (!k) return; const c = m.get(k) || { q:0, v:0 }; c.q++; c.v += s.v; m.set(k, c); }); return [...m.entries()].sort((a, b) => b[1].v - a[1].v).slice(0, 6); };
   const prod = grp(s => s.title), mp = prod[0]?.[1].v || 1, cli = grp(s => s.uid), mc = cli[0]?.[1].v || 1;
