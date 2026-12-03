@@ -311,6 +311,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt
 const fdate = t => t?.toDate ? t.toDate().toLocaleString('pt-BR') : '';
 const D = ms => ms ? new Date(ms).toLocaleDateString('pt-BR') : '—';
 const brl = c => ((Number(c) || 0) / 100).toLocaleString('pt-BR', { style:'currency', currency:'BRL' });
+const INF = 1e8, isInf = u => (u.balanceCents || 0) >= INF, brlU = u => isInf(u) ? '∞' : brl(u.balanceCents);
 const brlC = c => { const r = (Number(c) || 0) / 100, a = Math.abs(r); if (a >= 1e9) return 'R$ ' + (r / 1e9).toFixed(1).replace('.', ',') + ' bi'; if (a >= 1e6) return 'R$ ' + (r / 1e6).toFixed(1).replace('.', ',') + ' mi'; return brl(c); };
 const stag = el => [...el.children].forEach((c, i) => c.style.setProperty('--i', Math.min(i, 12)));
 const ago = ms => { if (!ms) return '—'; const m = Math.round((Date.now() - ms) / 60000); return m < 2 ? 'agora' : m < 60 ? m + ' min' : m < 1440 ? Math.round(m / 60) + ' h' : Math.round(m / 1440) + ' d'; };
@@ -443,7 +444,7 @@ function drawUsers() {
   $('#userList').innerHTML = list.map(u => `<button class="cl" data-id="${esc(u.id)}">${av(u)}
     <div class="nm"><b>${esc(u.nickname || u.name || '—')}</b><span class="sm">${esc(u.email || '')}</span></div>
     <div class="meta">${planTags(u)}</div>
-    <div class="sd" title="Saldo SMS">${brl(u.balanceCents)}</div></button>`).join('') || '<div class="empty">Nenhuma conta encontrada.</div>';
+    <div class="sd" title="${isInf(u) ? 'Saldo ilimitado' : 'Saldo SMS'}">${brlU(u)}</div></button>`).join('') || '<div class="empty">Nenhuma conta encontrada.</div>';
   stag($('#userList'));
 }
 $('#userSearch').oninput = drawUsers; $('#userSort').onchange = drawUsers;
@@ -468,10 +469,10 @@ function openUser(id) {
       <label>Vence em<input type="date" id="dExp" value="${inputDate(s.exp)}"></label>
       <div class="inline" style="margin-bottom:12px"><button class="btn ghost sm" data-add="1">+1 dia</button><button class="btn ghost sm" data-add="7">+7 dias</button><button class="btn ghost sm" data-add="15">+15 dias</button><button class="btn ghost sm" data-add="30">+30 dias</button></div>
       <div class="inline"><button class="btn" id="dSave">Salvar plano</button><button class="btn danger" id="dRm">Remover plano</button></div></div>
-    <div class="ds"><h4>Saldo SMS</h4><div class="bal" id="dBal">${brl(u.balanceCents)}</div>
+    <div class="ds"><h4>Saldo SMS</h4><div class="bal" id="dBal">${isInf(u) ? '∞ Ilimitado' : brl(u.balanceCents)}</div>
       <div class="inline" style="margin-bottom:10px"><input id="dVal" inputmode="decimal" placeholder="Valor em R$ (ex.: 10)" style="flex:1"></div>
       <div class="inline" style="margin-bottom:10px"><button class="btn ghost sm" data-q="5">R$ 5</button><button class="btn ghost sm" data-q="10">R$ 10</button><button class="btn ghost sm" data-q="25">R$ 25</button><button class="btn ghost sm" data-q="50">R$ 50</button></div>
-      <div class="inline"><button class="btn sm" data-bal="add">+ Adicionar</button><button class="btn ghost sm" data-bal="set">Definir</button><button class="btn danger sm" data-bal="sub">− Remover</button><button class="btn danger sm" data-bal="zero">Zerar</button></div></div>`;
+      <div class="inline"><button class="btn sm" data-bal="add">+ Adicionar</button><button class="btn ghost sm" data-bal="set">Definir</button><button class="btn danger sm" data-bal="sub">− Remover</button><button class="btn danger sm" data-bal="zero">Zerar</button><button class="btn ghost sm" data-bal="inf">∞ Ilimitado</button></div></div>`;
   dr.classList.add('open'); $('#dbg').classList.add('open');
   $('#dClose').onclick = closeUser;
   $('#dUid').onclick = () => navigator.clipboard?.writeText(u.id).then(() => say('UID copiado.'));
@@ -480,7 +481,7 @@ function openUser(id) {
     const a = e.target.closest('[data-add]'), q = e.target.closest('[data-q]'), b = e.target.closest('[data-bal]');
     if (a) { const base = Math.max(Date.now(), Date.parse($('#dExp').value + 'T00:00:00') || 0); $('#dExp').value = inputDate(base + Number(a.dataset.add) * 864e5); $('#dPerm').checked = false; $('#dExp').disabled = false; if (!$('#dPlan').value) $('#dPlan').value = $('#dVip').checked ? 'VIP' : 'Base'; }
     if (q) $('#dVal').value = q.dataset.q;
-    if (b) await ajustarSaldo(u.id, b.dataset.bal, $('#dVal').value);
+    if (b) await (b.dataset.bal === 'inf' ? ajustarSaldo(u.id, 'set', '10000000') : ajustarSaldo(u.id, b.dataset.bal, $('#dVal').value));
   };
   $('#dSave').onclick = () => salvarPlano(u.id, false);
   $('#dRm').onclick = async () => { if (await ask('Remover o plano desta conta?')) salvarPlano(u.id, true); };
@@ -605,7 +606,7 @@ function drawOverview() {
   $('#hToday').textContent = brl(hoje.reduce((a, s) => a + s.v, 0)); $('#hTodayN').textContent = hoje.length + (hoje.length === 1 ? ' venda hoje' : ' vendas hoje');
   const mes = new Date(dia.getFullYear(), dia.getMonth(), 1).getTime(), vm = sales.filter(s => !s.ref && s.ms >= mes);
   const ativos = users.filter(u => pst(u).active), vips = ativos.filter(u => u.vip === true);
-  $('#kpis').innerHTML = kpis([['Contas', users.length, 'users', '139,92,246'], ['Planos ativos', ativos.length, 'card', '251,191,36'], ['VIPs', vips.length, 'vip', '34,211,238'], ['Saldo SMS', brlC(users.reduce((a, u) => a + u.balanceCents, 0)), 'wallet', '244,114,182', brl(users.reduce((a, u) => a + u.balanceCents, 0))], ['Faturado no mês', brlC(vm.reduce((a, s) => a + s.v, 0)), 'dollar', '61,220,151'], ['Vendas no mês', vm.length, 'receipt', '59,130,246']]);
+  $('#kpis').innerHTML = kpis([['Contas', users.length, 'users', '139,92,246'], ['Planos ativos', ativos.length, 'card', '251,191,36'], ['VIPs', vips.length, 'vip', '34,211,238'], ['Saldo dos clientes', brlC(users.filter(u => !isInf(u)).reduce((a, u) => a + u.balanceCents, 0)), 'wallet', '244,114,182', brl(users.filter(u => !isInf(u)).reduce((a, u) => a + u.balanceCents, 0))], ['Faturado no mês', brlC(vm.reduce((a, s) => a + s.v, 0)), 'dollar', '61,220,151'], ['Vendas no mês', vm.length, 'receipt', '59,130,246']]);
   const ano = sales.filter(s => s.ms >= rangeStart('year'));
   barChart($('#ovChart'), 'year', ano); donut($('#ovDonut'), ano);
   const lim = Date.now() + 7 * 864e5, soon = ativos.filter(u => !pst(u).perm && pst(u).exp <= lim).sort((a, b) => a.planExpiresAt - b.planExpiresAt);
