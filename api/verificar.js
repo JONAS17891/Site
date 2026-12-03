@@ -2,6 +2,7 @@ const { getAdmin } = require('../lib/firebase');
 const { mpFetch } = require('../lib/mp');
 const { ativar } = require('../lib/ativar');
 const { creditarRecarga } = require('../lib/sms');
+const { creditarPacote } = require('../lib/creditos');
 
 // O painel chama esta rota para perguntar ao Mercado Pago se uma fatura foi paga.
 // Não depende do webhook. Só funciona para o dono da fatura.
@@ -52,6 +53,13 @@ module.exports = async (req, res) => {
         const r = await creditarRecarga(pay, inv);
         await iref.update({ status: 'paid', paidAt: admin.firestore.FieldValue.serverTimestamp() });
         console.log('verificar recarga', pay.id, invoiceId, r);
+        return res.status(200).json({ status: 'paid' });
+      }
+      if (inv.kind === 'creditos') {
+        // pacote de requisições da API: o ID do pagamento impede somar duas vezes
+        const r = await creditarPacote(pay, inv);
+        await iref.update({ status: 'paid', paidAt: admin.firestore.FieldValue.serverTimestamp() });
+        console.log('verificar pacote', pay.id, invoiceId, r);
         return res.status(200).json({ status: 'paid' });
       }
       const r = await ativar(admin, db, invoiceId, pay);

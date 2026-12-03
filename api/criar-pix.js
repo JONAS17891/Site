@@ -1,6 +1,7 @@
 const { getAdmin } = require('../lib/firebase');
 const { getPlans } = require('../lib/planos');
 const { mpFetch } = require('../lib/mp');
+const { PACOTES } = require('../lib/creditos');
 
 const EXPIRA_MIN = Number(process.env.PIX_EXPIRA_MIN) || 120;
 
@@ -33,9 +34,18 @@ module.exports = async (req, res) => {
   // 2) o que ele escolheu (só índices; o preço é calculado aqui)
   let body = req.body;
   if (typeof body === 'string') { try { body = JSON.parse(body); } catch (e) { body = {}; } }
-  const saldo = body?.kind === 'saldo'; // recarga de saldo da seção /sms
-  let planIndex, periodIndex, tier, plan, period, amount;
-  if (saldo) {
+  const kind = body?.kind;
+  const saldo = kind === 'saldo';       // recarga de saldo da seção /sms
+  const creditos = kind === 'creditos'; // pacote de requisições da API
+  const especial = saldo || creditos;
+  let planIndex, periodIndex, tier, plan, period, amount, pk;
+  if (creditos) {
+    const pid = String(body?.pacote);
+    pk = Object.prototype.hasOwnProperty.call(PACOTES, pid) ? PACOTES[pid] : null; // o preço vem do servidor, nunca do navegador
+    if (!pk) return res.status(400).json({ error: 'Pacote inexistente' });
+    amount = pk.preco;
+    plan = { title: 'API · ' + pk.nome }; period = { label: pk.requisicoes + ' requisições' };
+  } else if (saldo) {
     amount = Math.round(Number(body?.amount) * 100) / 100;
     if (!(amount >= 1 && amount <= 1000)) return res.status(400).json({ error: 'Informe um valor entre R$ 1,00 e R$ 1.000,00' });
     plan = { title: 'Recarga de saldo' }; period = { label: 'Pix' };
@@ -56,8 +66,8 @@ module.exports = async (req, res) => {
     const now = Date.now();
     const reuse = mine.docs.find(d => {
       const x = d.data();
-      if (saldo) return x.kind === 'saldo' && x.status === 'pending' && x.qr && x.amount === amount && x.expiresAt > now + 60e3;
-      return x.kind !== 'saldo' && x.status === 'pending' && x.qr && x.planIndex === planIndex && x.periodIndex === periodIndex &&
+      if (especial) return x.kind === kind && (!creditos || x.pacote === pk.id) && x.status === 'pending' && x.qr && x.amount === amount && x.expiresAt > now + 60e3;
+      return !x.kind && x.status === 'pending' && x.qr && x.planIndex === planIndex && x.periodIndex === periodIndex &&
         x.tier === tier && x.amount === amount && x.expiresAt > now + 60e3;
     });
     if (reuse) return res.status(200).json(publico(reuse.id, reuse.data()));
@@ -65,7 +75,12 @@ module.exports = async (req, res) => {
     // 4) cria a fatura, depois o pagamento Pix no Mercado Pago
     const ref = db.collection('invoices').doc();
     const expiresAt = now + EXPIRA_MIN * 60e3;
-    const inv = saldo ? {
+    const inv = creditos ? {
+      uid: user.uid, email: user.email, kind: 'creditos', pacote: pk.id, requisicoes: pk.requisicoes, amount,
+      planTitle: plan.title, planLabel: 'API', vip: false,
+      periodLabel: period.label, status: 'pending', expiresAt,
+      createdAt: admin.firestore.FieldValue.serverTimestamp()
+    } : saldo ? {
       uid: user.uid, email: user.email, kind: 'saldo', amount,
       planTitle: 'Recarga de saldo', planLabel: 'Saldo', vip: false,
       periodLabel: 'Pix', status: 'pending', expiresAt,
@@ -86,7 +101,7 @@ module.exports = async (req, res) => {
         headers: { 'X-Idempotency-Key': ref.id },
         body: {
           transaction_amount: amount,
-          description: saldo ? 'Recarga de saldo - Sashiro SMS' : `${plan.title} - ${period.label}`,
+          description: creditos ? `API Sashiro - ${pk.requisicoes} requisições` : saldo ? 'Recarga de saldo - Sashiro SMS' : `${plan.title} - ${period.label}`,
           payment_method_id: 'pix',
           payer: { email: user.email },
           external_reference: ref.id,
