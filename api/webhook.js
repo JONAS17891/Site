@@ -1,9 +1,9 @@
-
 const crypto = require('crypto');
 const { getAdmin } = require('../lib/firebase');
 const { mpFetch } = require('../lib/mp');
 const { ativar } = require('../lib/ativar');
 const { creditarRecarga } = require('../lib/sms');
+const { creditarPacote } = require('../lib/creditos');
 
 // Confere a assinatura do Mercado Pago (guarde a chave em MP_WEBHOOK_SECRET)
 function assinaturaOk(req, dataId) {
@@ -129,6 +129,17 @@ module.exports = async (req, res) => {
         });
 
         console.log('recarga', dataId, invoiceId, r);
+
+      } else if (inv.kind === 'creditos') {
+        // Pacote de requisições da API: o ID do pagamento impede somar duas vezes.
+        const r = await creditarPacote(pay, inv);
+
+        await iref.update({
+          status: 'paid',
+          paidAt: admin.firestore.FieldValue.serverTimestamp()
+        });
+
+        console.log('pacote', dataId, invoiceId, r);
 
       } else {
         // Pagamento de plano.
