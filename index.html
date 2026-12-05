@@ -1982,6 +1982,7 @@ onAuthStateChanged(auth, u => {
 });
 redraw();
 </script>
+<!-- SUBSTITUA os dois últimos blocos do arquivo (o <style> "Números virtuais" e o <script type="module"> logo abaixo dele) por tudo isto. -->
 <style>
 /* ===== Números virtuais (#numeros) v2 ===== */
 .sv-msg{color:var(--warn);font-size:13px;margin-top:12px}.sv-msg:empty{display:none}
@@ -1993,7 +1994,7 @@ redraw();
 .sv-rec .amts{margin-top:0}
 
 /* seletor de país */
-.sv-tools{display:grid;grid-template-columns:minmax(240px,1fr) 1.4fr;gap:12px;margin-bottom:20px}
+.sv-tools{display:grid;grid-template-columns:minmax(0,520px);gap:12px;margin-bottom:20px}
 .cp{position:relative}
 .cp-btn{width:100%;display:flex;align-items:center;gap:12px;padding:11px 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg);text-align:left;font-weight:600;transition:border-color .3s,box-shadow .3s}
 .cp-btn:hover,.cp.open .cp-btn{border-color:var(--pri)}.cp.open .cp-btn{box-shadow:0 0 0 3px rgba(var(--rgb),.18)}
@@ -2040,6 +2041,36 @@ redraw();
 .cf-r{display:flex;align-items:center;gap:12px;min-width:0}.cf-c{display:flex;align-items:center;gap:7px;margin-top:3px}.cf-c .fl{width:20px;height:14px}
 .cf-l{display:flex;justify-content:space-between;padding:8px 2px;font-size:13px;color:var(--dim);border-bottom:1px dashed var(--line)}.cf-l:last-of-type{margin-bottom:14px}.cf-l b{color:var(--tx)}
 @media(max-width:700px){.sv-tools{grid-template-columns:1fr}.sv-n{margin:0 14px 12px}}
+
+/* ===== dock liquid glass (Serviços · Saldo · Histórico + busca) ===== */
+#v-numeros{padding-bottom:120px}
+.svp{display:none}.svp.on{display:block;animation:rise .6s var(--ease) both}
+.dock{--dh:64px;position:fixed;z-index:35;bottom:calc(18px + env(safe-area-inset-bottom));left:calc(272px + (100vw - 272px) / 2);height:var(--dh);display:flex;gap:12px;align-items:center;transform:translate(-50%,40px) scale(.94);opacity:0;pointer-events:none;transition:opacity .45s,transform .8s var(--ease)}
+.dock.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.lq{position:relative;border-radius:999px;background:linear-gradient(160deg,rgba(255,255,255,.2),rgba(255,255,255,.05) 55%,rgba(255,255,255,.11));-webkit-backdrop-filter:blur(18px) saturate(190%) brightness(1.1);backdrop-filter:blur(18px) saturate(190%) brightness(1.1);border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.5),inset 0 -1.5px 0 rgba(255,255,255,.08),inset 0 0 24px rgba(255,255,255,.07),0 22px 44px -14px rgba(0,0,0,.7),0 0 0 .5px rgba(0,0,0,.45)}
+.lq::before{content:'';position:absolute;inset:0;border-radius:inherit;background:radial-gradient(120% 90% at 16% -12%,rgba(255,255,255,.38),transparent 55%);opacity:.6;pointer-events:none}
+.dk-nav{display:flex;padding:6px;height:var(--dh);transition:opacity .35s,transform .7s var(--ease)}
+.dk-nav::after{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.16) 50%,transparent 62%);background-size:260% 100%;animation:dksheen 7s ease-in-out infinite;pointer-events:none}
+@keyframes dksheen{0%{background-position:130% 0}60%,100%{background-position:-130% 0}}
+.dk-thumb{position:absolute;z-index:1;top:6px;bottom:6px;left:0;width:90px;border-radius:999px;transform:translateX(6px);background:linear-gradient(180deg,rgba(167,139,250,.45),rgba(59,130,246,.26));border:1px solid rgba(255,255,255,.24);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.55),inset 0 -8px 16px rgba(139,92,246,.35),0 8px 22px -8px rgba(139,92,246,.95)}
+.dk-thumb.rdy{transition:transform .6s cubic-bezier(.34,1.4,.5,1),width .6s cubic-bezier(.34,1.4,.5,1)}
+.dk-thumb.jelly{animation:jelly .65s var(--ease)}@keyframes jelly{30%{scale:1.14 .9}65%{scale:.97 1.04}}
+.dk-b{position:relative;z-index:2;width:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:999px;color:rgba(255,255,255,.7);font-size:11.5px;font-weight:600;transition:color .3s,transform .35s var(--ease)}
+.dk-b:hover{color:#fff}.dk-b:active{transform:scale(.92)}
+.dk-b svg,.dk-rnd svg,.dk-bar>svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:fill .3s,stroke .3s,transform .5s var(--ease)}
+.dk-b.on{color:#fff}.dk-b.on svg{stroke:var(--pri2);fill:rgba(167,139,250,.3);transform:translateY(-1px) scale(1.08)}
+.dk-bdg{position:absolute;top:5px;right:20px;min-width:17px;height:17px;padding:0 4px;border-radius:99px;background:#ef4444;color:#fff;font-size:10px;font-weight:700;display:none;place-items:center;box-shadow:0 0 0 2px rgba(13,10,26,.6)}.dk-bdg.on{display:grid;animation:pop .5s var(--ease)}
+.dk-rnd{width:var(--dh);height:var(--dh);display:grid;place-items:center;color:rgba(255,255,255,.88);transition:opacity .35s,transform .7s var(--ease)}
+.dk-rnd:hover svg{transform:scale(1.12) rotate(-8deg)}.dk-rnd:active{transform:scale(.9)}
+.dk-bar{position:absolute;top:0;height:var(--dh);left:calc(100% - var(--dh) / 2);width:var(--dh);transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:0 10px 0 20px;overflow:hidden;opacity:0;pointer-events:none;color:rgba(255,255,255,.8);transition:left .7s var(--ease),width .7s var(--ease),opacity .3s}
+.dk-bar>svg{flex-shrink:0;width:21px;height:21px}
+.dock.s .dk-bar{left:50%;width:min(540px,calc(100vw - 32px));opacity:1;pointer-events:auto}
+.dock.s .dk-nav,.dock.s .dk-rnd{opacity:0;transform:scale(.86);pointer-events:none}
+.dk-bar input{flex:1;min-width:0;height:100%;margin:0;padding:0;background:none;border:0;outline:0;box-shadow:none;color:#fff;font-size:15px}
+.dk-bar input::placeholder{color:rgba(255,255,255,.55)}
+.dk-x{width:40px;height:40px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;background:rgba(255,255,255,.14);color:#fff;transition:transform .4s var(--ease),background .3s}.dk-x:hover{transform:rotate(90deg);background:rgba(255,255,255,.24)}.dk-x svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+@media(max-width:980px){.dock{left:50%}}
+@media(max-width:560px){.dock{--dh:58px;gap:8px}.dk-b{width:78px;font-size:10.5px}.dk-b svg,.dk-rnd svg{width:21px;height:21px}.dk-bdg{right:14px}}
 </style>
 
 <script type="module">
@@ -2126,7 +2157,7 @@ $('.wrap').insertAdjacentHTML('beforeend', `
             <button class="cp-btn" id="cpBtn" type="button" aria-haspopup="listbox"><span id="cpFl"></span><span class="nm ph0" id="cpNm">Carregando países…</span>${I('<path d="m6 9 6 6 6-6"/>').replace('class="ic"', 'class="ic ch"')}</button>
             <div class="cp-pop"><div class="cp-s">${I('<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>')}<input id="cpQ" placeholder="Buscar país…" autocomplete="off" aria-label="Buscar país"></div><div class="cp-l" id="cpL" role="listbox"></div></div>
           </div>
-          <div class="search" style="min-width:0"><svg class="ic"><use href="#i-srch"/></svg><input id="smsBusca" type="search" placeholder="Buscar aplicativo (WhatsApp, Telegram…)" aria-label="Buscar aplicativo" style="padding-top:11px;padding-bottom:11px"></div>
+          
         </div>
         <div id="apWrap"><div class="lbl sv-lbl">Mais usados</div><div class="ap-grid" id="smsPop"></div></div>
         <div class="lbl sv-lbl" id="allLbl">Todos os serviços</div>
@@ -2142,10 +2173,56 @@ $('.wrap').insertAdjacentHTML('beforeend', `
   </div>
 </section>`);
 
+/* ---------- dock liquid glass ---------- */
+const DK = p => `<svg viewBox="0 0 24 24">${p}</svg>`;
+document.body.insertAdjacentHTML('beforeend', `<div class="dock" id="dock">
+  <div class="lq dk-nav" id="dkNav" role="tablist" aria-label="Seções de números virtuais"><i class="dk-thumb" id="dkThumb"></i>
+    <button class="dk-b" role="tab" data-t="servicos">${DK('<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>')}<span>Serviços</span></button>
+    <button class="dk-b" role="tab" data-t="saldo">${DK('<path d="M3 7a2 2 0 0 1 2-2h14v4M3 7v11a2 2 0 0 0 2 2h16V9H5a2 2 0 0 1-2-2zM17 14h.01"/>')}<span>Saldo</span></button>
+    <button class="dk-b" role="tab" data-t="historico">${DK('<path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/>')}<span>Histórico</span><b class="dk-bdg" id="dkBdg"></b></button>
+  </div>
+  <button class="lq dk-rnd" id="dkSearch" type="button" aria-label="Procurar aplicativo">${DK('<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>')}</button>
+  <div class="lq dk-bar" id="dkBar">${DK('<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>')}<input id="smsBusca" type="search" placeholder="Buscar aplicativo (WhatsApp, Telegram…)" aria-label="Buscar aplicativo" autocomplete="off"><button class="dk-x" id="dkX" type="button" aria-label="Fechar busca">${DK('<path d="M18 6 6 18M6 6l12 12"/>')}</button></div>
+</div>`);
+
+// cada bloco vira uma "aba" (Serviços, Saldo, Histórico)
+const wrapPane = (id, el) => { const d = document.createElement('div'); d.className = 'svp'; d.id = 'sp-' + id; el.before(d); d.appendChild(el); };
+wrapPane('saldo', $('#smsRecSec')); wrapPane('servicos', $('#smsApp .psec.ov')); wrapPane('historico', $('#smsLista').closest('.psec'));
+
+let dkTab = 'servicos', dkReady = false;
+function dkMove(jelly) {
+  const b = $('#dkNav .dk-b.on'), t = $('#dkThumb'); if (!b) return;
+  t.style.width = b.offsetWidth + 'px'; t.style.transform = `translateX(${b.offsetLeft}px)`;
+  if (jelly) { t.classList.remove('jelly'); void t.offsetWidth; t.classList.add('jelly'); }
+}
+function setTab(t) {
+  dkTab = t;
+  $$('.svp').forEach(p => p.classList.toggle('on', p.id === 'sp-' + t));
+  $$('#dkNav .dk-b').forEach(b => { const on = b.dataset.t === t; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+  dkMove(dkReady);
+}
+$('#dkNav').onclick = e => { const b = e.target.closest('.dk-b'); if (!b || b.dataset.t === dkTab) return; cpClose(); setTab(b.dataset.t); };
+function dkSearch(open) {
+  $('#dock').classList.toggle('s', open);
+  if (open) { setTab('servicos'); setTimeout(() => $('#smsBusca').focus(), 350); }
+  else { $('#smsBusca').value = ''; listarServicos(); }
+}
+$('#dkSearch').onclick = () => dkSearch(true);
+$('#dkX').onclick = () => dkSearch(false);
+addEventListener('keydown', e => { if (e.key === 'Escape' && $('#dock').classList.contains('s') && !document.querySelector('.mbg')) dkSearch(false); });
+function dockShow(on) {
+  const d = $('#dock'); d.classList.toggle('show', on);
+  if (!on) { d.classList.remove('s'); return; }
+  requestAnimationFrame(() => { dkMove(false); dkReady = true; $('#dkThumb').classList.add('rdy'); });
+}
+addEventListener('resize', () => dkMove(false));
+setTab('servicos');
+
 /* ---------- rota ---------- */
 function routeN() {
   const on = location.hash.slice(1) === ID;
   link.classList.toggle('on', on);
+  dockShow(on && !!user);
   if (!on) return;
   $$('.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + ID));
   $$('.nav a[data-v],.nav a[data-n],.nav a[data-f]').forEach(a => a.classList.remove('on'));
@@ -2178,6 +2255,7 @@ $('#smsLogin').onclick = () => signInWithPopup(auth, new GoogleAuthProvider()).c
 onAuthStateChanged(auth, u => {
   user = u;
   $('#smsLock').hidden = !!u; $('#smsApp').hidden = !u;
+  dockShow(location.hash.slice(1) === ID && !!u);
   clearInterval(timer); timer = null;
   itens = []; saldoAtual = null; servicos = []; paises = []; pais = null; paisesOk = false;
   if (!u) return;
@@ -2206,6 +2284,7 @@ const resta = ms => { const s = Math.max(0, Math.ceil((ms - Date.now()) / 1000))
 function desenhar() {
   $('#smsSaldo').textContent = saldoAtual != null ? R(saldoAtual) : 'R$ 0,00';
   $('#smsWait').textContent = itens.filter(i => i.status === 'waiting').length;
+  { const w = itens.filter(i => i.status === 'waiting').length, bd = $('#dkBdg'); bd.textContent = w; bd.classList.toggle('on', w > 0); }
   $('#smsOk').textContent = itens.filter(i => i.status === 'received').length;
   $('#smsCnt').textContent = itens.length;
   const el = $('#smsLista');
@@ -2335,12 +2414,12 @@ function confirmar(s) {
     <div class="dt mft">${SHIELD} Se o SMS não chegar, o valor volta para o seu saldo</div>`);
   const go = b.querySelector('#cfGo');
   go.onclick = async () => {
-    if (falta) { closeM(); const sec = $('#smsRecSec'); sec.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(() => $('#smsValor').focus(), 500); return; }
+    if (falta) { closeM(); setTab('saldo'); setTimeout(() => $('#smsValor').focus(), 450); return; }
     const old = go.innerHTML; go.disabled = true; go.classList.add('busy'); go.innerHTML = '<i class="spin"></i>Comprando…';
     try {
       const d = (await api('POST', '/api/sms/comprar', { country: pais.id, service: s.code, precoEsperado: s.priceCents })).data;
       itens.unshift(d); desenhar(); atualizar(); closeM();
-      $('#smsLista').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setTab('historico'); scrollTo({ top: 0, behavior: 'smooth' });
     } catch (err) {
       const m = $('#cfErr'); if (m) { m.textContent = err.message; m.classList.add('bad'); }
       go.disabled = false; go.classList.remove('busy'); go.innerHTML = old;
@@ -2425,12 +2504,10 @@ function sucesso(v) {
     <div class="okchips"><span>Recarga</span><span>${R(v)}</span><span>Saldo: ${R(saldoAtual || 0)}</span></div>
     <button class="btn mgo" id="pxDone2" type="button">Comprar números</button></div>`);
   mdl.querySelector('.mdl').classList.add('okm');
-  $('#pxDone2').onclick = () => { closeM(); $('#cp').scrollIntoView({ behavior: 'smooth', block: 'center' }); };
+  $('#pxDone2').onclick = () => { closeM(); setTab('servicos'); };
 }
 
 routeN();
 </script>
-
-
 </body>
 </html>
