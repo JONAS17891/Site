@@ -4,10 +4,25 @@ const { mpFetch } = require('../lib/mp');
 const { PACOTES } = require('../lib/creditos');
 
 const EXPIRA_MIN = Number(process.env.PIX_EXPIRA_MIN) || 120;
+// aparece na fatura do cartão (máx. 22 caracteres)
+const DESCRITOR = (process.env.MP_STATEMENT_DESCRIPTOR || 'SASHIRO').slice(0, 22);
 
 // data no formato que o Mercado Pago aceita (fuso -03:00)
 function mpDate(ms) {
   return new Date(ms - 3 * 3600e3).toISOString().replace('Z', '-03:00');
+}
+
+// separa o nome do Google em nome / sobrenome (vazio se não houver)
+function splitName(full) {
+  const parts = String(full || '').trim().split(/\s+/).filter(Boolean);
+  if (!parts.length) return { first_name: '', last_name: '' };
+  return { first_name: parts[0], last_name: parts.slice(1).join(' ') };
+}
+
+// IP real do comprador (ajuda o antifraude)
+function clientIp(req) {
+  const xf = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
+  return xf || req.socket?.remoteAddress || '';
 }
 
 const publico = (id, inv) => ({
@@ -93,6 +108,16 @@ module.exports = async (req, res) => {
     };
     await ref.set(inv);
 
+    // dados do item e do comprador para o antifraude / qualidade da integração
+    const descricao = creditos ? `API Sashiro - ${pk.requisicoes} requisições` : saldo ? 'Recarga de saldo - Sashiro SMS' : `${plan.title} - ${period.label}`;
+    const itemId = creditos ? `api-${pk.id}` : saldo ? 'recarga-saldo' : `plano-${planIndex}-${periodIndex}-${tier}`;
+    const itemTitle = creditos ? plan.title : saldo ? 'Recarga de saldo' : plan.title;
+    const { first_name, last_name } = splitName(user.name);
+    const payer = { email: user.email };
+    if (first_name) payer.first_name = first_name;
+    if (last_name) payer.last_name = last_name;
+    const ip = clientIp(req);
+
     let pay;
     try {
       const base = process.env.PUBLIC_URL || `https://${req.headers.host}`;
@@ -101,9 +126,25 @@ module.exports = async (req, res) => {
         headers: { 'X-Idempotency-Key': ref.id },
         body: {
           transaction_amount: amount,
-          description: creditos ? `API Sashiro - ${pk.requisicoes} requisições` : saldo ? 'Recarga de saldo - Sashiro SMS' : `${plan.title} - ${period.label}`,
+          description: descricao,
           payment_method_id: 'pix',
-          payer: { email: user.email },
+          statement_descriptor: DESCRITOR,
+          payer,
+          additional_info: {
+            items: [{
+              id: itemId,
+              title: itemTitle,
+              description: descricao,
+              category_id: 'services',
+              quantity: 1,
+              unit_price: amount
+            }],
+            payer: {
+              ...(first_name ? { first_name } : {}),
+              ...(last_name ? { last_name } : {})
+            },
+            ...(ip ? { ip_address: ip } : {})
+          },
           external_reference: ref.id,
           notification_url: `${base.replace(/\/$/, '')}/api/webhook`,
           date_of_expiration: mpDate(expiresAt)
