@@ -2,6 +2,7 @@ const { getAdmin } = require('../lib/firebase');
 const { getPlans } = require('../lib/planos');
 const { mpFetch } = require('../lib/mp');
 const { PACOTES } = require('../lib/creditos');
+const { calcularPersonalizado } = require('../lib/preco-personalizado');
 
 const EXPIRA_MIN = Number(process.env.PIX_EXPIRA_MIN) || 120;
 // aparece na fatura do cartão (máx. 22 caracteres)
@@ -53,7 +54,8 @@ module.exports = async (req, res) => {
   const saldo = kind === 'saldo';       // recarga de saldo da seção /sms
   const creditos = kind === 'creditos'; // pacote de requisições da API
   const especial = saldo || creditos;
-  let planIndex, periodIndex, tier, plan, period, amount, pk;
+  const custom = !especial && body?.custom === true; // plano com dias personalizados
+  let planIndex, periodIndex, tier, plan, period, amount, pk, customDias;
   if (creditos) {
     const pid = String(body?.pacote);
     pk = Object.prototype.hasOwnProperty.call(PACOTES, pid) ? PACOTES[pid] : null; // o preço vem do servidor, nunca do navegador
@@ -64,6 +66,22 @@ module.exports = async (req, res) => {
     amount = Math.round(Number(body?.amount) * 100) / 100;
     if (!(amount >= 1 && amount <= 1000)) return res.status(400).json({ error: 'Informe um valor entre R$ 1,00 e R$ 1.000,00' });
     plan = { title: 'Recarga de saldo' }; period = { label: 'Pix' };
+  } else if (custom) {
+    // dias personalizados: valor E dias são calculados e validados aqui (o navegador só manda "quantos dias")
+    planIndex = Number(body?.planIndex); tier = body?.tier;
+    periodIndex = -1; // não existe período fixo
+    if (!Number.isInteger(planIndex) || !['p99', 'p100'].includes(tier)) return res.status(400).json({ error: 'Pedido inválido' });
+
+    const plans = await getPlans(db);
+    plan = plans[planIndex];
+    if (!plan || !Array.isArray(plan.periods)) return res.status(400).json({ error: 'Plano inexistente' });
+    let r;
+    try { r = calcularPersonalizado(plan, tier, body?.days); }
+    catch (e) { return res.status(400).json({ error: e.message }); }
+    customDias = r.dias;
+    amount = Math.round(r.valor * 100) / 100;
+    period = { label: r.label, days: r.dias };
+    if (!(amount > 0)) return res.status(400).json({ error: 'Plano ou período inexistente' });
   } else {
     planIndex = Number(body?.planIndex); periodIndex = Number(body?.periodIndex); tier = body?.tier;
     if (!Number.isInteger(planIndex) || !Number.isInteger(periodIndex) || !['p99', 'p100'].includes(tier))
@@ -83,7 +101,7 @@ module.exports = async (req, res) => {
       const x = d.data();
       if (especial) return x.kind === kind && (!creditos || x.pacote === pk.id) && x.status === 'pending' && x.qr && x.amount === amount && x.expiresAt > now + 60e3;
       return !x.kind && x.status === 'pending' && x.qr && x.planIndex === planIndex && x.periodIndex === periodIndex &&
-        x.tier === tier && x.amount === amount && x.expiresAt > now + 60e3;
+        x.tier === tier && x.amount === amount && !!x.custom === custom && (!custom || x.days === customDias) && x.expiresAt > now + 60e3;
     });
     if (reuse) return res.status(200).json(publico(reuse.id, reuse.data()));
 
@@ -104,13 +122,14 @@ module.exports = async (req, res) => {
       uid: user.uid, email: user.email, planIndex, periodIndex, tier, amount,
       planTitle: plan.title, planLabel: plan.badge || plan.title, vip: plan.vip === true,
       periodLabel: period.label, days: period.days, status: 'pending', expiresAt,
+      ...(custom ? { custom: true } : {}),
       createdAt: admin.firestore.FieldValue.serverTimestamp()
     };
     await ref.set(inv);
 
     // dados do item e do comprador para o antifraude / qualidade da integração
     const descricao = creditos ? `API Sashiro - ${pk.requisicoes} requisições` : saldo ? 'Recarga de saldo - Sashiro SMS' : `${plan.title} - ${period.label}`;
-    const itemId = creditos ? `api-${pk.id}` : saldo ? 'recarga-saldo' : `plano-${planIndex}-${periodIndex}-${tier}`;
+    const itemId = creditos ? `api-${pk.id}` : saldo ? 'recarga-saldo' : custom ? `plano-${planIndex}-d${customDias}-${tier}` : `plano-${planIndex}-${periodIndex}-${tier}`;
     const itemTitle = creditos ? plan.title : saldo ? 'Recarga de saldo' : plan.title;
     const { first_name, last_name } = splitName(user.name);
     const payer = { email: user.email };
