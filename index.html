@@ -2042,26 +2042,32 @@ redraw();
 .cf-l{display:flex;justify-content:space-between;padding:8px 2px;font-size:13px;color:var(--dim);border-bottom:1px dashed var(--line)}.cf-l:last-of-type{margin-bottom:14px}.cf-l b{color:var(--tx)}
 @media(max-width:700px){.sv-tools{grid-template-columns:1fr}.sv-n{margin:0 14px 12px}}
 
-/* ===== dock liquid glass (Serviços · Saldo · Histórico + busca) ===== */
-#v-numeros{padding-bottom:120px}
+/* ===== dock liquid glass ===== */
+@property --lx{syntax:'<length>';inherits:true;initial-value:0px}
+#v-numeros{padding-bottom:120px}#v-numeros>.lead{display:none}
 .svp{display:none}.svp.on{display:block;animation:rise .6s var(--ease) both}
-.dock{--dh:64px;position:fixed;z-index:35;bottom:calc(18px + env(safe-area-inset-bottom));left:calc(272px + (100vw - 272px) / 2);height:var(--dh);display:flex;gap:12px;align-items:center;transform:translate(-50%,40px) scale(.94);opacity:0;pointer-events:none;transition:opacity .45s,transform .8s var(--ease)}
+.dock{--dh:64px;--bw:92px;--s:1.1;position:fixed;z-index:35;bottom:calc(20px + env(safe-area-inset-bottom));left:calc(272px + (100vw - 272px) / 2);height:var(--dh);display:flex;gap:12px;align-items:center;transform:translate(-50%,40px) scale(.94);opacity:0;pointer-events:none;transition:opacity .45s,transform .8s var(--ease)}
 .dock.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 .lq{position:relative;border-radius:999px;background:linear-gradient(160deg,rgba(255,255,255,.2),rgba(255,255,255,.05) 55%,rgba(255,255,255,.11));-webkit-backdrop-filter:blur(18px) saturate(190%) brightness(1.1);backdrop-filter:blur(18px) saturate(190%) brightness(1.1);border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.5),inset 0 -1.5px 0 rgba(255,255,255,.08),inset 0 0 24px rgba(255,255,255,.07),0 22px 44px -14px rgba(0,0,0,.7),0 0 0 .5px rgba(0,0,0,.45)}
-.lq::before{content:'';position:absolute;inset:0;border-radius:inherit;background:radial-gradient(120% 90% at 16% -12%,rgba(255,255,255,.38),transparent 55%);opacity:.6;pointer-events:none}
-.dk-nav{display:flex;padding:6px;height:var(--dh);transition:opacity .35s,transform .7s var(--ease)}
-.dk-nav::after{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.16) 50%,transparent 62%);background-size:260% 100%;animation:dksheen 7s ease-in-out infinite;pointer-events:none}
-@keyframes dksheen{0%{background-position:130% 0}60%,100%{background-position:-130% 0}}
-.dk-thumb{position:absolute;z-index:1;top:6px;bottom:6px;left:0;width:90px;border-radius:999px;transform:translateX(6px);background:linear-gradient(180deg,rgba(167,139,250,.45),rgba(59,130,246,.26));border:1px solid rgba(255,255,255,.24);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.55),inset 0 -8px 16px rgba(139,92,246,.35),0 8px 22px -8px rgba(139,92,246,.95)}
-.dk-thumb.rdy{transition:transform .6s cubic-bezier(.34,1.4,.5,1),width .6s cubic-bezier(.34,1.4,.5,1)}
-.dk-thumb.jelly{animation:jelly .65s var(--ease)}@keyframes jelly{30%{scale:1.14 .9}65%{scale:.97 1.04}}
-.dk-b{position:relative;z-index:2;width:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:999px;color:rgba(255,255,255,.7);font-size:11.5px;font-weight:600;transition:color .3s,transform .35s var(--ease)}
-.dk-b:hover{color:#fff}.dk-b:active{transform:scale(.92)}
-.dk-b svg,.dk-rnd svg,.dk-bar>svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:fill .3s,stroke .3s,transform .5s var(--ease)}
-.dk-b.on{color:#fff}.dk-b.on svg{stroke:var(--pri2);fill:rgba(167,139,250,.3);transform:translateY(-1px) scale(1.08)}
-.dk-bdg{position:absolute;top:5px;right:20px;min-width:17px;height:17px;padding:0 4px;border-radius:99px;background:#ef4444;color:#fff;font-size:10px;font-weight:700;display:none;place-items:center;box-shadow:0 0 0 2px rgba(13,10,26,.6)}.dk-bdg.on{display:grid;animation:pop .5s var(--ease)}
+.lq::before{content:'';position:absolute;inset:0;border-radius:inherit;background:radial-gradient(120% 90% at 16% -12%,rgba(255,255,255,.34),transparent 55%);opacity:.6;pointer-events:none}
+.dk-nav{width:calc(var(--bw) * 3 + 12px);height:var(--dh);touch-action:pan-y;-webkit-user-select:none;user-select:none;transition:opacity .35s,transform .7s var(--ease)}
+.dk-nav.rdy{transition:--lx .6s cubic-bezier(.34,1.4,.5,1),opacity .35s,transform .7s var(--ease)}
+.dk-nav.rdy.drag{transition:opacity .35s,transform .7s var(--ease)}
+.dk-row{position:absolute;left:0;top:0;width:100%;height:var(--dh);display:flex;padding:6px}
+#dkBase{-webkit-mask-image:linear-gradient(90deg,#000 var(--lx),transparent var(--lx),transparent calc(var(--lx) + var(--bw) + 10px),#000 calc(var(--lx) + var(--bw) + 10px));mask-image:linear-gradient(90deg,#000 var(--lx),transparent var(--lx),transparent calc(var(--lx) + var(--bw) + 10px),#000 calc(var(--lx) + var(--bw) + 10px))}
+.dk-b{position:relative;width:var(--bw);height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:999px;color:rgba(255,255,255,.72);font-size:11.5px;font-weight:600;transition:color .3s}
+.dk-b:hover{color:#fff}
+.dk-b svg,.dk-rnd svg,.dk-bar>svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.dk-lens{position:absolute;z-index:3;top:-6px;bottom:-6px;left:0;width:calc(var(--bw) + 10px);border-radius:999px;overflow:hidden;pointer-events:none;transform:translateX(var(--lx));
+ background:linear-gradient(180deg,rgba(255,255,255,.24),rgba(255,255,255,.07) 55%,rgba(255,255,255,.15));border:1px solid rgba(255,255,255,.36);
+ box-shadow:inset 0 1.5px 0 rgba(255,255,255,.75),inset 0 -1.5px 1px rgba(255,255,255,.24),inset 0 0 16px rgba(255,255,255,.12),0 10px 22px -10px rgba(0,0,0,.65);transition:scale .4s var(--ease)}
+.dk-lrow{width:calc(var(--bw) * 3 + 12px);transform-origin:0 0;transform:translate(calc((var(--bw) + 10px) / 2 - var(--s) * (var(--lx) + (var(--bw) + 10px) / 2)),calc(var(--dh) / 2 + 6px - var(--s) * var(--dh) / 2)) scale(var(--s))}
+.dk-lrow .dk-b{color:#fff}.dk-lrow .dk-b span{color:#dcd2ff}.dk-lrow .dk-b svg{stroke:#c4b5fd;fill:rgba(167,139,250,.3)}
+.dk-nav.press .dk-lens{scale:1.12}
+.dk-lens.jelly{animation:jelly .65s var(--ease)}@keyframes jelly{30%{scale:1.14 .9}65%{scale:.97 1.04}}
+.dk-bdg{position:absolute;top:5px;right:20px;min-width:17px;height:17px;padding:0 4px;border-radius:99px;background:#ef4444;color:#fff;font-size:10px;font-weight:700;display:none;place-items:center;box-shadow:0 0 0 2px rgba(13,10,26,.6)}.dk-bdg.on{display:grid}
 .dk-rnd{width:var(--dh);height:var(--dh);display:grid;place-items:center;color:rgba(255,255,255,.88);transition:opacity .35s,transform .7s var(--ease)}
-.dk-rnd:hover svg{transform:scale(1.12) rotate(-8deg)}.dk-rnd:active{transform:scale(.9)}
+.dk-rnd svg{transition:transform .5s var(--ease)}.dk-rnd:hover svg{transform:scale(1.12) rotate(-8deg)}.dk-rnd:active{transform:scale(.9)}
 .dk-bar{position:absolute;top:0;height:var(--dh);left:calc(100% - var(--dh) / 2);width:var(--dh);transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:0 10px 0 20px;overflow:hidden;opacity:0;pointer-events:none;color:rgba(255,255,255,.8);transition:left .7s var(--ease),width .7s var(--ease),opacity .3s}
 .dk-bar>svg{flex-shrink:0;width:21px;height:21px}
 .dock.s .dk-bar{left:50%;width:min(540px,calc(100vw - 32px));opacity:1;pointer-events:auto}
@@ -2070,7 +2076,7 @@ redraw();
 .dk-bar input::placeholder{color:rgba(255,255,255,.55)}
 .dk-x{width:40px;height:40px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;background:rgba(255,255,255,.14);color:#fff;transition:transform .4s var(--ease),background .3s}.dk-x:hover{transform:rotate(90deg);background:rgba(255,255,255,.24)}.dk-x svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 @media(max-width:980px){.dock{left:50%}}
-@media(max-width:560px){.dock{--dh:58px;gap:8px}.dk-b{width:78px;font-size:10.5px}.dk-b svg,.dk-rnd svg{width:21px;height:21px}.dk-bdg{right:14px}}
+@media(max-width:560px){.dock{--dh:58px;--bw:78px;gap:8px}.dk-b{font-size:10.5px}.dk-b svg,.dk-rnd svg{width:21px;height:21px}.dk-bdg{right:14px}}
 </style>
 
 <script type="module">
@@ -2175,33 +2181,73 @@ $('.wrap').insertAdjacentHTML('beforeend', `
 
 /* ---------- dock liquid glass ---------- */
 const DK = p => `<svg viewBox="0 0 24 24">${p}</svg>`;
+const TABS = [
+  ['servicos', 'Serviços', '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>'],
+  ['saldo', 'Saldo', '<path d="M3 7a2 2 0 0 1 2-2h14v4M3 7v11a2 2 0 0 0 2 2h16V9H5a2 2 0 0 1-2-2zM17 14h.01"/>'],
+  ['historico', 'Histórico', '<path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/>']
+];
+const tabBtn = (t, lens) => `<button class="dk-b" type="button" ${lens ? 'tabindex="-1"' : `role="tab" data-t="${t[0]}"`}>${DK(t[2])}<span>${t[1]}</span>${t[0] === 'historico' ? '<b class="dk-bdg"></b>' : ''}</button>`;
+const SRCH = '<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>';
 document.body.insertAdjacentHTML('beforeend', `<div class="dock" id="dock">
-  <div class="lq dk-nav" id="dkNav" role="tablist" aria-label="Seções de números virtuais"><i class="dk-thumb" id="dkThumb"></i>
-    <button class="dk-b" role="tab" data-t="servicos">${DK('<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>')}<span>Serviços</span></button>
-    <button class="dk-b" role="tab" data-t="saldo">${DK('<path d="M3 7a2 2 0 0 1 2-2h14v4M3 7v11a2 2 0 0 0 2 2h16V9H5a2 2 0 0 1-2-2zM17 14h.01"/>')}<span>Saldo</span></button>
-    <button class="dk-b" role="tab" data-t="historico">${DK('<path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/>')}<span>Histórico</span><b class="dk-bdg" id="dkBdg"></b></button>
+  <div class="lq dk-nav" id="dkNav" role="tablist" aria-label="Seções de números virtuais">
+    <div class="dk-row" id="dkBase">${TABS.map(t => tabBtn(t, false)).join('')}</div>
+    <div class="dk-lens" id="dkLens"><div class="dk-row dk-lrow" aria-hidden="true">${TABS.map(t => tabBtn(t, true)).join('')}</div></div>
   </div>
-  <button class="lq dk-rnd" id="dkSearch" type="button" aria-label="Procurar aplicativo">${DK('<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>')}</button>
-  <div class="lq dk-bar" id="dkBar">${DK('<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>')}<input id="smsBusca" type="search" placeholder="Buscar aplicativo (WhatsApp, Telegram…)" aria-label="Buscar aplicativo" autocomplete="off"><button class="dk-x" id="dkX" type="button" aria-label="Fechar busca">${DK('<path d="M18 6 6 18M6 6l12 12"/>')}</button></div>
+  <button class="lq dk-rnd" id="dkSearch" type="button" aria-label="Procurar aplicativo">${DK(SRCH)}</button>
+  <div class="lq dk-bar" id="dkBar">${DK(SRCH)}<input id="smsBusca" type="search" placeholder="Buscar aplicativo (WhatsApp, Telegram…)" aria-label="Buscar aplicativo" autocomplete="off"><button class="dk-x" id="dkX" type="button" aria-label="Fechar busca">${DK('<path d="M18 6 6 18M6 6l12 12"/>')}</button></div>
 </div>`);
 
-// cada bloco vira uma "aba" (Serviços, Saldo, Histórico)
+// cada bloco vira uma aba, e cada aba mostra só o que é dela
 const wrapPane = (id, el) => { const d = document.createElement('div'); d.className = 'svp'; d.id = 'sp-' + id; el.before(d); d.appendChild(el); };
 wrapPane('saldo', $('#smsRecSec')); wrapPane('servicos', $('#smsApp .psec.ov')); wrapPane('historico', $('#smsLista').closest('.psec'));
+{
+  const cSaldo = $('#smsSaldo').closest('.card'), cWait = $('#smsWait').closest('.card'), cOk = $('#smsOk').closest('.card');
+  cSaldo.style.marginBottom = '16px'; $('#sp-saldo').prepend(cSaldo);
+  const gh = document.createElement('div'); gh.className = 'grid g3'; gh.style.marginBottom = '16px'; gh.append(cWait, cOk); $('#sp-historico').prepend(gh);
+  $('#smsApp > .grid.g3').remove();
+}
 
-let dkTab = 'servicos', dkReady = false;
+let dkTab = 'servicos', dkReady = false, dg = null, dragMoved = false;
+const nav = $('#dkNav'), lens = $('#dkLens');
 function dkMove(jelly) {
-  const b = $('#dkNav .dk-b.on'), t = $('#dkThumb'); if (!b) return;
-  t.style.width = b.offsetWidth + 'px'; t.style.transform = `translateX(${b.offsetLeft}px)`;
-  if (jelly) { t.classList.remove('jelly'); void t.offsetWidth; t.classList.add('jelly'); }
+  const b = $(`#dkBase .dk-b[data-t="${dkTab}"]`); if (!b) return;
+  nav.style.setProperty('--lx', (b.offsetLeft - 5) + 'px');
+  if (jelly) { lens.classList.remove('jelly'); void lens.offsetWidth; lens.classList.add('jelly'); }
 }
 function setTab(t) {
   dkTab = t;
   $$('.svp').forEach(p => p.classList.toggle('on', p.id === 'sp-' + t));
-  $$('#dkNav .dk-b').forEach(b => { const on = b.dataset.t === t; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+  $$('#dkBase .dk-b').forEach(b => b.setAttribute('aria-selected', b.dataset.t === t));
   dkMove(dkReady);
 }
-$('#dkNav').onclick = e => { const b = e.target.closest('.dk-b'); if (!b || b.dataset.t === dkTab) return; cpClose(); setTab(b.dataset.t); };
+const pick = t => { if (t === dkTab) return; cpClose(); setTab(t); };
+nav.addEventListener('click', e => { if (dragMoved) return; const b = e.target.closest('#dkBase .dk-b'); if (b) pick(b.dataset.t); });
+
+// arrastar a lente de vidro entre as abas (como no iOS)
+nav.addEventListener('pointerdown', e => {
+  if (e.button > 0) return;
+  dragMoved = false; nav.classList.add('press');
+  dg = { id: e.pointerId, x0: e.clientX, lx0: parseFloat(nav.style.getPropertyValue('--lx')) || 0, on: false, lx: 0 };
+});
+nav.addEventListener('pointermove', e => {
+  if (!dg || e.pointerId !== dg.id) return;
+  if (!dg.on) { if (Math.abs(e.clientX - dg.x0) < 5) return; dg.on = true; dragMoved = true; nav.setPointerCapture(e.pointerId); nav.classList.add('drag'); }
+  const bs = $$('#dkBase .dk-b'), lo = bs[0].offsetLeft - 5, hi = bs[bs.length - 1].offsetLeft - 5;
+  dg.lx = Math.min(hi, Math.max(lo, dg.lx0 + e.clientX - dg.x0));
+  nav.style.setProperty('--lx', dg.lx + 'px');
+});
+const dkEnd = e => {
+  if (!dg || e.pointerId !== dg.id) return;
+  const d = dg; dg = null; nav.classList.remove('press', 'drag');
+  if (d.on) {
+    const bs = $$('#dkBase .dk-b'); let best = bs[0];
+    bs.forEach(b => { if (Math.abs(b.offsetLeft - 5 - d.lx) < Math.abs(best.offsetLeft - 5 - d.lx)) best = b; });
+    if (best.dataset.t === dkTab) dkMove(true); else pick(best.dataset.t);
+  }
+  setTimeout(() => { dragMoved = false; }, 0);
+};
+nav.addEventListener('pointerup', dkEnd); nav.addEventListener('pointercancel', dkEnd);
+
 function dkSearch(open) {
   $('#dock').classList.toggle('s', open);
   if (open) { setTab('servicos'); setTimeout(() => $('#smsBusca').focus(), 350); }
@@ -2213,7 +2259,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && $('#dock').classLis
 function dockShow(on) {
   const d = $('#dock'); d.classList.toggle('show', on);
   if (!on) { d.classList.remove('s'); return; }
-  requestAnimationFrame(() => { dkMove(false); dkReady = true; $('#dkThumb').classList.add('rdy'); });
+  requestAnimationFrame(() => { dkMove(false); dkReady = true; nav.classList.add('rdy'); });
 }
 addEventListener('resize', () => dkMove(false));
 setTab('servicos');
@@ -2284,7 +2330,7 @@ const resta = ms => { const s = Math.max(0, Math.ceil((ms - Date.now()) / 1000))
 function desenhar() {
   $('#smsSaldo').textContent = saldoAtual != null ? R(saldoAtual) : 'R$ 0,00';
   $('#smsWait').textContent = itens.filter(i => i.status === 'waiting').length;
-  { const w = itens.filter(i => i.status === 'waiting').length, bd = $('#dkBdg'); bd.textContent = w; bd.classList.toggle('on', w > 0); }
+  { const w = itens.filter(i => i.status === 'waiting').length; $$('.dk-bdg').forEach(bd => { bd.textContent = w; bd.classList.toggle('on', w > 0); }); }
   $('#smsOk').textContent = itens.filter(i => i.status === 'received').length;
   $('#smsCnt').textContent = itens.length;
   const el = $('#smsLista');
