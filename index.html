@@ -1981,7 +1981,6 @@ onAuthStateChanged(auth, u => {
   }, e => console.warn(e));
 });
 redraw();
-</script>
 <!-- SUBSTITUA os dois últimos blocos do arquivo (o <style> "Números virtuais" e o <script type="module"> logo abaixo dele) por tudo isto. -->
 <style>
 /* ===== Números virtuais (#numeros) v2 ===== */
@@ -2043,38 +2042,28 @@ redraw();
 @media(max-width:700px){.sv-tools{grid-template-columns:1fr}.sv-n{margin:0 14px 12px}}
 
 /* ===== dock liquid glass ===== */
-@property --lx{syntax:'<length>';inherits:true;initial-value:0px}
 #v-numeros{padding-bottom:120px}#v-numeros>.lead{display:none}
-.svp{display:none}.svp.on{display:block;animation:rise .6s var(--ease) both}
-.dock{--dh:64px;--bw:92px;--s:1.1;position:fixed;z-index:35;bottom:calc(20px + env(safe-area-inset-bottom));left:calc(272px + (100vw - 272px) / 2);height:var(--dh);display:flex;gap:12px;align-items:center;transform:translate(-50%,40px) scale(.94);opacity:0;pointer-events:none;transition:opacity .45s,transform .8s var(--ease)}
+.svp{display:none}.svp.on{display:block;animation:rise .45s var(--ease) both}
+.dock{--dh:64px;--bw:92px;position:fixed;z-index:35;bottom:calc(20px + env(safe-area-inset-bottom));left:calc(272px + (100vw - 272px) / 2);height:var(--dh);display:flex;gap:12px;align-items:center;transform:translate(-50%,40px) scale(.94);opacity:0;pointer-events:none;transition:opacity .35s,transform .6s var(--ease)}
 .dock.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
-.lq{position:relative;border-radius:999px;background:linear-gradient(160deg,rgba(255,255,255,.2),rgba(255,255,255,.05) 55%,rgba(255,255,255,.11));-webkit-backdrop-filter:blur(18px) saturate(190%) brightness(1.1);backdrop-filter:blur(18px) saturate(190%) brightness(1.1);border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.5),inset 0 -1.5px 0 rgba(255,255,255,.08),inset 0 0 24px rgba(255,255,255,.07),0 22px 44px -14px rgba(0,0,0,.7),0 0 0 .5px rgba(0,0,0,.45)}
-.lq::before{content:'';position:absolute;inset:0;border-radius:inherit;background:radial-gradient(120% 90% at 16% -12%,rgba(255,255,255,.34),transparent 55%);opacity:.6;pointer-events:none}
-.dk-nav{width:calc(var(--bw) * 3 + 12px);height:var(--dh);touch-action:pan-y;-webkit-user-select:none;user-select:none;transition:opacity .35s,transform .7s var(--ease)}
-.dk-nav.rdy{transition:--lx .6s cubic-bezier(.34,1.4,.5,1),opacity .35s,transform .7s var(--ease)}
-.dk-nav.rdy.drag{transition:opacity .35s,transform .7s var(--ease)}
-.dk-row{position:absolute;left:0;top:0;width:100%;height:var(--dh);display:flex;padding:6px}
-#dkBase{-webkit-mask-image:linear-gradient(90deg,#000 var(--lx),transparent var(--lx),transparent calc(var(--lx) + var(--bw) + 10px),#000 calc(var(--lx) + var(--bw) + 10px));mask-image:linear-gradient(90deg,#000 var(--lx),transparent var(--lx),transparent calc(var(--lx) + var(--bw) + 10px),#000 calc(var(--lx) + var(--bw) + 10px))}
-.dk-b{position:relative;width:var(--bw);height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:999px;color:rgba(255,255,255,.72);font-size:11.5px;font-weight:600;transition:color .3s}
-.dk-b:hover{color:#fff}
-.dk-b svg,.dk-rnd svg,.dk-bar>svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.dk-lens{position:absolute;z-index:3;top:-6px;bottom:-6px;left:0;width:calc(var(--bw) + 10px);border-radius:999px;overflow:hidden;pointer-events:none;transform:translateX(var(--lx));
- background:linear-gradient(180deg,rgba(255,255,255,.24),rgba(255,255,255,.07) 55%,rgba(255,255,255,.15));border:1px solid rgba(255,255,255,.36);
- box-shadow:inset 0 1.5px 0 rgba(255,255,255,.75),inset 0 -1.5px 1px rgba(255,255,255,.24),inset 0 0 16px rgba(255,255,255,.12),0 10px 22px -10px rgba(0,0,0,.65);transition:scale .4s var(--ease)}
-.dk-lrow{width:calc(var(--bw) * 3 + 12px);transform-origin:0 0;transform:translate(calc((var(--bw) + 10px) / 2 - var(--s) * (var(--lx) + (var(--bw) + 10px) / 2)),calc(var(--dh) / 2 + 6px - var(--s) * var(--dh) / 2)) scale(var(--s))}
-.dk-lrow .dk-b{color:#fff}.dk-lrow .dk-b span{color:#dcd2ff}.dk-lrow .dk-b svg{stroke:#c4b5fd;fill:rgba(167,139,250,.3)}
-.dk-nav.press .dk-lens{scale:1.12}
-.dk-lens.jelly{animation:jelly .65s var(--ease)}@keyframes jelly{30%{scale:1.14 .9}65%{scale:.97 1.04}}
+.lq{position:relative;border-radius:999px;background:linear-gradient(160deg,rgba(255,255,255,.18),rgba(255,255,255,.05) 55%,rgba(255,255,255,.1));-webkit-backdrop-filter:blur(18px) saturate(180%) brightness(1.08);backdrop-filter:blur(18px) saturate(180%) brightness(1.08);border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.5),inset 0 -1.5px 0 rgba(255,255,255,.08),0 20px 40px -16px rgba(0,0,0,.7),0 0 0 .5px rgba(0,0,0,.45)}
+.lq::before{content:'';position:absolute;inset:0;border-radius:inherit;background:radial-gradient(120% 90% at 16% -12%,rgba(255,255,255,.3),transparent 55%);opacity:.6;pointer-events:none}
+.dk-nav{--i:0;display:flex;padding:6px;width:calc(var(--bw) * 3 + 12px);height:var(--dh);transition:opacity .3s,transform .5s var(--ease)}
+.dk-pill{position:absolute;z-index:1;top:6px;bottom:6px;left:6px;width:var(--bw);border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.09));border:1px solid rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 6px 14px -8px rgba(0,0,0,.6);transform:translateX(calc(var(--i) * var(--bw)));transition:transform .35s cubic-bezier(.3,1.2,.5,1)}
+.dk-b{position:relative;z-index:2;width:var(--bw);height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:999px;color:rgba(255,255,255,.55);font-size:11.5px;font-weight:600;transition:color .25s,transform .2s}
+.dk-b:hover{color:rgba(255,255,255,.85)}.dk-b:active{transform:scale(.94)}.dk-b.on{color:#fff}
+.dk-b svg,.dk-rnd svg,.dk-bar>svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:fill .25s}
+.dk-b.on svg{fill:rgba(255,255,255,.22)}
 .dk-bdg{position:absolute;top:5px;right:20px;min-width:17px;height:17px;padding:0 4px;border-radius:99px;background:#ef4444;color:#fff;font-size:10px;font-weight:700;display:none;place-items:center;box-shadow:0 0 0 2px rgba(13,10,26,.6)}.dk-bdg.on{display:grid}
-.dk-rnd{width:var(--dh);height:var(--dh);display:grid;place-items:center;color:rgba(255,255,255,.88);transition:opacity .35s,transform .7s var(--ease)}
-.dk-rnd svg{transition:transform .5s var(--ease)}.dk-rnd:hover svg{transform:scale(1.12) rotate(-8deg)}.dk-rnd:active{transform:scale(.9)}
-.dk-bar{position:absolute;top:0;height:var(--dh);left:calc(100% - var(--dh) / 2);width:var(--dh);transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:0 10px 0 20px;overflow:hidden;opacity:0;pointer-events:none;color:rgba(255,255,255,.8);transition:left .7s var(--ease),width .7s var(--ease),opacity .3s}
+.dk-rnd{width:var(--dh);height:var(--dh);display:grid;place-items:center;color:rgba(255,255,255,.88);transition:opacity .3s,transform .5s var(--ease)}
+.dk-rnd:hover{color:#fff}.dk-rnd:active{transform:scale(.9)}
+.dk-bar{position:absolute;top:0;height:var(--dh);left:calc(100% - var(--dh) / 2);width:var(--dh);transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:0 10px 0 20px;overflow:hidden;opacity:0;pointer-events:none;color:rgba(255,255,255,.8);transition:left .5s var(--ease),width .5s var(--ease),opacity .25s}
 .dk-bar>svg{flex-shrink:0;width:21px;height:21px}
 .dock.s .dk-bar{left:50%;width:min(540px,calc(100vw - 32px));opacity:1;pointer-events:auto}
-.dock.s .dk-nav,.dock.s .dk-rnd{opacity:0;transform:scale(.86);pointer-events:none}
+.dock.s .dk-nav,.dock.s .dk-rnd{opacity:0;transform:scale(.88);pointer-events:none}
 .dk-bar input{flex:1;min-width:0;height:100%;margin:0;padding:0;background:none;border:0;outline:0;box-shadow:none;color:#fff;font-size:15px}
 .dk-bar input::placeholder{color:rgba(255,255,255,.55)}
-.dk-x{width:40px;height:40px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;background:rgba(255,255,255,.14);color:#fff;transition:transform .4s var(--ease),background .3s}.dk-x:hover{transform:rotate(90deg);background:rgba(255,255,255,.24)}.dk-x svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.dk-x{width:40px;height:40px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;background:rgba(255,255,255,.14);color:#fff;transition:background .25s}.dk-x:hover{background:rgba(255,255,255,.24)}.dk-x svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 @media(max-width:980px){.dock{left:50%}}
 @media(max-width:560px){.dock{--dh:58px;--bw:78px;gap:8px}.dk-b{font-size:10.5px}.dk-b svg,.dk-rnd svg{width:21px;height:21px}.dk-bdg{right:14px}}
 </style>
@@ -2186,12 +2175,10 @@ const TABS = [
   ['saldo', 'Saldo', '<path d="M3 7a2 2 0 0 1 2-2h14v4M3 7v11a2 2 0 0 0 2 2h16V9H5a2 2 0 0 1-2-2zM17 14h.01"/>'],
   ['historico', 'Histórico', '<path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/>']
 ];
-const tabBtn = (t, lens) => `<button class="dk-b" type="button" ${lens ? 'tabindex="-1"' : `role="tab" data-t="${t[0]}"`}>${DK(t[2])}<span>${t[1]}</span>${t[0] === 'historico' ? '<b class="dk-bdg"></b>' : ''}</button>`;
 const SRCH = '<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>';
 document.body.insertAdjacentHTML('beforeend', `<div class="dock" id="dock">
-  <div class="lq dk-nav" id="dkNav" role="tablist" aria-label="Seções de números virtuais">
-    <div class="dk-row" id="dkBase">${TABS.map(t => tabBtn(t, false)).join('')}</div>
-    <div class="dk-lens" id="dkLens"><div class="dk-row dk-lrow" aria-hidden="true">${TABS.map(t => tabBtn(t, true)).join('')}</div></div>
+  <div class="lq dk-nav" id="dkNav" role="tablist" aria-label="Seções de números virtuais"><i class="dk-pill"></i>
+    ${TABS.map(t => `<button class="dk-b" type="button" role="tab" data-t="${t[0]}">${DK(t[2])}<span>${t[1]}</span>${t[0] === 'historico' ? '<b class="dk-bdg"></b>' : ''}</button>`).join('')}
   </div>
   <button class="lq dk-rnd" id="dkSearch" type="button" aria-label="Procurar aplicativo">${DK(SRCH)}</button>
   <div class="lq dk-bar" id="dkBar">${DK(SRCH)}<input id="smsBusca" type="search" placeholder="Buscar aplicativo (WhatsApp, Telegram…)" aria-label="Buscar aplicativo" autocomplete="off"><button class="dk-x" id="dkX" type="button" aria-label="Fechar busca">${DK('<path d="M18 6 6 18M6 6l12 12"/>')}</button></div>
@@ -2207,61 +2194,24 @@ wrapPane('saldo', $('#smsRecSec')); wrapPane('servicos', $('#smsApp .psec.ov'));
   $('#smsApp > .grid.g3').remove();
 }
 
-let dkTab = 'servicos', dkReady = false, dg = null, dragMoved = false;
-const nav = $('#dkNav'), lens = $('#dkLens');
-function dkMove(jelly) {
-  const b = $(`#dkBase .dk-b[data-t="${dkTab}"]`); if (!b) return;
-  nav.style.setProperty('--lx', (b.offsetLeft - 5) + 'px');
-  if (jelly) { lens.classList.remove('jelly'); void lens.offsetWidth; lens.classList.add('jelly'); }
-}
+let dkTab = 'servicos';
 function setTab(t) {
   dkTab = t;
+  $('#dkNav').style.setProperty('--i', TABS.findIndex(x => x[0] === t));
+  $$('#dkNav .dk-b').forEach(b => { const on = b.dataset.t === t; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
   $$('.svp').forEach(p => p.classList.toggle('on', p.id === 'sp-' + t));
-  $$('#dkBase .dk-b').forEach(b => b.setAttribute('aria-selected', b.dataset.t === t));
-  dkMove(dkReady);
 }
-const pick = t => { if (t === dkTab) return; cpClose(); setTab(t); };
-nav.addEventListener('click', e => { if (dragMoved) return; const b = e.target.closest('#dkBase .dk-b'); if (b) pick(b.dataset.t); });
-
-// arrastar a lente de vidro entre as abas (como no iOS)
-nav.addEventListener('pointerdown', e => {
-  if (e.button > 0) return;
-  dragMoved = false; nav.classList.add('press');
-  dg = { id: e.pointerId, x0: e.clientX, lx0: parseFloat(nav.style.getPropertyValue('--lx')) || 0, on: false, lx: 0 };
-});
-nav.addEventListener('pointermove', e => {
-  if (!dg || e.pointerId !== dg.id) return;
-  if (!dg.on) { if (Math.abs(e.clientX - dg.x0) < 5) return; dg.on = true; dragMoved = true; nav.setPointerCapture(e.pointerId); nav.classList.add('drag'); }
-  const bs = $$('#dkBase .dk-b'), lo = bs[0].offsetLeft - 5, hi = bs[bs.length - 1].offsetLeft - 5;
-  dg.lx = Math.min(hi, Math.max(lo, dg.lx0 + e.clientX - dg.x0));
-  nav.style.setProperty('--lx', dg.lx + 'px');
-});
-const dkEnd = e => {
-  if (!dg || e.pointerId !== dg.id) return;
-  const d = dg; dg = null; nav.classList.remove('press', 'drag');
-  if (d.on) {
-    const bs = $$('#dkBase .dk-b'); let best = bs[0];
-    bs.forEach(b => { if (Math.abs(b.offsetLeft - 5 - d.lx) < Math.abs(best.offsetLeft - 5 - d.lx)) best = b; });
-    if (best.dataset.t === dkTab) dkMove(true); else pick(best.dataset.t);
-  }
-  setTimeout(() => { dragMoved = false; }, 0);
-};
-nav.addEventListener('pointerup', dkEnd); nav.addEventListener('pointercancel', dkEnd);
+$('#dkNav').addEventListener('click', e => { const b = e.target.closest('.dk-b'); if (!b || b.dataset.t === dkTab) return; cpClose(); setTab(b.dataset.t); });
 
 function dkSearch(open) {
   $('#dock').classList.toggle('s', open);
-  if (open) { setTab('servicos'); setTimeout(() => $('#smsBusca').focus(), 350); }
+  if (open) { setTab('servicos'); setTimeout(() => $('#smsBusca').focus(), 250); }
   else { $('#smsBusca').value = ''; listarServicos(); }
 }
 $('#dkSearch').onclick = () => dkSearch(true);
 $('#dkX').onclick = () => dkSearch(false);
 addEventListener('keydown', e => { if (e.key === 'Escape' && $('#dock').classList.contains('s') && !document.querySelector('.mbg')) dkSearch(false); });
-function dockShow(on) {
-  const d = $('#dock'); d.classList.toggle('show', on);
-  if (!on) { d.classList.remove('s'); return; }
-  requestAnimationFrame(() => { dkMove(false); dkReady = true; nav.classList.add('rdy'); });
-}
-addEventListener('resize', () => dkMove(false));
+function dockShow(on) { const d = $('#dock'); d.classList.toggle('show', on); if (!on) d.classList.remove('s'); }
 setTab('servicos');
 
 /* ---------- rota ---------- */
