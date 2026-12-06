@@ -81,7 +81,7 @@ textarea{min-height:84px;resize:vertical}select option{background:var(--s1)}
 .lg-ft{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:18px;font-size:12px;color:var(--faint)}.lg-ft .ic{width:14px;height:14px}
 #app.enter{animation:appin .9s var(--ease) both}@keyframes appin{from{opacity:0;transform:scale(.985)}}
 .main{min-width:0}
-.top{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:14px;padding:18px 48px;background:rgba(13,10,26,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:14px;padding:18px max(48px,calc((100% - 1400px) / 2 + 48px));background:rgba(13,10,26,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .top::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,var(--pri),var(--sec),transparent 80%);opacity:.8}
 .top .brand{margin-right:10px;padding-right:18px;border-right:1px solid var(--line)}
 .top .brand .logo{width:34px;height:34px}
@@ -89,7 +89,7 @@ textarea{min-height:84px;resize:vertical}select option{background:var(--s1)}
 .top .brand small{font-size:11.5px;letter-spacing:0;text-transform:none;font-weight:400;margin:0}
 .gs{margin-left:auto;display:flex;gap:10px;align-items:center}
 .uid{text-align:left;max-width:170px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 9px;color:var(--faint);font:500 11px 'JetBrains Mono',monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.uid:hover{color:#fff;border-color:var(--pri)}
-.wrap{padding:30px 48px 130px;max-width:1400px}
+.wrap{padding:30px 48px 130px;max-width:1400px;margin:0 auto}
 .pane{display:none}.pane.on{display:block;animation:rise .6s var(--ease) both}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .stag>*{animation:rise .55s var(--ease) both;animation-delay:calc(var(--i,0)*40ms)}
