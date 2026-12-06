@@ -1796,10 +1796,10 @@ addEventListener('keydown', e => {
 
 /* ================= Redesenho geral e login (um só observador) ================= */
 const redraw = () => { drawWho(); drawDash(); drawFaturas(); drawAluguel(); drawApoiar(); drawGrupos(); drawProfile(); };
-const warn = e => console.warn(e);
-onSnapshot(doc(db, 'stats', 'support'), s => { stats = s.exists() ? s.data() : {}; redraw(); }, warn);
-onSnapshot(query(collection(db, 'supporters'), orderBy('total', 'desc'), limit(20)), s => { ranking = s.docs.map(d => d.data()); redraw(); }, warn);
-onSnapshot(doc(db, 'config', 'botFeatures'), s => { features = s.exists() && Array.isArray(s.data().list) ? s.data().list.filter(f => f && /^[A-Za-z0-9_]{1,40}$/.test(f.id || '') && f.label) : []; redraw(); }, warn);
+const warn = nome => e => console.warn(`[Firestore] ${nome}:`, e.code || '', e.message || e);
+onSnapshot(doc(db, 'stats', 'support'), s => { stats = s.exists() ? s.data() : {}; redraw(); }, warn('stats/support'));
+onSnapshot(query(collection(db, 'supporters'), orderBy('total', 'desc'), limit(20)), s => { ranking = s.docs.map(d => d.data()); redraw(); }, warn('supporters'));
+onSnapshot(doc(db, 'config', 'botFeatures'), s => { features = s.exists() && Array.isArray(s.data().list) ? s.data().list.filter(f => f && /^[A-Za-z0-9_]{1,40}$/.test(f.id || '') && f.label) : []; redraw(); }, warn('config/botFeatures'));
 
 onAuthStateChanged(auth, u => {
   unsub.forEach(f => f()); unsub = []; clearInterval(poller); poller = null; stopWatch();
@@ -1809,17 +1809,17 @@ onAuthStateChanged(auth, u => {
   $('#pfNick').value = ''; $('#pfBio').value = ''; $('#pfEmoji').value = '';
   if (u) {
     $('#rvImg').src = u.photoURL || ''; $('#rvName').textContent = u.displayName || u.email;
-    setDoc(doc(db, 'users', u.uid), { name:u.displayName || '', email:u.email || '', photo:u.photoURL || '', createdAt:u.metadata?.creationTime || '', lastLogin:serverTimestamp() }, { merge:true }).catch(warn);
+    setDoc(doc(db, 'users', u.uid), { name:u.displayName || '', email:u.email || '', photo:u.photoURL || '', createdAt:u.metadata?.creationTime || '', lastLogin:serverTimestamp() }, { merge:true }).catch(warn('users (gravar login)'));
     unsub.push(onSnapshot(doc(db, 'users', u.uid), s => {
       ud = s.exists() ? s.data() : {};
       if (!profInit) { profInit = true; prof = { nick:ud.nickname || '', bio:ud.bio || '', ac:ud.accent || '#8b5cf6', bn:ud.banner || 'aurora', fr:ud.frame || 'ring', emoji:ud.emoji || '', av:safeImg(ud.avatarImg), bi:safeImg(ud.bannerImg) }; $('#pfNick').value = prof.nick; $('#pfBio').value = prof.bio; $('#pfEmoji').value = prof.emoji; }
       redraw();
-    }, warn));
+    }, warn('users')));
     unsub.push(onSnapshot(query(collection(db, 'invoices'), where('uid', '==', u.uid)), s => {
       invoices = s.docs.map(d => ({ id:d.id, ...d.data() })).sort((a, b) => created(b) - created(a)); redraw();
       invoices.filter(i => i.status === 'pending' && i.paymentId).forEach(i => { if (!checked.has(i.id)) { checked.add(i.id); verificar(i.id); } });
-    }, warn));
-    unsub.push(onSnapshot(query(collection(db, 'groups'), where('uid', '==', u.uid)), s => { groups = s.docs.map(d => ({ id:d.id, ...d.data() })); redraw(); }, warn));
+    }, warn('invoices')));
+    unsub.push(onSnapshot(query(collection(db, 'groups'), where('uid', '==', u.uid)), s => { groups = s.docs.map(d => ({ id:d.id, ...d.data() })); redraw(); }, warn('groups')));
     poller = setInterval(tickNumeros, 5000);
   }
   redraw(); desenharNumeros(); listarServicos(); route(true);
