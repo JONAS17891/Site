@@ -2567,5 +2567,76 @@ function boot() {
 if ($('#grpBox')) boot();
 else { const t = setInterval(() => { if ($('#grpBox')) { clearInterval(t); boot(); } }, 100); setTimeout(() => clearInterval(t), 6000); }
 </script>
+  <!-- COLE ESTE BLOCO NO FINAL DO ARQUIVO, antes do </body>, depois dos outros blocos (números virtuais e planos em abas). Não apaga nada. -->
+<style>
+/* ===== Liquid glass (barra de baixo) ===== */
+.lq{background:linear-gradient(160deg,rgba(255,255,255,.13),rgba(255,255,255,.03) 60%,rgba(255,255,255,.08)),rgba(16,12,32,.34);border:0;box-shadow:inset 0 0 22px rgba(255,255,255,.05),0 22px 44px -16px rgba(0,0,0,.75),0 0 0 .5px rgba(0,0,0,.5)}
+/* aro de luz na borda (reflexo especular): claro em cima à esquerda e embaixo à direita */
+.lq::before{padding:1.5px;opacity:1;background:linear-gradient(135deg,rgba(255,255,255,.8),rgba(255,255,255,.03) 38%,rgba(255,255,255,.03) 62%,rgba(255,255,255,.55));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
+/* aba ativa: cápsula clara, como na referência */
+.dk-pill{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 4px 10px -6px rgba(0,0,0,.6)}
+.dk-b{color:rgba(255,255,255,.62)}.dk-b.on{color:#fff}
+</style>
+
+<script type="module">
+/* Refração de verdade: um mapa de deslocamento (calculado na hora para cada peça) entorta o que está
+   atrás do vidro perto das bordas, como uma lente. Funciona em Chrome, Edge e Opera. Nos outros
+   navegadores continua o vidro fosco (desfoque) com o aro de luz. */
+const ua = navigator.userAgentData;
+const chromium = ua ? ua.brands.some(b => /Chromium|Google Chrome|Microsoft Edge/.test(b.brand))
+  : /Chrome\//.test(navigator.userAgent) && !/Edg|OPR|CriOS|FxiOS/.test(navigator.userAgent);
+
+if (chromium) {
+  // <map>
+  function mapPixels(w, h, bez) {
+    const d = new Uint8ClampedArray(w * h * 4), r = Math.min(w, h) / 2, cy = h / 2;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const px = x + .5, py = y + .5;
+      const qx = Math.min(Math.max(px, r), w - r);          // ponto mais perto da "espinha" da pílula
+      const vx = px - qx, vy = py - cy, dist = Math.hypot(vx, vy), depth = r - dist; // depth>0 dentro, 0 na borda
+      let dx = 0, dy = 0;
+      if (depth < bez && dist > 1e-4) {
+        const t = 1 - Math.max(0, depth) / bez, m = t * t;  // 1 na borda, 0 no fim do aro
+        dx = -(vx / dist) * m; dy = -(vy / dist) * m;       // lê o fundo um pouco mais para dentro
+      }
+      const i = (y * w + x) * 4;
+      d[i] = 128 + dx * 127; d[i + 1] = 128 + dy * 127; d[i + 2] = 128; d[i + 3] = 255;
+    }
+    return d;
+  }
+  // </map>
+  const mapUrl = (w, h, bez) => {
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    const g = c.getContext('2d'); g.putImageData(new ImageData(mapPixels(w, h, bez), w, h), 0, 0);
+    return c.toDataURL('image/png');
+  };
+
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('aria-hidden', 'true'); svg.style.cssText = 'position:absolute;width:0;height:0';
+  document.body.appendChild(svg);
+  let n = 0;
+
+  function build(el) {
+    const w = el.offsetWidth, h = el.offsetHeight; if (w < 8 || h < 8) return;
+    const bez = Math.min(14, h * .25), id = el._lg || (el._lg = 'lgf' + (++n));
+    let f = svg.querySelector('#' + id);
+    if (!f) {
+      svg.insertAdjacentHTML('beforeend', `<filter id="${id}" filterUnits="userSpaceOnUse" x="0" y="0" width="${w}" height="${h}" color-interpolation-filters="sRGB"><feImage x="0" y="0" width="${w}" height="${h}" preserveAspectRatio="none" result="m"/><feDisplacementMap in="SourceGraphic" in2="m" xChannelSelector="R" yChannelSelector="G"/></filter>`);
+      f = svg.querySelector('#' + id);
+    }
+    f.setAttribute('width', w); f.setAttribute('height', h);
+    const im = f.querySelector('feImage'); im.setAttribute('width', w); im.setAttribute('height', h); im.setAttribute('href', mapUrl(w, h, bez));
+    f.querySelector('feDisplacementMap').setAttribute('scale', String(bez * 2.4));
+    const v = `url(#${id}) blur(2px) saturate(1.7) brightness(1.12)`;
+    el.style.backdropFilter = v; el.style.webkitBackdropFilter = v;
+  }
+
+  const seen = new WeakSet();
+  const ro = new ResizeObserver(es => es.forEach(e => { clearTimeout(e.target._t); e.target._t = setTimeout(() => build(e.target), 120); }));
+  const scan = () => document.querySelectorAll('.lq').forEach(el => { if (!seen.has(el)) { seen.add(el); ro.observe(el); } });
+  new MutationObserver(scan).observe(document.body, { childList: true });
+  scan();
+}
+</script>
 </body>
 </html>
