@@ -2567,14 +2567,14 @@ function boot() {
 if ($('#grpBox')) boot();
 else { const t = setInterval(() => { if ($('#grpBox')) { clearInterval(t); boot(); } }, 100); setTimeout(() => clearInterval(t), 6000); }
 </script>
-  <!-- COLE ESTE BLOCO NO FINAL DO ARQUIVO, antes do </body>, depois dos outros blocos (números virtuais e planos em abas). Não apaga nada. -->
+<!-- SUBSTITUA o bloco de liquid glass anterior (o <style> e o <script type="module"> dele) por este. Fica no final do arquivo, antes do </body>. -->
 <style>
 /* ===== Liquid glass (barra de baixo) ===== */
-.lq{background:linear-gradient(160deg,rgba(255,255,255,.13),rgba(255,255,255,.03) 60%,rgba(255,255,255,.08)),rgba(16,12,32,.34);border:0;box-shadow:inset 0 0 22px rgba(255,255,255,.05),0 22px 44px -16px rgba(0,0,0,.75),0 0 0 .5px rgba(0,0,0,.5)}
-/* aro de luz na borda (reflexo especular): claro em cima à esquerda e embaixo à direita */
-.lq::before{padding:1.5px;opacity:1;background:linear-gradient(135deg,rgba(255,255,255,.8),rgba(255,255,255,.03) 38%,rgba(255,255,255,.03) 62%,rgba(255,255,255,.55));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
-/* aba ativa: cápsula clara, como na referência */
-.dk-pill{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 4px 10px -6px rgba(0,0,0,.6)}
+/* vidro só com a refração: sem brilho branco e sem aro de luz */
+.lq{background:rgba(16,12,32,.3);border:0;box-shadow:0 22px 44px -16px rgba(0,0,0,.75);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5)}
+.lq::before,.dk-nav::after{display:none}
+/* aba ativa: cápsula maior e lisa, como na referência */
+.dk-pill{top:3px;bottom:3px;left:3px;width:calc(var(--bw) + 6px);background:rgba(255,255,255,.16);border:0;box-shadow:none}
 .dk-b{color:rgba(255,255,255,.62)}.dk-b.on{color:#fff}
 </style>
 
@@ -2627,7 +2627,7 @@ if (chromium) {
     f.setAttribute('width', w); f.setAttribute('height', h);
     const im = f.querySelector('feImage'); im.setAttribute('width', w); im.setAttribute('height', h); im.setAttribute('href', mapUrl(w, h, bez));
     f.querySelector('feDisplacementMap').setAttribute('scale', String(bez * 2.4));
-    const v = `url(#${id}) blur(2px) saturate(1.7) brightness(1.12)`;
+    const v = `url(#${id}) blur(1.5px) saturate(1.5)`;
     el.style.backdropFilter = v; el.style.webkitBackdropFilter = v;
   }
 
