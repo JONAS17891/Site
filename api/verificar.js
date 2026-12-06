@@ -72,7 +72,10 @@ module.exports = async (req, res) => {
     }
     return res.status(200).json({ status: pay.status });
   } catch (e) {
-    console.error('Erro ao verificar', e.status || '', JSON.stringify(e.data || e.message));
+    // o log agora mostra QUAL fatura falhou e o motivo exato
+    console.error('Erro ao verificar', invoiceId, e.status || '', JSON.stringify(e.data || e.message));
+    // pagamento que não existe mais no Mercado Pago (fatura antiga ou de teste): não é erro do servidor
+    if (e.status === 404) return res.status(200).json({ status: 'pending', aviso: 'pagamento-nao-encontrado' });
     return res.status(500).json({ error: 'Não consegui verificar agora' });
   }
 };
