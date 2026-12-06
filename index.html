@@ -2506,5 +2506,66 @@ function sucesso(v) {
 
 routeN();
 </script>
+  <!-- COLE ESTE BLOCO NO FINAL DO ARQUIVO, logo antes do </body> (depois do <script type="module"> dos números virtuais). Não apaga nada do que já existe. -->
+<style>
+/* ===== Planos em abas (Meu plano · Meus grupos · Planos) ===== */
+#v-planos{padding-bottom:120px}
+#v-planos>.al-head{display:none}
+.svq{display:none}.svq.on{display:block;animation:rise .45s var(--ease) both}
+.svq>#grpBox{margin-top:0!important}
+</style>
+
+<script type="module">
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+
+function boot() {
+  const v = $('#v-planos'), alPlan = $('#v-planos .al-plan'), grp = $('#grpBox'), lead = v.querySelector(':scope > .lead'), grid = $('#plansGrid');
+  if (!v || !alPlan || !grp || !lead || !grid) return;
+
+  const DK = p => `<svg viewBox="0 0 24 24">${p}</svg>`;
+  const TABS = [
+    ['plano', 'Meu plano', '<path d="M12 2 3 7v6c0 5 3.8 8.7 9 9 5.2-.3 9-4 9-9V7z"/><path d="m9 12 2 2 4-4"/>'],
+    ['grupos', 'Meus grupos', '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14a6 6 0 0 1 3.5 6"/>'],
+    ['planos', 'Planos', '<path d="M3 7h18v12H3zM3 11h18M7 15h3"/>']
+  ];
+
+  // cada bloco vira uma aba, e cada aba mostra só o que é dela
+  const pane = (id, ...els) => { const d = document.createElement('div'); d.className = 'svq'; d.id = 'pl-' + id; els[0].before(d); els.forEach(e => d.appendChild(e)); };
+  pane('plano', alPlan); pane('grupos', grp); pane('planos', lead, grid);
+
+  document.body.insertAdjacentHTML('beforeend', `<div class="dock" id="dockP">
+    <div class="lq dk-nav" id="dkNavP" role="tablist" aria-label="Seções de planos"><i class="dk-pill"></i>
+      ${TABS.map(t => `<button class="dk-b" type="button" role="tab" data-t="${t[0]}">${DK(t[2])}<span>${t[1]}</span></button>`).join('')}
+    </div></div>`);
+
+  let tab = 'plano';
+  function setTab(t) {
+    tab = t;
+    $('#dkNavP').style.setProperty('--i', TABS.findIndex(x => x[0] === t));
+    $$('#dkNavP .dk-b').forEach(b => { const on = b.dataset.t === t; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+    $$('.svq').forEach(p => p.classList.toggle('on', p.id === 'pl-' + t));
+  }
+  $('#dkNavP').addEventListener('click', e => { const b = e.target.closest('.dk-b'); if (b && b.dataset.t !== tab) setTab(b.dataset.t); });
+
+  // a barra só aparece na página de Planos
+  const sync = () => $('#dockP').classList.toggle('show', location.hash.slice(1) === 'planos');
+  addEventListener('hashchange', sync); sync();
+  setTab('plano');
+
+  // "Renovar plano" / "Escolher plano" e o link "Ver planos" das Faturas levam para a aba Planos
+  document.addEventListener('click', e => {
+    if (e.target.closest('#alRenew')) { e.stopPropagation(); setTab('planos'); scrollTo({ top: 0, behavior: 'smooth' }); }
+    else if (e.target.closest('#v-faturas a[href="#planos"]')) setTab('planos');
+  }, true);
+
+  // o texto do cartão dizia "escolha um abaixo": agora o plano fica em outra aba
+  const fix = () => { const st = $('#v-planos .al-plan .st'); if (st && st.textContent.includes('abaixo')) st.textContent = 'Você ainda não tem um plano ativo. Abra a aba Planos para escolher e pagar.'; };
+  new MutationObserver(fix).observe(alPlan, { childList: true, subtree: true }); fix();
+}
+
+// o bloco "Meus grupos" é criado pelo script principal; espera ele existir
+if ($('#grpBox')) boot();
+else { const t = setInterval(() => { if ($('#grpBox')) { clearInterval(t); boot(); } }, 100); setTimeout(() => clearInterval(t), 6000); }
+</script>
 </body>
 </html>
