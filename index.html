@@ -164,7 +164,7 @@ textarea:focus,input.f:focus,select.f:focus,.search input:focus{outline:0;border
 .stepper span{color:var(--faint);font-size:12.5px}
 .quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .quick button{padding:5px 11px;border:1px solid var(--line);border-radius:99px;font-size:12px;font-weight:600;color:var(--dim);transition:.3s var(--ease)}
-.quick button:hover{border-color:var(--pri)}.quick button.on{border-color:var(--pri);background:rgba(var(--rgb),.18);color:#fff}
+.quick button:disabled{opacity:.35;pointer-events:none}.quick button:hover{border-color:var(--pri)}.quick button.on{border-color:var(--pri);background:rgba(var(--rgb),.18);color:#fff}
 .cust .dt{margin-top:10px}
 .al-plan{margin-bottom:22px}
 .al-plan .top-row{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
@@ -435,14 +435,14 @@ textarea:focus,input.f:focus,select.f:focus,.search input:focus{outline:0;border
 .svq>#grpBox{margin-top:0!important}
 .dock{--dh:64px;--bw:92px;position:fixed;z-index:35;bottom:calc(20px + env(safe-area-inset-bottom));left:calc(272px + (100vw - 272px) / 2);height:var(--dh);display:flex;gap:12px;align-items:center;transform:translate(-50%,40px) scale(.94);opacity:0;pointer-events:none;transition:opacity .35s,transform .6s var(--ease)}
 .dock.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
-/* vidro claro: tinta branca + brilho do fundo; a refração vem do JS (Chrome/Edge/Opera) */
-.lq{position:relative;border-radius:999px;background:linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,.12) 55%,rgba(255,255,255,.18));border:1px solid rgba(255,255,255,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 18px 36px -16px rgba(0,0,0,.55);-webkit-backdrop-filter:blur(14px) saturate(1.8) brightness(1.35);backdrop-filter:blur(14px) saturate(1.8) brightness(1.35)}
+/* vidro translúcido: quase sem tinta, só uma clareada leve; a refração vem do JS (Chrome/Edge/Opera) */
+.lq{position:relative;border-radius:999px;background:rgba(255,255,255,.06);border:0;box-shadow:0 22px 44px -16px rgba(0,0,0,.75);-webkit-backdrop-filter:blur(16px) saturate(1.5) brightness(1.18);backdrop-filter:blur(16px) saturate(1.5) brightness(1.18)}
 .dk-nav{--i:0;display:flex;padding:6px;width:calc(var(--bw) * 3 + 12px);height:var(--dh);transition:opacity .3s,transform .5s var(--ease)}
-.dk-pill{position:absolute;z-index:1;top:3px;bottom:3px;left:3px;width:calc(var(--bw) + 6px);border-radius:999px;background:rgba(255,255,255,.28);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.3);transform:translateX(calc(var(--i) * var(--bw)));transition:transform .35s cubic-bezier(.3,1.2,.5,1)}
-.dk-b{position:relative;z-index:2;width:var(--bw);height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:999px;color:rgba(255,255,255,.85);text-shadow:0 1px 2px rgba(0,0,0,.35);font-size:11.5px;font-weight:600;transition:color .25s,transform .2s}
+.dk-pill{position:absolute;z-index:1;top:3px;bottom:3px;left:3px;width:calc(var(--bw) + 6px);border-radius:999px;background:rgba(255,255,255,.16);border:0;box-shadow:none;transform:translateX(calc(var(--i) * var(--bw)));transition:transform .35s cubic-bezier(.3,1.2,.5,1)}
+.dk-b{position:relative;z-index:2;width:var(--bw);height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:999px;color:rgba(255,255,255,.72);font-size:11.5px;font-weight:600;transition:color .25s,transform .2s}
 .dk-b:hover,.dk-b.on{color:#fff}.dk-b:active{transform:scale(.94)}
 .dk-b svg,.dk-rnd svg,.dk-bar>svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:fill .25s}
-.dk-b.on svg{fill:rgba(255,255,255,.3)}
+.dk-b.on svg{fill:rgba(255,255,255,.22)}
 .dk-bdg{position:absolute;top:5px;right:20px;min-width:17px;height:17px;padding:0 4px;border-radius:99px;background:#ef4444;color:#fff;font-size:10px;font-weight:700;display:none;place-items:center;box-shadow:0 0 0 2px rgba(13,10,26,.6)}.dk-bdg.on{display:grid}
 .dk-rnd{width:var(--dh);height:var(--dh);display:grid;place-items:center;color:#fff;transition:opacity .3s,transform .5s var(--ease)}.dk-rnd:active{transform:scale(.9)}
 .dk-bar{position:absolute;top:0;height:var(--dh);left:calc(100% - var(--dh) / 2);width:var(--dh);transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:0 10px 0 20px;overflow:hidden;opacity:0;pointer-events:none;color:#fff;transition:left .5s var(--ease),width .5s var(--ease),opacity .25s}
@@ -451,7 +451,7 @@ textarea:focus,input.f:focus,select.f:focus,.search input:focus{outline:0;border
 .dock.s .dk-nav,.dock.s .dk-rnd{opacity:0;transform:scale(.88);pointer-events:none}
 .dk-bar input{flex:1;min-width:0;height:100%;margin:0;padding:0;background:none;border:0;outline:0;box-shadow:none;color:#fff;font-size:15px}
 .dk-bar input::placeholder{color:rgba(255,255,255,.75)}
-.dk-x{width:40px;height:40px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;background:rgba(255,255,255,.22);color:#fff;transition:background .25s}.dk-x:hover{background:rgba(255,255,255,.34)}.dk-x svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.dk-x{width:40px;height:40px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;background:rgba(255,255,255,.14);color:#fff;transition:background .25s}.dk-x:hover{background:rgba(255,255,255,.24)}.dk-x svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 
 /* ===== Animações ===== */
 @keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
@@ -1063,16 +1063,15 @@ function drawAluguel() {
 }
 
 /* ================= Planos ================= */
-const PP = (label, days, p99, p100) => ({ label, days, p99, p100 });
+const PP = (label, days, p99, p100, tag = '') => ({ label, days, p99, p100, tag });
 const DEFAULT_PLANS = [
-  { id:'base', vip:false, badge:'Base', title:'Sashiro Base', desc:'A base completa do Sashiro: downloads, administração, RPG e todos os 10 menus liberados.',
+  { id:'base', vip:false, badge:'Plano Base', title:'Sashiro Base', desc:'A base completa do Sashiro: downloads, administração, RPG e todos os 10 menus liberados.',
     feats:['Sistema de moderação de grupo','Download de músicas, vídeos e reels','RPG, coins, pets e Pokémon','Figurinhas, logos e brincadeiras','10 menus, mais de 200 comandos'],
-    periods:[PP('1 dia',1,1,1.5),{...PP('7 dias',7,5,7)},{...PP('15 dias',15,10,14),tag:'Mais escolhido'},{...PP('30 dias',30,18,25),tag:'Sugestão do criador'},{...PP('Permanente','perm',90,130),tag:'Nunca expira'}] },
-  { id:'vip', vip:true, badge:'VIP', title:'Sashiro VIP', desc:'Tudo do plano Base, mais IA com prioridade, nome e foto personalizados e suporte na frente da fila.',
+    periods:[PP('1 dia',1,1.02,1.52,'Teste'),PP('7 dias',7,5.1,7.1,'Semanal'),PP('15 dias',15,10.15,14.2,'Mais escolhido'),PP('30 dias',30,18.2,25.3,'Sugestão do criador'),PP('Permanente','perm',90.2,132,'Nunca expira')] },
+  { id:'vip', vip:true, badge:'Plano VIP ✨', title:'Sashiro VIP', desc:'Tudo do plano Base, mais IA com prioridade, nome e foto personalizados e suporte na frente da fila.',
     feats:['Tudo do plano Base incluso','IA premium com respostas prioritárias','Nome e foto do bot personalizados','Suporte prioritário no WhatsApp','Acesso antecipado a comandos novos'],
-    periods:[PP('1 dia',1,2,3),PP('7 dias',7,9,13),{...PP('15 dias',15,18,25),tag:'Mais escolhido'},{...PP('30 dias',30,32,45),tag:'Sugestão do criador'},{...PP('Permanente','perm',160,220),tag:'Nunca expira'}] }
+    periods:[PP('1 dia',1,2.02,3.02,'Teste'),PP('7 dias',7,9.1,13.02),PP('15 dias',15,18.2,25.02,'Mais escolhido'),PP('30 dias',30,30.32,45.02,'Sugestão do criador'),PP('Permanente','perm',161.58,220.02,'Nunca expira')] }
 ];
-DEFAULT_PLANS[0].periods[0].tag = 'Teste'; DEFAULT_PLANS[1].periods[0].tag = 'Teste';
 plans = DEFAULT_PLANS;
 const tierTxt = t => t === 'p99' ? 'até 99 membros' : '100+ membros';
 /* Dias personalizados: o preço sai da própria tabela de planos (interpolação entre os períodos)
@@ -1095,14 +1094,22 @@ function precoDias(p, tier, dias) {
   return perm && total >= Number(perm[tier]) ? { total: Number(perm[tier]), perm: true } : { total, perm: false };
 }
 const diasTxt = d => d + (d === 1 ? ' dia' : ' dias');
+function maxDiasCustom(p, tier) {
+  let m = 1;
+  for (let d = 1; d <= MAX_DIAS; d++) { if (precoDias(p, tier, d).perm) break; m = d; }
+  return m;
+}
 function custInfo(p, s) {
-  const c = precoDias(p, s.t, s.d);
-  return { price: c.total, label: diasTxt(s.d), hint: c.perm ? 'Nesse valor o plano Permanente já compensa mais.' : `${R(c.total / s.d)} por dia · taxa do Pix já inclusa` };
+  const mx = maxDiasCustom(p, s.t), c = precoDias(p, s.t, s.d);
+  const hint = s.d >= mx && mx < MAX_DIAS ? `Máximo de ${mx} dias no personalizado. Para mais tempo, escolha o Permanente.` : `${R(c.total / s.d)} por dia · taxa do Pix já inclusa`;
+  return { price: c.total, label: diasTxt(s.d), mx, hint };
 }
 function drawPlans() {
   $('#plansGrid').innerHTML = plans.map((p, i) => {
     const s = pst[i] || (pst[i] = { t:'p99', p:Math.min(2, p.periods.length - 1), d:10 });
-    const custom = s.p === 'custom', ci = custom ? custInfo(p, s) : null;
+    const custom = s.p === 'custom';
+    if (custom) s.d = clampDias(s.d, maxDiasCustom(p, s.t));
+    const ci = custom ? custInfo(p, s) : null;
     const r = custom ? { label: ci.label, tag: 'Dias personalizados' } : p.periods[s.p], price = custom ? ci.price : r[s.t];
     return `<div class="plan ${p.vip ? 'vip' : ''}" data-i="${i}">
       <span class="tag">${esc(p.badge)}</span>
@@ -1112,8 +1119,8 @@ function drawPlans() {
       <div class="price" data-price>${R(price)} <small>/ ${esc(r.label)}</small></div>
       <div class="seg"><button data-t="p99" class="${s.t === 'p99' ? 'on' : ''}">Até 99 membros</button><button data-t="p100" class="${s.t === 'p100' ? 'on' : ''}">100+ membros</button></div>
       <div class="periods">${p.periods.map((x, j) => `<button data-p="${j}" class="${j === s.p ? 'on' : ''}">${esc(x.label)}</button>`).join('')}<button data-p="custom" class="${custom ? 'on' : ''}">Dias personalizados</button></div>
-      ${custom ? `<div class="cust"><div class="stepper"><button type="button" data-cd="-1" aria-label="Menos um dia">−</button><input type="number" inputmode="numeric" min="1" max="${MAX_DIAS}" value="${s.d}" data-cinput aria-label="Quantidade de dias"><button type="button" data-cd="1" aria-label="Mais um dia">+</button><span>dias</span></div>
-        <div class="quick">${ATALHOS.map(n => `<button type="button" data-cq="${n}" class="${s.d === n ? 'on' : ''}">${n}</button>`).join('')}</div>
+      ${custom ? `<div class="cust"><div class="stepper"><button type="button" data-cd="-1" aria-label="Menos um dia">−</button><input type="number" inputmode="numeric" min="1" max="${ci.mx}" value="${s.d}" data-cinput aria-label="Quantidade de dias"><button type="button" data-cd="1" aria-label="Mais um dia">+</button><span>dias</span></div>
+        <div class="quick">${ATALHOS.map(n => `<button type="button" data-cq="${n}" ${n > ci.mx ? 'disabled' : ''} class="${s.d === n ? 'on' : ''}">${n}</button>`).join('')}</div>
         <div class="dt" data-chint>${esc(ci.hint)}</div></div>` : ''}
       ${r.tag ? `<div class="lbl" style="margin-bottom:12px;color:var(--pri2)">${esc(r.tag)}</div>` : ''}
       <ul class="feats">${(p.feats || []).map(f => `<li>${ic('chk')}${esc(f)}</li>`).join('')}</ul>
@@ -1121,12 +1128,13 @@ function drawPlans() {
       <div class="note">Ativação automática após o pagamento · sem cobrança recorrente</div></div>`;
   }).join('');
 }
-const clampDias = n => Math.min(MAX_DIAS, Math.max(1, Math.floor(Number(n)) || 1));
+const clampDias = (n, mx = MAX_DIAS) => Math.min(mx, Math.max(1, Math.floor(Number(n)) || 1));
 $('#plansGrid').onclick = e => {
   const b = e.target.closest('button'); if (!b) return;
   const pl = b.closest('.plan'), i = Number(pl.dataset.i), s = pst[i], p = plans[i];
   if (b.classList.contains('btn-pix')) {
     if (s.p === 'custom') {
+      s.d = clampDias(s.d, maxDiasCustom(p, s.t));
       const c = custInfo(p, s);
       return openPay({ title: p.title, sub: diasTxt(s.d) + ' · ' + tierTxt(s.t), amount: c.price }, { kind:'plan', planIndex:i, custom:true, days:s.d, tier:s.t });
     }
@@ -1136,14 +1144,15 @@ $('#plansGrid').onclick = e => {
   }
   if (b.dataset.t) s.t = b.dataset.t;
   if (b.dataset.p) s.p = b.dataset.p === 'custom' ? 'custom' : Number(b.dataset.p);
-  if (b.dataset.cd) s.d = clampDias(s.d + Number(b.dataset.cd));
-  if (b.dataset.cq) s.d = clampDias(b.dataset.cq);
+  if (b.dataset.cd) s.d = s.d + Number(b.dataset.cd);
+  if (b.dataset.cq) s.d = Number(b.dataset.cq);
+  if (s.p === 'custom') s.d = clampDias(s.d, maxDiasCustom(p, s.t));
   drawPlans();
 };
 $('#plansGrid').addEventListener('input', e => {
   const inp = e.target.closest('[data-cinput]'); if (!inp) return;
   const pl = inp.closest('.plan'), s = pst[pl.dataset.i], p = plans[pl.dataset.i];
-  s.d = clampDias(inp.value); if (Number(inp.value) > MAX_DIAS) inp.value = s.d;
+  const mx = maxDiasCustom(p, s.t); s.d = clampDias(inp.value, mx); if (Number(inp.value) > mx) inp.value = s.d;
   const ci = custInfo(p, s);
   pl.querySelector('[data-price]').innerHTML = `${R(ci.price)} <small>/ ${esc(ci.label)}</small>`;
   pl.querySelector('[data-chint]').textContent = ci.hint;
@@ -1848,7 +1857,7 @@ if (chromium) {
     f.setAttribute('width', w); f.setAttribute('height', h);
     const im = f.querySelector('feImage'); im.setAttribute('width', w); im.setAttribute('height', h); im.setAttribute('href', mapUrl(w, h, bez));
     f.querySelector('feDisplacementMap').setAttribute('scale', String(bez * 2.4));
-    const v = `url(#${id}) blur(1.5px) saturate(1.8) brightness(1.35)`; el.style.backdropFilter = v; el.style.webkitBackdropFilter = v;
+    const v = `url(#${id}) blur(1.5px) saturate(1.5) brightness(1.18)`; el.style.backdropFilter = v; el.style.webkitBackdropFilter = v;
   };
   const seen = new WeakSet(), ro = new ResizeObserver(es => es.forEach(e => { clearTimeout(e.target._t); e.target._t = setTimeout(() => build(e.target), 120); }));
   document.querySelectorAll('.lq').forEach(el => { if (!seen.has(el)) { seen.add(el); ro.observe(el); } });
