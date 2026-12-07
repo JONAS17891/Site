@@ -95,7 +95,8 @@ module.exports = async (req, res) => {
 
   try {
     // 3) se já existe um Pix igual ainda válido, devolve o mesmo (evita fatura duplicada)
-    const mine = await db.collection('invoices').where('uid', '==', user.uid).get();
+    // (lê só as faturas PENDENTES, no máximo 10, em vez de todas as do usuário)
+    const mine = await db.collection('invoices').where('uid', '==', user.uid).where('status', '==', 'pending').limit(10).get();
     const now = Date.now();
     const reuse = mine.docs.find(d => {
       const x = d.data();
