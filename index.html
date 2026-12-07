@@ -1649,11 +1649,14 @@ function showPix(inv, o) {
     bar.style.width = Math.min(100, left / span * 100) + '%';
   };
   tick(); tickC = setInterval(tick, 1000);
-  const paid = async () => { stopWatch(); if (kind === 'saldo') await atualizarNumeros(); showOk(inv, o, amt); };
-  verificar(inv.id);
+  let feito = false;
+  const paid = async () => { if (feito) return; feito = true; stopWatch(); if (kind === 'saldo') await atualizarNumeros(true); showOk(inv, o, amt); };
+  verificar(inv.id).then(v => { if (v && v.status === 'paid') paid(); });
   tickV = setInterval(async () => {
-    await verificar(inv.id);
-    if (kind === 'saldo') { await atualizarNumeros(); if (saldoAtual != null && antes != null && saldoAtual > antes) paid(); }
+    if (document.hidden) return;
+    if (exp && Date.now() > exp + 60000) { clearInterval(tickV); return; }
+    const v = await verificar(inv.id);
+    if (v && v.status === 'paid') paid();
   }, 5000);
   unsubM = onSnapshot(doc(db, 'invoices', inv.id), s => {
     const st = s.data()?.status;
@@ -1695,16 +1698,24 @@ const logo = (name, cls = '') => { const b = BR.find(x => x[3].test(String(name)
 const ST = { waiting:['Aguardando SMS','st-open'], received:['Recebido','st-paid'], canceled:['Cancelado · estornado','st-over'], expired:['Expirado · estornado','st-over'], failed:['Falhou · estornado','st-over'] };
 const resta = ms => { const s = Math.max(0, Math.ceil((ms - Date.now()) / 1000)); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); };
 function entrarNumeros() { if (!user) return; if (!paisesOk) carregarPaises(); atualizarNumeros(); }
-async function atualizarNumeros() {
+async function atualizarNumeros(fresh) {
   if (!user) return;
-  try { const d = (await api('GET', '/api/sms/minhas')).data; saldoAtual = Number(d.saldo); itens = d.itens; desenharNumeros(); } catch (e) { console.error(e); }
+  try { const d = (await api('GET', '/api/sms/minhas' + (fresh ? '?fresh=1' : ''))).data; saldoAtual = Number(d.saldo); itens = d.itens; desenharNumeros(); } catch (e) { console.error(e); }
 }
 async function tickNumeros() {
   if (document.hidden || location.hash.slice(1) !== 'numeros' || !user) return;
   const esperando = itens.filter(i => i.status === 'waiting');
-  for (const i of esperando) { try { const n = (await api('GET', '/api/sms/status?id=' + encodeURIComponent(i.id))).data; const k = itens.findIndex(x => x.id === n.id); if (k >= 0) itens[k] = n; } catch (e) {} }
-  if (esperando.length) desenharNumeros();
-  atualizarNumeros();
+  if (!esperando.length) return;
+  let mudou = false;
+  for (const i of esperando) {
+    try {
+      const n = (await api('GET', '/api/sms/status?id=' + encodeURIComponent(i.id))).data;
+      const k = itens.findIndex(x => x.id === n.id);
+      if (k >= 0) { if (itens[k].status !== n.status) mudou = true; itens[k] = n; }
+    } catch (e) {}
+  }
+  desenharNumeros();
+  if (mudou) atualizarNumeros(true); // só busca a lista de novo se algo mudou
 }
 function desenharNumeros() {
   const w = itens.filter(i => i.status === 'waiting').length;
@@ -1724,7 +1735,7 @@ $('#smsLista').onclick = async e => {
   const c = e.target.closest('[data-copy]');
   if (c) { const o = c.textContent; try { await navigator.clipboard.writeText(c.dataset.copy); c.textContent = 'Copiado!'; setTimeout(() => c.textContent = o, 1500); } catch (x) {} return; }
   const x = e.target.closest('[data-cancel]');
-  if (x) { x.disabled = true; try { const n = (await post('/api/sms/cancelar', { id:x.dataset.cancel })).data; const k = itens.findIndex(i => i.id === n.id); if (k >= 0) itens[k] = n; desenharNumeros(); atualizarNumeros(); } catch (err) { alert(err.message); x.disabled = false; } }
+  if (x) { x.disabled = true; try { const n = (await post('/api/sms/cancelar', { id:x.dataset.cancel })).data; const k = itens.findIndex(i => i.id === n.id); if (k >= 0) itens[k] = n; desenharNumeros(); atualizarNumeros(true); } catch (err) { alert(err.message); x.disabled = false; } }
 };
 
 /* seletor de país */
@@ -1794,7 +1805,7 @@ function confirmar(s) {
     const old = go.innerHTML; go.disabled = true; go.classList.add('busy'); go.innerHTML = '<i class="spin"></i>Comprando…';
     try {
       const d = (await post('/api/sms/comprar', { country: pais.id, service: s.code, precoEsperado: s.priceCents })).data;
-      itens.unshift(d); desenharNumeros(); atualizarNumeros(); closeModal(); setTab('n', 'historico'); scrollTo({ top:0, behavior:'smooth' });
+      itens.unshift(d); desenharNumeros(); atualizarNumeros(true); closeModal(); setTab('n', 'historico'); scrollTo({ top:0, behavior:'smooth' });
     } catch (err) {
       const m = $('#cfErr'); if (m) { m.textContent = err.message; m.classList.add('bad'); }
       go.disabled = false; go.classList.remove('busy'); go.innerHTML = old;
