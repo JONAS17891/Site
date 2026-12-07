@@ -1318,13 +1318,43 @@ $('#pfSave').onclick = async () => {
   catch (e) { console.error(e); $('#pfMsg').textContent = 'Não foi possível salvar. Confira as regras do Firestore.'; }
   $('#pfSave').disabled = false; drawProfile();
 };
-
 /* ================= Parcerias ================= */
 const PARTNERS = [
   { name:'Canal oficial do Sashiro Bot', cat:'WhatsApp', featured:true, img:'sashiro.jpg', desc:'Novidades, avisos, manutenções e promoções do Sashiro Bot direto no seu WhatsApp.', url:'https://whatsapp.com/channel/0029Vb9I0BD9Bb62yrKUOE3Y' },
   { name:'Perfil oficial do Sashiro Bot', cat:'Tiktok', featured:true, img:'tiktok.jpg', desc:'Novidades, avisos, manutenções e promoções do Sashiro Bot direto no seu Tiktok.', url:'https://www.tiktok.com/@sashirobotv3' },
   { name:'Arara Cloud', cat:'VPS', featured:false, img:'arara.jpg', desc:'Bots, APIs e aplicações em uma cloud feita para tirar boas ideias do papel — e colocá-las no ar.', url:'https://www.araracloud.site/' },
-  { name:'Lorde Host', cat:'VPS', featured:false, img:'lorde.jpg', desc:'Parceria com a Lorde host.', url:'https://lordehost.com.br/' }
+  { name:'Lorde Host', cat:'VPS', featured:false, img:'lorde.jpg', desc:'Parceria com a Lorde host.', url:'https://lordehost.com.br/' },
+  { 
+    name: 'Biel Vendas', 
+    cat: 'Vendas', 
+    featured: false, 
+    img: 'lorde.jpg', 
+    desc: `TROCA DE DIVUL!!!
+💜 ୨୧ BIEL VENDAS 💜
+
+🎁 DESCONTO DE PRIMEIRA COMPRA!
+
+Chegou agora? Ganhe R$ 2,00 OFF na sua primeira compra! 🔥
+
+🤖 Desconto automático, sem precisar de cupom!
+
+🛍️ NOSSOS SERVIÇOS:
+
+🔥 Likes para Free Fire
+📢 Seguidores para WhatsApp
+🎟️ Compra de passe
+📱 Aplicativos e APKs
+🎮 Produtos digitais
+💰 Recarga de saldo
+🎁 Indicações e recompensas
+
+⚡ Atendimento automático, Pix e entrega automática nos produtos compatíveis!
+
+💜 BIEL VENDAS — SEU PEDIDO, NOSSA PRIORIDADE!
+
+👇 Acesse nosso bot:`,
+    url: 'https://wa.me/+558298018325?text=!start' 
+  }
 ];
 const askUrl = `https://wa.me/${WA}?text=${encodeURIComponent('Olá! Quero propor uma parceria com o Sashiro Bot.')}`;
 $('#pcAsk').href = $('#pcAsk2').href = askUrl;
