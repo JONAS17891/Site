@@ -2154,7 +2154,7 @@ import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/
 import { getFirestore, doc, setDoc, collection, query, where, limit, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
 /* >>> COLE AQUI o(s) UID(s) do dono. Ex.: ['AbC123...'] <<< */
-const OWNER_UIDS = [Bhfr7pM6RZWiWxzFteQtdhOh3Rt1];
+const OWNER_UIDS = ['hkwwCZqku0co3L3zs0yLenKOaSf2'];
 
 const app = getApp(), auth = getAuth(app), db = getFirestore(app);
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -2253,7 +2253,7 @@ function draw() {
   $('#rkList').innerHTML = list.length ? list.map(([uid, r], k) => card(uid, r, k + 1)).join('') : '<div class="card empty" style="grid-column:1/-1">Ninguém no ranking ainda.</div>';
 }
 
-onSnapshot(query(collection(db, 'rank'), limit(100)), s => { rows = {}; s.docs.forEach(d => rows[d.id] = d.data()); draw(); },
+onSnapshot(query(collection(db, 'rank'), limit(30)), s => { rows = {}; s.docs.forEach(d => rows[d.id] = d.data()); draw(); },
   e => { console.warn('[ranking]', e.code || e.message); $('#rkList').innerHTML = '<div class="card empty" style="grid-column:1/-1">Não consegui carregar o ranking. Publique as regras de rank.</div>'; });
 
 onAuthStateChanged(auth, u => {
