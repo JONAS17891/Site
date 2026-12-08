@@ -670,8 +670,20 @@ $('#revList').onclick = async e => {
 $('#btnPub').onclick = async () => {
   const title = $('#uTitle').value.trim(), text = $('#uText').value.trim();
   if (!title || !text) return say('Preencha título e texto.', true);
-  try { await addDoc(collection(db, 'updates'), { title, text, type:$('#uType').value, pinned:$('#uPin').checked, createdAt:serverTimestamp() });
-    $('#uTitle').value = ''; $('#uText').value = ''; $('#uPin').checked = false; say('Aviso publicado.'); loadUpdates(); } catch (e) { fail(e); }
+  const btn = $('#btnPub'); btn.disabled = true;
+  try {
+    const ref = await addDoc(collection(db, 'updates'), { title, text, type:$('#uType').value, pinned:$('#uPin').checked, createdAt:serverTimestamp() });
+    $('#uTitle').value = ''; $('#uText').value = ''; $('#uPin').checked = false; loadUpdates();
+    say('Aviso publicado. Enviando notificações…');
+    try {
+      const t = await auth.currentUser.getIdToken();
+      const r = await fetch('/api/avisar', { method:'POST', headers:{ 'Content-Type':'application/json', Authorization:'Bearer ' + t }, body:JSON.stringify({ id:ref.id }) });
+      const d = await r.json().catch(() => ({}));
+      if (r.ok) say('Aviso publicado e enviado para ' + (d.enviados || 0) + (d.enviados === 1 ? ' aparelho.' : ' aparelhos.'));
+      else say('Aviso publicado, mas o push falhou: ' + (d.error || r.status), true);
+    } catch (err) { console.error(err); say('Aviso publicado, mas não consegui enviar o push.', true); }
+  } catch (e) { fail(e); }
+  btn.disabled = false;
 };
 async function loadUpdates() {
   try {
