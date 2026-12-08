@@ -2118,5 +2118,172 @@ onAuthStateChanged(auth, u => {
   if (myDev()) suportado().then(ok => ok && ligar(true)).catch(() => {});
 });
 </script>
+ <!-- ============================================================
+  RANKING DE USUÁRIOS  (cole TUDO isto ANTES do </body>, depois dos outros blocos)
+  Cartões: posição, foto/banner/moldura do perfil, cargo (Usuário/Dono), plano,
+  usos, compras, apoio R$ e nível.
+
+  - compras e apoio: já funcionam (vêm das faturas pagas e do supportTotal).
+  - usos e xp: ficam em 0 até o bot mandar (campos rank/{uid}.usos e rank/{uid}.xp).
+  - DONO: cole seu UID em OWNER_UIDS abaixo. Ao entrar no site, seu UID aparece no
+    console do navegador (F12) como "[ranking] seu uid: ...".
+
+  REGRAS DO FIRESTORE (adicione):
+  match /rank/{uid} {
+    allow read: if true;
+    allow create: if request.auth != null && request.auth.uid == uid
+      && !('usos' in request.resource.data) && !('xp' in request.resource.data);
+    allow update: if request.auth != null && request.auth.uid == uid
+      && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['usos','xp']);
+  }
+============================================================ -->
+<style>
+#v-ranking{padding-bottom:60px}
+.rkg{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
+.rc{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:var(--r);background:var(--s1);--ac:#8b5cf6;transition:.45s var(--ease)}
+.rc:hover{border-color:rgba(var(--rgb),.55);transform:translateY(-3px);box-shadow:0 18px 40px -22px rgba(var(--rgb),.8)}
+.rc.me{box-shadow:0 0 0 1px var(--pri)}
+.rc.own{border-color:#fbbf24;box-shadow:0 0 0 1px rgba(251,191,36,.5),0 18px 40px -24px rgba(251,191,36,.6)}
+.rc .rban{height:92px;background:center/cover}
+.rc .rpos{position:absolute;top:12px;left:12px;z-index:2;min-width:40px;height:40px;padding:0 8px;display:grid;place-items:center;border:1px solid var(--line);border-radius:var(--r);background:rgba(0,0,0,.55);backdrop-filter:blur(6px);font:800 20px 'Barlow Condensed',sans-serif}
+.rc.own .rpos{border-color:#fbbf24;color:#fbbf24}
+.rc .rbody{padding:0 18px 18px;text-align:center}
+.rc .pav{position:relative}
+.rc h3{font-size:28px;font-weight:800;word-break:break-word}
+.rc .rbio{color:var(--faint);font-size:12.5px;margin:6px 0;min-height:18px;word-break:break-word}
+.rtags{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:8px 0 12px}
+.rtag{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border:1px solid var(--line);border-radius:99px;background:var(--s2);font-size:11px;font-weight:700;color:var(--dim)}
+.rtag.dono{border-color:#fbbf24;color:#fbbf24;background:rgba(251,191,36,.1)}
+.rtag.vip{border-color:var(--pri);color:#fff;background:rgba(var(--rgb),.2)}
+.rtag .ic{width:12px;height:12px}
+.rpt{display:flex;align-items:center;justify-content:center;gap:8px;padding:9px;margin-bottom:10px;border:1px solid rgba(61,220,151,.4);border-radius:var(--r);background:rgba(61,220,151,.08);color:var(--ok);font-size:11.5px;font-weight:700}
+.rpt .ic{width:13px;height:13px}
+.rs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rs div{padding:10px 6px;border:1px solid var(--line);border-radius:var(--r);background:var(--s2)}
+.rs b{display:block;font:800 22px/1.1 'Barlow Condensed',sans-serif}
+.rs small{display:block;margin-top:3px;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.rs .lv b{color:var(--pri2)}
+.rmini{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+</style>
+
+<script type="module">
+import { getApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+import { getFirestore, doc, setDoc, collection, query, where, limit, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+/* >>> COLE AQUI o(s) UID(s) do dono. Ex.: ['AbC123...'] <<< */
+const OWNER_UIDS = [];
+
+const app = getApp(), auth = getAuth(app), db = getFirestore(app);
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const ic = n => `<svg class="ic"><use href="#i-${n}"/></svg>`;
+const R = v => 'R$ ' + Number(v || 0).toFixed(2).replace('.', ',');
+const num = v => { v = Math.max(0, Math.floor(Number(v) || 0)); return v >= 1000 ? (v / 1000).toFixed(1).replace('.', ',').replace(',0', '') + ' mil' : String(v); };
+const BNS = { aurora:'linear-gradient(135deg,#3b2a78,#8b5cf6)', noite:'linear-gradient(135deg,#0d1020,#2c1f5e)', neon:'linear-gradient(135deg,#c2428a,#8b5cf6)', grafite:'linear-gradient(135deg,#1a1a21,#34343f)' };
+const FRS = ['none', 'ring', 'double', 'glow', 'pulse'];
+
+/* Pontos e nível (fórmula só do site; muda aqui sem mexer no banco) */
+const pontos = r => Math.floor((Number(r.xp) || 0) + (Number(r.usos) || 0) + (Number(r.compras) || 0) * 50 + Math.floor(Number(r.apoio) || 0) * 10);
+const nivel = r => 1 + Math.floor(Math.sqrt(pontos(r) / 25));
+const isOwner = uid => OWNER_UIDS.includes(uid);
+
+/* ---------- estrutura (menu + página) ---------- */
+const link = document.createElement('a');
+link.href = '#ranking'; link.dataset.v = 'ranking'; link.innerHTML = ic('trophy') + 'Ranking';
+const pc = $('.nav a[data-v="parcerias"]'); pc ? pc.after(link) : $('.nav').append(link);
+$('.wrap').insertAdjacentHTML('beforeend', `<section class="view" id="v-ranking">
+  <p class="lead">Quem mais usa, compra e apoia o Sashiro. Seu cartão usa a foto, o banner e a moldura do seu Perfil.</p>
+  <div class="rmini"><span class="tagok"><i></i><span id="rkTotal">0 pessoas</span></span><span class="dt" id="rkMine"></span></div>
+  <div class="rkg" id="rkList"><div class="card empty" style="grid-column:1/-1">Carregando…</div></div>
+</section>`);
+
+function show() {
+  if (location.hash !== '#ranking') return;
+  $$('.view').forEach(v => v.classList.toggle('on', v.id === 'v-ranking'));
+  $$('.nav a[data-v]').forEach(a => a.classList.toggle('on', a.dataset.v === 'ranking'));
+  $('#topTitle').textContent = 'Ranking';
+}
+addEventListener('hashchange', show); show();
+
+/* ---------- dados ---------- */
+let user = null, ud = {}, invoices = [], rows = {}, unsubs = [], sig = '', timer = null;
+
+function mine() {
+  if (!user) return null;
+  const now = Date.now(), perm = ud.planPermanent === true, exp = Number(ud.planExpiresAt) || 0;
+  const active = !!ud.plan && (perm || exp > now), plan = active ? String(ud.plan) : '';
+  return {
+    name: String(ud.nickname || user.displayName || 'Usuário').slice(0, 30),
+    photo: String(user.photoURL || ''),
+    avatarImg: String(ud.avatarImg || ''), bannerImg: String(ud.bannerImg || ''),
+    accent: String(ud.accent || '#8b5cf6'), banner: String(ud.banner || 'aurora'), frame: String(ud.frame || 'ring'),
+    emoji: String(ud.emoji || ''), bio: String(ud.bio || '').slice(0, 140),
+    plan, vip: ud.vip === true || /vip/i.test(plan),
+    compras: invoices.filter(i => i.status === 'paid' && (!i.kind || i.kind === 'plan')).length,
+    apoio: Math.round((Number(ud.supportTotal) || 0) * 100) / 100
+  };
+}
+/* grava só o cartão público do próprio usuário (usos e xp ficam para o bot) */
+function publicar() {
+  const m = mine(); if (!m) return;
+  const s = JSON.stringify(m); if (s === sig) return; sig = s;
+  clearTimeout(timer);
+  timer = setTimeout(() => setDoc(doc(db, 'rank', user.uid), { ...m, updatedAt: serverTimestamp() }, { merge: true }).catch(e => { sig = ''; console.warn('[ranking] não gravei seu cartão:', e.code || e.message); }), 1200);
+}
+
+/* ---------- desenho ---------- */
+function card(uid, r, pos) {
+  const own = isOwner(uid), me = !!user && uid === user.uid;
+  const ac = /^#[0-9a-f]{6}$/i.test(r.accent || '') ? r.accent : '#8b5cf6';
+  const fr = FRS.includes(r.frame) ? r.frame : 'ring';
+  const bi = /^data:image\//.test(r.bannerImg || '') ? `url("${r.bannerImg}")` : (BNS[r.banner] || BNS.aurora);
+  const ph = /^data:image\//.test(r.avatarImg || '') ? r.avatarImg : (/^https:\/\//.test(r.photo || '') ? r.photo : '');
+  const plan = r.plan ? `Plano ${r.plan}` : 'Sem plano';
+  return `<div class="rc ${own ? 'own' : ''} ${me ? 'me' : ''}" style="--ac:${ac}">
+    <span class="rpos">${pos}º</span>
+    <div class="rban" style="background:${bi};background-size:cover;background-position:center"></div>
+    <div class="rbody">
+      <div class="pav f-${fr}" style="background-image:${ph ? `url('${esc(ph)}')` : 'none'}"></div>
+      <h3>${esc(r.name || 'Usuário')}</h3>
+      <div class="rbio">${esc(r.bio || '')}</div>
+      <div class="rtags">
+        <span class="rtag ${own ? 'dono' : ''}">${ic(own ? 'vip' : 'user')}${own ? 'Dono' : 'Usuário'}</span>
+        <span class="rtag ${r.vip ? 'vip' : ''}">${ic(r.vip ? 'vip' : 'shield')}${esc(plan)}</span>
+        ${r.emoji ? `<span class="rtag">${esc(r.emoji)}</span>` : ''}
+      </div>
+      <div class="rpt">${ic('spark')}${num(pontos(r))} pontos</div>
+      <div class="rs">
+        <div><b>${num(r.usos)}</b><small>Usos</small></div>
+        <div><b>${num(r.compras)}</b><small>Compras</small></div>
+        <div><b>${R(r.apoio)}</b><small>Apoio R$</small></div>
+        <div class="lv"><b>${nivel(r)}</b><small>Nível</small></div>
+      </div></div></div>`;
+}
+function draw() {
+  const all = { ...rows }, m = mine();
+  if (m) all[user.uid] = { ...(all[user.uid] || {}), ...m };       /* seu cartão atualiza na hora */
+  const list = Object.entries(all).sort((a, b) =>
+    (isOwner(b[0]) - isOwner(a[0])) || (pontos(b[1]) - pontos(a[1])) || String(a[1].name).localeCompare(String(b[1].name)));
+  $('#rkTotal').textContent = list.length + (list.length === 1 ? ' pessoa' : ' pessoas');
+  const i = user ? list.findIndex(x => x[0] === user.uid) : -1;
+  $('#rkMine').textContent = i >= 0 ? `Você está em ${i + 1}º lugar` : (user ? '' : 'Entre com o Google para aparecer no ranking.');
+  $('#rkList').innerHTML = list.length ? list.map(([uid, r], k) => card(uid, r, k + 1)).join('') : '<div class="card empty" style="grid-column:1/-1">Ninguém no ranking ainda.</div>';
+}
+
+onSnapshot(query(collection(db, 'rank'), limit(100)), s => { rows = {}; s.docs.forEach(d => rows[d.id] = d.data()); draw(); },
+  e => { console.warn('[ranking]', e.code || e.message); $('#rkList').innerHTML = '<div class="card empty" style="grid-column:1/-1">Não consegui carregar o ranking. Publique as regras de rank.</div>'; });
+
+onAuthStateChanged(auth, u => {
+  unsubs.forEach(f => f()); unsubs = [];
+  user = u; ud = {}; invoices = []; sig = '';
+  if (u) {
+    console.info('[ranking] seu uid:', u.uid);
+    unsubs.push(onSnapshot(doc(db, 'users', u.uid), s => { ud = s.exists() ? s.data() : {}; publicar(); draw(); }, () => {}));
+    unsubs.push(onSnapshot(query(collection(db, 'invoices'), where('uid', '==', u.uid)), s => { invoices = s.docs.map(d => d.data()); publicar(); draw(); }, () => {}));
+  }
+  draw();
+});
+</script>
 </body>
 </html>
