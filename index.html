@@ -564,7 +564,6 @@ textarea:focus,input.f:focus,select.f:focus,.search input:focus{outline:0;border
     <a href="#perfil" data-v="perfil"><svg class="ic"><use href="#i-user"/></svg>Perfil</a>
     <a href="#vip" data-v="vip"><svg class="ic"><use href="#i-vip"/></svg>VIP</a>
     <a href="#termos" data-v="termos"><svg class="ic"><use href="#i-doc"/></svg>Termos</a>
-    <a href="#config" data-v="config"><svg class="ic"><use href="#i-cog"/></svg>Configurações</a>
     <a href="/"><svg class="ic"><use href="#i-home"/></svg>Site inicial<svg class="ic ext"><use href="#i-ext"/></svg></a>
   </nav>
   <div class="me">
@@ -990,7 +989,7 @@ function invStatus(i) {
 }
 
 /* ================= Rota e abas em dock ================= */
-const TITLES = { dashboard:'Dashboard', planos:'Planos', comandos:'Comandos', numeros:'Números virtuais', updates:'Atualizações', avaliacoes:'Avaliações', parcerias:'Parcerias', faturas:'Faturas', apoiar:'Apoiar', perfil:'Perfil', vip:'VIP', termos:'Termos', config:'Configurações' };
+const TITLES = { dashboard:'Dashboard', planos:'Planos', comandos:'Comandos', numeros:'Números virtuais', updates:'Atualizações', avaliacoes:'Avaliações', parcerias:'Parcerias', faturas:'Faturas', apoiar:'Apoiar', perfil:'Perfil', vip:'VIP', termos:'Termos'};
 const SEEN = 'sashiro-upd-seen';
 function route(keepScroll) {
   let id = location.hash.slice(1); if (!TITLES[id]) id = 'dashboard';
