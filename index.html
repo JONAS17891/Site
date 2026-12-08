@@ -2159,6 +2159,7 @@ import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/
 import { getFirestore, doc, setDoc, collection, query, where, limit, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
 /* >>> COLE AQUI o(s) UID(s) do dono. Ex.: ['AbC123...'] <<< */
+const TOP = 10; /* quantos aparecem no ranking */
 const OWNER_UIDS = ['hkwwCZqku0co3L3zs0yLenKOaSf2'];
 
 const app = getApp(), auth = getAuth(app), db = getFirestore(app);
@@ -2253,10 +2254,10 @@ function draw() {
   if (m) all[user.uid] = { ...(all[user.uid] || {}), ...m };       /* seu cartão atualiza na hora */
   const list = Object.entries(all).sort((a, b) =>
     (isOwner(b[0]) - isOwner(a[0])) || (pontos(b[1]) - pontos(a[1])) || String(a[1].name).localeCompare(String(b[1].name)));
-  $('#rkTotal').textContent = list.length + (list.length === 1 ? ' pessoa' : ' pessoas');
+  $('#rkTotal').textContent = list.length > TOP ? `Top ${TOP} de ${list.length} pessoas` : list.length + (list.length === 1 ? ' pessoa' : ' pessoas');
   const i = user ? list.findIndex(x => x[0] === user.uid) : -1;
   $('#rkMine').textContent = i >= 0 ? `Você está em ${i + 1}º lugar` : (user ? '' : 'Entre com o Google para aparecer no ranking.');
-  $('#rkList').innerHTML = list.length ? list.map(([uid, r], k) => card(uid, r, k + 1)).join('') : '<div class="card empty" style="grid-column:1/-1">Ninguém no ranking ainda.</div>';
+  $('#rkList').innerHTML = list.length ? list.slice(0, TOP).map(([uid, r], k) => card(uid, r, k + 1)).join('') : '<div class="card empty" style="grid-column:1/-1">Ninguém no ranking ainda.</div>';
 }
 
 onSnapshot(query(collection(db, 'rank'), limit(30)), s => { rows = {}; s.docs.forEach(d => rows[d.id] = d.data()); draw(); },
