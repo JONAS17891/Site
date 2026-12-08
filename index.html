@@ -2151,6 +2151,29 @@ onAuthStateChanged(auth, u => {
 .rkcard>.rkbody{display:block;width:100%;box-sizing:border-box;min-width:0}
 .rkst div{min-width:0;overflow:hidden}
 .rkst b{white-space:nowrap;font-size:clamp(17px,5vw,22px)}
+.rkmini{align-items:center}
+/* ===== Estilos de perfil (usados no Ranking e na prévia do Perfil) ===== */
+.pav{position:relative}
+.pav.f-square{border-radius:24px;box-shadow:0 0 0 3px var(--ac)}
+.pav.f-dashed{box-shadow:none;outline:3px dashed var(--ac);outline-offset:3px}
+.pav.f-rainbow::after,.pav.f-neon::after{content:'';position:absolute;inset:-8px;border-radius:50%;pointer-events:none}
+.pav.f-rainbow::after{background:conic-gradient(#ff5f6d,#ffc371,#47e891,#4facfe,#a78bfa,#ff5f6d);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));animation:spinfx 3s linear infinite}
+.pav.f-neon{box-shadow:0 0 0 3px var(--ac),0 0 14px 3px var(--ac),0 0 36px 8px var(--ac);animation:neonfx 2.2s ease-in-out infinite}
+.bn-galaxy{background:linear-gradient(120deg,#0f0c29,#302b63,#6d28d9,#24243e,#0f0c29)!important;background-size:300% 300%!important;animation:bnpan 9s ease infinite}
+.bn-lava{background:linear-gradient(120deg,#7f1d1d,#f97316,#fbbf24,#ef4444,#7f1d1d)!important;background-size:300% 300%!important;animation:bnpan 7s ease infinite}
+.nfx-gradient{background:linear-gradient(90deg,var(--ac),#fff 80%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nfx-shine{background:linear-gradient(100deg,var(--ac) 20%,#fff 45%,var(--ac) 70%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shinefx 2.6s linear infinite}
+.fx-grid{background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.6px);background-size:18px 18px}
+.fx-aurora{box-shadow:0 0 0 1px var(--ac),0 0 30px -8px var(--ac)}
+.fx-aurora::after,.fx-sparkle::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:1}
+.fx-aurora::after{background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.11) 50%,transparent 70%);background-size:250% 100%;animation:sweepfx 4s linear infinite}
+.fx-sparkle::after{background:radial-gradient(2px 2px at 20% 30%,#fff,transparent),radial-gradient(2px 2px at 72% 18%,#fff,transparent),radial-gradient(1.5px 1.5px at 86% 58%,#fff,transparent),radial-gradient(2px 2px at 34% 76%,#fff,transparent),radial-gradient(1.5px 1.5px at 55% 48%,#fff,transparent);animation:twkfx 2.4s ease-in-out infinite}
+@keyframes spinfx{to{transform:rotate(360deg)}}
+@keyframes neonfx{50%{box-shadow:0 0 0 3px var(--ac),0 0 8px 2px var(--ac),0 0 20px 4px var(--ac)}}
+@keyframes bnpan{50%{background-position:100% 50%}}
+@keyframes shinefx{to{background-position:-220% 0}}
+@keyframes sweepfx{to{background-position:-250% 0}}
+@keyframes twkfx{50%{opacity:.25}}
 </style>
 
 <script type="module">
@@ -2160,7 +2183,7 @@ import { getFirestore, doc, setDoc, collection, query, where, limit, onSnapshot,
 
 /* >>> COLE AQUI o(s) UID(s) do dono. Ex.: ['AbC123...'] <<< */
 const TOP = 10; /* quantos aparecem no ranking */
-const OWNER_UIDS = ['Bhfr7pM6RZWiWxzFteQtdhOh3Rt1'];
+const OWNER_UIDS = ['hkwwCZqku0co3L3zs0yLenKOaSf2'];
 
 const app = getApp(), auth = getAuth(app), db = getFirestore(app);
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -2168,8 +2191,9 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt
 const ic = n => `<svg class="ic"><use href="#i-${n}"/></svg>`;
 const R = v => 'R$ ' + Number(v || 0).toFixed(2).replace('.', ',');
 const num = v => { v = Math.max(0, Math.floor(Number(v) || 0)); return v >= 1000 ? (v / 1000).toFixed(1).replace('.', ',').replace(',0', '') + ' mil' : String(v); };
-const BNS = { aurora:'linear-gradient(135deg,#3b2a78,#8b5cf6)', noite:'linear-gradient(135deg,#0d1020,#2c1f5e)', neon:'linear-gradient(135deg,#c2428a,#8b5cf6)', grafite:'linear-gradient(135deg,#1a1a21,#34343f)' };
-const FRS = ['none', 'ring', 'double', 'glow', 'pulse'];
+const BNS = { aurora:'linear-gradient(135deg,#3b2a78,#8b5cf6)', noite:'linear-gradient(135deg,#0d1020,#2c1f5e)', neon:'linear-gradient(135deg,#c2428a,#8b5cf6)', grafite:'linear-gradient(135deg,#1a1a21,#34343f)', oceano:'linear-gradient(135deg,#0c4a6e,#0ea5e9)', esmeralda:'linear-gradient(135deg,#064e3b,#10b981)', sunset:'linear-gradient(135deg,#7c2d12,#f97316 55%,#ec4899)', rosa:'linear-gradient(135deg,#831843,#ec4899)' };
+const VBN = ['galaxy', 'lava'], NFX = ['none', 'gradient', 'shine'], FX = ['none', 'grid', 'aurora', 'sparkle'];
+const FRS = ['none', 'ring', 'double', 'square', 'dashed', 'glow', 'pulse', 'rainbow', 'neon'];
 
 /* Pontos e nível (fórmula só do site; muda aqui sem mexer no banco) */
 const pontos = r => Math.floor((Number(r.xp) || 0) + (Number(r.usos) || 0) + (Number(r.compras) || 0) * 50 + Math.floor(Number(r.apoio) || 0) * 10);
@@ -2182,7 +2206,7 @@ link.href = '#ranking'; link.dataset.v = 'ranking'; link.innerHTML = ic('trophy'
 const pc = $('.nav a[data-v="parcerias"]'); pc ? pc.after(link) : $('.nav').append(link);
 $('.wrap').insertAdjacentHTML('beforeend', `<section class="view" id="v-ranking">
   <p class="lead">Quem mais usa, compra e apoia o Sashiro. Seu cartão usa a foto, o banner e a moldura do seu Perfil.</p>
-  <div class="rkmini"><span class="tagok"><i></i><span id="rkTotal">0 pessoas</span></span><span class="dt" id="rkMine"></span></div>
+  <div class="rkmini"><span class="tagok"><i></i><span id="rkTotal">0 pessoas</span></span><span class="dt" id="rkMine"></span><a class="btn" href="#perfil" style="margin-left:auto">Personalizar perfil</a></div>
   <div class="rkg" id="rkList"><div class="card empty" style="grid-column:1/-1">Carregando…</div></div>
 </section>`);
 
@@ -2206,6 +2230,7 @@ function mine() {
     photo: String(user.photoURL || ''),
     avatarImg: String(ud.avatarImg || ''), bannerImg: String(ud.bannerImg || ''),
     accent: String(ud.accent || '#8b5cf6'), banner: String(ud.banner || 'aurora'), frame: String(ud.frame || 'ring'),
+    nameFx: String(ud.nameFx || 'none'), fx: String(ud.fx || 'none'),
     emoji: String(ud.emoji || ''), bio: String(ud.bio || '').slice(0, 140),
     plan, vip: ud.vip === true || /vip/i.test(plan),
     compras: invoices.filter(i => i.status === 'paid' && (!i.kind || i.kind === 'plan')).length,
@@ -2228,13 +2253,15 @@ function card(uid, r, pos) {
   const okImg = x => /^data:image\/[a-z+.-]+;base64,[A-Za-z0-9+/=]+$/i.test(x || '');
   const bi = okImg(r.bannerImg) ? `url('${r.bannerImg}')` : (BNS[r.banner] || BNS.aurora);
   const ph = okImg(r.avatarImg) ? r.avatarImg : (/^https:\/\//.test(r.photo || '') ? r.photo : '');
+  const bnCls = !okImg(r.bannerImg) && VBN.includes(r.banner) ? ' bn-' + r.banner : '', bnSty = bnCls ? '' : `background:${bi};background-size:cover;background-position:center`;
+  const nf = NFX.includes(r.nameFx) ? r.nameFx : 'none', fx = FX.includes(r.fx) ? r.fx : 'none';
   const plan = r.plan ? `Plano ${r.plan}` : 'Sem plano';
-  return `<div class="rkcard ${own ? 'rkown' : ''} ${me ? 'rkme' : ''}" style="--ac:${ac}">
-    <span class="rkpos">${pos}º</span>
-    <div class="rkban" style="background:${bi};background-size:cover;background-position:center"></div>
+  return `<div class="rkcard ${own ? 'rkown' : ''} ${me ? 'rkme' : ''} fx-${fx}" style="--ac:${ac}">
+    <span class="rkpos">${typeof pos === 'number' ? pos + 'º' : pos}</span>
+    <div class="rkban${bnCls}" style="${bnSty}"></div>
     <div class="rkbody">
       <div class="pav f-${fr}" style="background-image:${ph ? `url('${esc(ph)}')` : 'none'}"></div>
-      <h3>${esc(r.name || 'Usuário')}</h3>
+      <h3 class="nfx-${nf}">${esc(r.name || 'Usuário')}</h3>
       <div class="rkbio">${esc(r.bio || '')}</div>
       <div class="rktags">
         <span class="rktag ${own ? 'dono' : ''}">${ic(own ? 'vip' : 'user')}${own ? 'Dono' : 'Usuário'}</span>
@@ -2260,6 +2287,7 @@ function draw() {
   $('#rkList').innerHTML = list.length ? list.slice(0, TOP).map(([uid, r], k) => card(uid, r, k + 1)).join('') : '<div class="card empty" style="grid-column:1/-1">Ninguém no ranking ainda.</div>';
 }
 
+window.sashiroCard = card; window.sashiroMine = mine;
 onSnapshot(query(collection(db, 'rank'), limit(30)), s => { rows = {}; s.docs.forEach(d => rows[d.id] = d.data()); draw(); },
   e => { console.warn('[ranking]', e.code || e.message); $('#rkList').innerHTML = '<div class="card empty" style="grid-column:1/-1">Não consegui carregar o ranking. Publique as regras de rank.</div>'; });
 
@@ -2271,6 +2299,188 @@ onAuthStateChanged(auth, u => {
     unsubs.push(onSnapshot(doc(db, 'users', u.uid), s => { ud = s.exists() ? s.data() : {}; publicar(); draw(); }, () => {}));
     unsubs.push(onSnapshot(query(collection(db, 'invoices'), where('uid', '==', u.uid)), s => { invoices = s.docs.map(d => d.data()); publicar(); draw(); }, () => {}));
   }
+  draw();
+});
+</script>
+<style>
+#pfBox{display:none!important}
+#pfNew[hidden]{display:none}
+.pe{display:grid;grid-template-columns:1fr 360px;gap:16px;align-items:start}
+.pe-side{position:sticky;top:84px}
+.pe-side .rkcard{max-width:360px}
+.pe .psec{margin-bottom:14px}
+.pe .fbody{padding:20px 22px}
+.pe .fbody>label,.pe .sub{margin-bottom:16px}
+.pe .sub{display:block;font-size:11px;font-weight:600;color:var(--faint);text-transform:uppercase;letter-spacing:.08em}
+.pe .sub em{font-style:normal;color:var(--pri2);text-transform:none;letter-spacing:0;margin-left:6px}
+.pe .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin-top:8px}
+.pt{position:relative;display:flex;flex-direction:column;align-items:center;gap:7px;padding:10px 6px 9px;border:1px solid var(--line);border-radius:var(--r);background:var(--s2);font-size:11.5px;font-weight:600;color:var(--dim);text-transform:none;letter-spacing:0;transition:.35s var(--ease)}
+.pt:hover{border-color:var(--pri);transform:translateY(-2px)}
+.pt.on{border-color:var(--pri);background:rgba(var(--rgb),.16);color:#fff;box-shadow:0 0 0 1px var(--pri)}
+.pt .vtag{position:absolute;top:5px;right:5px;display:flex;align-items:center;gap:3px;padding:1px 6px;border-radius:99px;font-size:9px;font-weight:800;color:#fbbf24;background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.45)}
+.pt .vtag .ic{width:9px;height:9px}
+.pt .bnsw{width:100%;height:34px;border-radius:6px;background-size:cover}
+.pt .pav{width:38px;height:38px;margin:4px 0;border-width:2px}
+.pt .pav::after{inset:-5px!important}
+.pt .nm{font:800 18px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;padding:7px 0 2px;--ac:#8b5cf6}
+.pt .fxs{width:100%;height:34px;border-radius:6px;border:1px solid var(--line);background:var(--s1);position:relative;overflow:hidden;--ac:#8b5cf6}
+.sws{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;align-items:center}
+.sws .sw{width:32px;height:32px;border-radius:50%!important;padding:0!important;border:3px solid transparent!important}.sws .sw.on{border-color:#fff!important}
+.sws .cust{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--dim);text-transform:none;letter-spacing:0}
+.sws .cust input{width:36px;height:30px;border:0;background:none;padding:0}
+.pnote{display:none;margin-bottom:14px;padding:12px 14px;border:1px dashed rgba(251,191,36,.5);border-radius:var(--r);background:rgba(251,191,36,.07);font-size:13px;color:var(--dim)}
+.pnote.on{display:block}.pnote a{color:#fbbf24;font-weight:700;text-decoration:underline}
+@media(max-width:980px){.pe{grid-template-columns:1fr}.pe-side{position:static;order:-1}}
+</style>
+
+<script type="module">
+import { getApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+const app = getApp(), auth = getAuth(app), db = getFirestore(app);
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const ic = n => `<svg class="ic"><use href="#i-${n}"/></svg>`;
+const okImg = x => /^data:image\/[a-z+.-]+;base64,[A-Za-z0-9+/=]+$/i.test(x || '');
+
+/* ---------- opções (as listas VIP precisam bater com o firestore.rules) ---------- */
+const ACS = ['#8b5cf6','#ff5fa8','#7fe3ff','#3ddc97','#fbbf24','#f97316','#ef4444','#3b82f6','#a3e635','#e5e7eb'];
+const BNF = { aurora:'Aurora', noite:'Noite', neon:'Neon', grafite:'Grafite', oceano:'Oceano', esmeralda:'Esmeralda', sunset:'Pôr do sol', rosa:'Rosa' };
+const BNG = { aurora:'linear-gradient(135deg,#3b2a78,#8b5cf6)', noite:'linear-gradient(135deg,#0d1020,#2c1f5e)', neon:'linear-gradient(135deg,#c2428a,#8b5cf6)', grafite:'linear-gradient(135deg,#1a1a21,#34343f)', oceano:'linear-gradient(135deg,#0c4a6e,#0ea5e9)', esmeralda:'linear-gradient(135deg,#064e3b,#10b981)', sunset:'linear-gradient(135deg,#7c2d12,#f97316 55%,#ec4899)', rosa:'linear-gradient(135deg,#831843,#ec4899)' };
+const BNV = { galaxy:'Galáxia', lava:'Lava' };
+const FRF = { none:'Sem moldura', ring:'Anel', double:'Duplo', square:'Quadrada', dashed:'Tracejada' };
+const FRV = { glow:'Brilho', pulse:'Pulso', rainbow:'Arco-íris', neon:'Neon' };
+const NFF = { none:'Normal', gradient:'Degradê' }, NFV = { shine:'Brilho' };
+const FXF = { none:'Nenhum', grid:'Grade' }, FXV = { aurora:'Aurora', sparkle:'Brilhos' };
+const STATUS = ['Noturno','Jogando','Em chamas','Dono de grupo','Fã do Sashiro','Programando','Ouvindo música','Ocupado','Gamer','Criativo','Sumido'];
+const DEF = { nick:'', bio:'', emoji:'', accent:'#8b5cf6', banner:'aurora', frame:'ring', nameFx:'none', fx:'none', av:'', bi:'' };
+const isVipVal = (k, v) => k === 'frame' ? v in FRV : k === 'banner' ? v in BNV : k === 'nameFx' ? v in NFV : k === 'fx' ? v in FXV : k === 'accent' ? !ACS.includes(v) : false;
+
+/* ---------- estrutura ---------- */
+const host = $('#pf-conta') || $('#v-perfil');
+const wrap = document.createElement('div'); wrap.id = 'pfNew'; wrap.hidden = true;
+wrap.innerHTML = `<div class="pe"><div>
+  <div class="psec"><div class="hd"><span class="ico">${ic('user')}</span><div><h3>Foto e banner</h3><small>Envie suas imagens ou use a foto do Google.</small></div></div><div class="fbody">
+    <span class="sub">Foto de perfil</span>
+    <div class="up"><span class="av" id="neAv"></span><label class="btn ghost" style="margin:0;cursor:pointer">Enviar imagem<input type="file" accept="image/*" id="neFAv"></label><button class="btn ghost" id="neRmAv" type="button">Usar foto do Google</button></div>
+    <span class="sub" style="margin-top:18px">Banner</span>
+    <div class="up"><span class="bn" id="neBn"></span><label class="btn ghost" style="margin:0;cursor:pointer">Enviar imagem<input type="file" accept="image/*" id="neFBn"></label><button class="btn ghost" id="neRmBn" type="button">Remover</button></div>
+  </div></div>
+  <div class="psec"><div class="hd"><span class="ico">${ic('spark')}</span><div><h3>Identidade</h3><small>Como você aparece no ranking.</small></div></div><div class="fbody">
+    <label>Apelido<input class="f" id="neNick" maxlength="30" placeholder="Como você quer ser chamado"></label>
+    <label>Bio<textarea id="neBio" maxlength="140" placeholder="Fale um pouco sobre você (até 140 caracteres)"></textarea></label>
+    <label style="margin:0">Status<select class="f" id="neEmoji"><option value="">Nenhum</option>${STATUS.map(x => `<option>${x}</option>`).join('')}</select></label>
+  </div></div>
+  <div class="psec"><div class="hd"><span class="ico">${ic('vip')}</span><div><h3>Estilo do cartão</h3><small>A maioria é grátis. Itens com <b style="color:#fbbf24">VIP</b> você pode testar na prévia.</small></div></div><div class="fbody">
+    <div class="pnote" id="neNote">Você está vendo uma prévia de item <b>VIP</b>. Ela só fica salva depois de <a href="#vip">ativar o VIP</a>.</div>
+    <span class="sub">Cor de destaque</span><div class="sws" id="neAc"></div>
+    <span class="sub" style="margin-top:20px">Banner padrão <em>(quando não há imagem)</em></span><div class="tiles" id="neBnT"></div>
+    <span class="sub" style="margin-top:20px">Moldura da foto</span><div class="tiles" id="neFr"></div>
+    <span class="sub" style="margin-top:20px">Estilo do nome</span><div class="tiles" id="neNf"></div>
+    <span class="sub" style="margin-top:20px">Efeito do cartão</span><div class="tiles" id="neFx"></div>
+  </div></div>
+  <div class="msg" id="neMsg"></div>
+  <div class="row"><button class="btn" id="neSave" type="button">Salvar perfil</button><a class="btn ghost" href="#ranking">Ver no ranking</a></div>
+</div><div class="pe-side"><span class="lbl" style="display:block;margin-bottom:8px">Prévia ao vivo</span><div id="nePrev"></div></div></div>`;
+host.append(wrap);
+
+/* ---------- estado ---------- */
+let user = null, ud = {}, p = { ...DEF }, init = false, unsub = null, preview = false;
+const isVip = () => {
+  const now = Date.now(), perm = ud.planPermanent === true, exp = Number(ud.planExpiresAt) || 0;
+  const plan = !!ud.plan && (perm || exp > now) && /vip/i.test(ud.plan);
+  return !!user && (plan || (ud.vip === true && (!ud.vipUntil || Number(ud.vipUntil) > now)));
+};
+
+const vtag = () => `<span class="vtag">${ic('vip')}VIP</span>`;
+const tile = (k, v, label, inner, vip) => `<button type="button" class="pt ${p[k] === v ? 'on' : ''}" data-k="${k}" data-v="${v}">${vip ? vtag() : ''}${inner}<span>${label}</span></button>`;
+const photo = () => (okImg(p.av) ? p.av : (user?.photoURL || ''));
+
+function draw() {
+  if (!user) return;
+  const vip = isVip(), ph = photo(), ac = p.accent;
+  $('#neAc').innerHTML = ACS.map(c => `<button type="button" class="sw ${p.accent === c ? 'on' : ''}" data-k="accent" data-v="${c}" style="background:${c}" aria-label="Cor ${c}"></button>`).join('')
+    + `<span class="cust">${vip ? '' : vtag()}<input type="color" id="neCust" value="${/^#[0-9a-f]{6}$/i.test(ac) ? ac : '#8b5cf6'}">Cor livre${!ACS.includes(ac) ? ' ✓' : ''}</span>`;
+  const bn = (o, vi) => Object.entries(o).map(([k, l]) => tile('banner', k, l, `<span class="bnsw ${vi ? 'bn-' + k : ''}" style="${vi ? '' : 'background:' + BNG[k]}"></span>`, vi)).join('');
+  $('#neBnT').innerHTML = bn(BNF, false) + bn(BNV, true);
+  const fr = (o, vi) => Object.entries(o).map(([k, l]) => tile('frame', k, l, `<span class="pav f-${k}" style="--ac:${ac};background-image:${ph ? `url('${esc(ph)}')` : 'none'}"></span>`, vi)).join('');
+  $('#neFr').innerHTML = fr(FRF, false) + fr(FRV, true);
+  const nf = (o, vi) => Object.entries(o).map(([k, l]) => tile('nameFx', k, l, `<b class="nm nfx-${k}" style="--ac:${ac}">Nome</b>`, vi)).join('');
+  $('#neNf').innerHTML = nf(NFF, false) + nf(NFV, true);
+  const fx = (o, vi) => Object.entries(o).map(([k, l]) => tile('fx', k, l, `<span class="fxs fx-${k}" style="--ac:${ac}"></span>`, vi)).join('');
+  $('#neFx').innerHTML = fx(FXF, false) + fx(FXV, true);
+  preview = !vip && ['accent', 'banner', 'frame', 'nameFx', 'fx'].some(k => isVipVal(k, p[k]));
+  $('#neNote').classList.toggle('on', preview);
+  const set = (el, src, f) => { el.style.backgroundImage = src ? `url("${src}")` : ''; el.textContent = src ? '' : f; };
+  set($('#neAv'), ph, (user.displayName || '?')[0]);
+  const bnEl = $('#neBn'); bnEl.style.background = okImg(p.bi) ? `url("${p.bi}") center/cover` : (BNG[p.banner] || (p.banner === 'lava' ? 'linear-gradient(135deg,#7f1d1d,#f97316)' : 'linear-gradient(135deg,#0f0c29,#6d28d9)'));
+  if (window.sashiroCard && window.sashiroMine) {
+    const r = { ...window.sashiroMine(), name: p.nick || user.displayName || 'Usuário', photo: user.photoURL || '', avatarImg: p.av, bannerImg: p.bi, accent: p.accent, banner: p.banner, frame: p.frame, nameFx: p.nameFx, fx: p.fx, emoji: p.emoji, bio: p.bio };
+    $('#nePrev').innerHTML = window.sashiroCard(user.uid, r, '—');
+  }
+}
+
+/* ---------- interação ---------- */
+$('#pfNew').addEventListener('click', e => {
+  const b = e.target.closest('[data-k]'); if (!b) return;
+  p[b.dataset.k] = b.dataset.v; $('#neMsg').textContent = ''; draw();
+});
+$('#pfNew').addEventListener('input', e => {
+  if (e.target.id === 'neCust') { p.accent = e.target.value; $('#neMsg').textContent = ''; return draw(); }
+  if (e.target.id === 'neNick') p.nick = e.target.value;
+  if (e.target.id === 'neBio') p.bio = e.target.value;
+  if (e.target.id === 'neEmoji') p.emoji = e.target.value;
+  draw();
+});
+function toImg(file, w, h) {
+  return new Promise((ok, no) => {
+    const r = new FileReader(); r.onerror = no;
+    r.onload = () => { const i = new Image(); i.onerror = no; i.onload = () => {
+      const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d');
+      x.fillStyle = '#15112a'; x.fillRect(0, 0, w, h);
+      const s = Math.max(w / i.width, h / i.height), dw = i.width * s, dh = i.height * s;
+      x.drawImage(i, (w - dw) / 2, (h - dh) / 2, dw, dh); ok(c.toDataURL('image/jpeg', .82)); }; i.src = r.result; };
+    r.readAsDataURL(file);
+  });
+}
+async function pick(input, key, w, h) {
+  const f = input.files[0]; input.value = ''; if (!f) return;
+  if (!f.type.startsWith('image/')) { $('#neMsg').textContent = 'Escolha um arquivo de imagem.'; return; }
+  try { p[key] = await toImg(f, w, h); $('#neMsg').textContent = 'Imagem pronta. Clique em Salvar perfil.'; draw(); } catch (e) { $('#neMsg').textContent = 'Não consegui ler essa imagem.'; }
+}
+$('#neFAv').onchange = e => pick(e.target, 'av', 256, 256);
+$('#neFBn').onchange = e => pick(e.target, 'bi', 960, 300);
+$('#neRmAv').onclick = () => { p.av = ''; draw(); };
+$('#neRmBn').onclick = () => { p.bi = ''; draw(); };
+
+$('#neSave').onclick = async () => {
+  if (!user) return;
+  const vip = isVip(), out = { ...p };
+  let cortou = false;
+  if (!vip) for (const k of ['accent', 'banner', 'frame', 'nameFx', 'fx']) if (isVipVal(k, out[k])) { out[k] = DEF[k]; p[k] = DEF[k]; cortou = true; }
+  const b = $('#neSave'), m = $('#neMsg'); b.disabled = true; m.textContent = 'Salvando…';
+  try {
+    await setDoc(doc(db, 'users', user.uid), { nickname: out.nick.trim(), bio: out.bio.trim(), emoji: out.emoji, accent: out.accent, banner: out.banner, frame: out.frame, nameFx: out.nameFx, fx: out.fx, avatarImg: out.av, bannerImg: out.bi }, { merge: true });
+    m.innerHTML = cortou ? 'Perfil salvo! Os itens VIP voltaram ao padrão. <a href="#vip" style="color:var(--pri2);text-decoration:underline">Ativar VIP</a>' : 'Perfil salvo!';
+  } catch (e) { console.error(e); m.textContent = 'Não foi possível salvar. Confira se as regras novas do Firestore foram publicadas.'; }
+  b.disabled = false; draw();
+};
+
+/* ---------- conta ---------- */
+onAuthStateChanged(auth, u => {
+  if (unsub) { unsub(); unsub = null; }
+  user = u; ud = {}; init = false; p = { ...DEF }; wrap.hidden = !u;
+  if (!u) return;
+  unsub = onSnapshot(doc(db, 'users', u.uid), s => {
+    ud = s.exists() ? s.data() : {};
+    if (!init) {
+      init = true;
+      p = { nick: ud.nickname || '', bio: ud.bio || '', emoji: ud.emoji || '', accent: ud.accent || DEF.accent, banner: ud.banner || DEF.banner, frame: ud.frame || DEF.frame, nameFx: ud.nameFx || 'none', fx: ud.fx || 'none', av: okImg(ud.avatarImg) ? ud.avatarImg : '', bi: okImg(ud.bannerImg) ? ud.bannerImg : '' };
+      $('#neNick').value = p.nick; $('#neBio').value = p.bio; $('#neEmoji').value = p.emoji;
+    }
+    draw();
+  }, () => {});
   draw();
 });
 </script>
