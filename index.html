@@ -2122,30 +2122,35 @@ onAuthStateChanged(auth, u => {
 <style>
 #v-ranking{padding-bottom:60px}
 .rkg{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
-.rc{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:var(--r);background:var(--s1);--ac:#8b5cf6;transition:.45s var(--ease)}
-.rc:hover{border-color:rgba(var(--rgb),.55);transform:translateY(-3px);box-shadow:0 18px 40px -22px rgba(var(--rgb),.8)}
-.rc.me{box-shadow:0 0 0 1px var(--pri)}
-.rc.own{border-color:#fbbf24;box-shadow:0 0 0 1px rgba(251,191,36,.5),0 18px 40px -24px rgba(251,191,36,.6)}
-.rc .rban{height:92px;background:center/cover}
-.rc .rpos{position:absolute;top:12px;left:12px;z-index:2;min-width:40px;height:40px;padding:0 8px;display:grid;place-items:center;border:1px solid var(--line);border-radius:var(--r);background:rgba(0,0,0,.55);backdrop-filter:blur(6px);font:800 20px 'Barlow Condensed',sans-serif}
-.rc.own .rpos{border-color:#fbbf24;color:#fbbf24}
-.rc .rbody{padding:0 18px 18px;text-align:center}
-.rc .pav{position:relative}
-.rc h3{font-size:28px;font-weight:800;word-break:break-word}
-.rc .rbio{color:var(--faint);font-size:12.5px;margin:6px 0;min-height:18px;word-break:break-word}
-.rtags{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:8px 0 12px}
-.rtag{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border:1px solid var(--line);border-radius:99px;background:var(--s2);font-size:11px;font-weight:700;color:var(--dim)}
-.rtag.dono{border-color:#fbbf24;color:#fbbf24;background:rgba(251,191,36,.1)}
-.rtag.vip{border-color:var(--pri);color:#fff;background:rgba(var(--rgb),.2)}
-.rtag .ic{width:12px;height:12px}
-.rpt{display:flex;align-items:center;justify-content:center;gap:8px;padding:9px;margin-bottom:10px;border:1px solid rgba(61,220,151,.4);border-radius:var(--r);background:rgba(61,220,151,.08);color:var(--ok);font-size:11.5px;font-weight:700}
-.rpt .ic{width:13px;height:13px}
-.rs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.rs div{padding:10px 6px;border:1px solid var(--line);border-radius:var(--r);background:var(--s2)}
-.rs b{display:block;font:800 22px/1.1 'Barlow Condensed',sans-serif}
-.rs small{display:block;margin-top:3px;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
-.rs .lv b{color:var(--pri2)}
-.rmini{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.rkcard{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:var(--r);background:var(--s1);--ac:#8b5cf6;transition:.45s var(--ease)}
+.rkcard:hover{border-color:rgba(var(--rgb),.55);transform:translateY(-3px);box-shadow:0 18px 40px -22px rgba(var(--rgb),.8)}
+.rkcard.me{box-shadow:0 0 0 1px var(--pri)}
+.rkcard.own{border-color:#fbbf24;box-shadow:0 0 0 1px rgba(251,191,36,.5),0 18px 40px -24px rgba(251,191,36,.6)}
+.rkcard .rkban{height:92px;background:center/cover}
+.rkcard .rkpos{position:absolute;top:12px;left:12px;z-index:2;min-width:40px;height:40px;padding:0 8px;display:grid;place-items:center;border:1px solid var(--line);border-radius:var(--r);background:rgba(0,0,0,.55);backdrop-filter:blur(6px);font:800 20px 'Barlow Condensed',sans-serif}
+.rkcard.own .rkpos{border-color:#fbbf24;color:#fbbf24}
+.rkcard .rkbody{padding:0 18px 18px;text-align:center}
+.rkcard .pav{position:relative}
+.rkcard h3{font-size:28px;font-weight:800;word-break:break-word}
+.rkcard .rkbio{color:var(--faint);font-size:12.5px;margin:6px 0;min-height:18px;word-break:break-word}
+.rktags{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:8px 0 12px}
+.rktag{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border:1px solid var(--line);border-radius:99px;background:var(--s2);font-size:11px;font-weight:700;color:var(--dim)}
+.rktag.dono{border-color:#fbbf24;color:#fbbf24;background:rgba(251,191,36,.1)}
+.rktag.vip{border-color:var(--pri);color:#fff;background:rgba(var(--rgb),.2)}
+.rktag .ic{width:12px;height:12px}
+.rkpt{display:flex;align-items:center;justify-content:center;gap:8px;padding:9px;margin-bottom:10px;border:1px solid rgba(61,220,151,.4);border-radius:var(--r);background:rgba(61,220,151,.08);color:var(--ok);font-size:11.5px;font-weight:700}
+.rkpt .ic{width:13px;height:13px}
+.rkst{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rkst div{padding:10px 6px;border:1px solid var(--line);border-radius:var(--r);background:var(--s2)}
+.rkst b{display:block;font:800 22px/1.1 'Barlow Condensed',sans-serif}
+.rkst small{display:block;margin-top:3px;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.rkst .lv b{color:var(--pri2)}
+.rkmini{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.rkcard{display:block;width:100%;min-width:0}
+.rkcard>.rkban{display:block;width:100%;height:92px}
+.rkcard>.rkbody{display:block;width:100%;box-sizing:border-box;min-width:0}
+.rkst div{min-width:0;overflow:hidden}
+.rkst b{white-space:nowrap;font-size:clamp(17px,5vw,22px)}
 </style>
 
 <script type="module">
@@ -2176,7 +2181,7 @@ link.href = '#ranking'; link.dataset.v = 'ranking'; link.innerHTML = ic('trophy'
 const pc = $('.nav a[data-v="parcerias"]'); pc ? pc.after(link) : $('.nav').append(link);
 $('.wrap').insertAdjacentHTML('beforeend', `<section class="view" id="v-ranking">
   <p class="lead">Quem mais usa, compra e apoia o Sashiro. Seu cartão usa a foto, o banner e a moldura do seu Perfil.</p>
-  <div class="rmini"><span class="tagok"><i></i><span id="rkTotal">0 pessoas</span></span><span class="dt" id="rkMine"></span></div>
+  <div class="rkmini"><span class="tagok"><i></i><span id="rkTotal">0 pessoas</span></span><span class="dt" id="rkMine"></span></div>
   <div class="rkg" id="rkList"><div class="card empty" style="grid-column:1/-1">Carregando…</div></div>
 </section>`);
 
@@ -2222,20 +2227,20 @@ function card(uid, r, pos) {
   const bi = /^data:image\//.test(r.bannerImg || '') ? `url("${r.bannerImg}")` : (BNS[r.banner] || BNS.aurora);
   const ph = /^data:image\//.test(r.avatarImg || '') ? r.avatarImg : (/^https:\/\//.test(r.photo || '') ? r.photo : '');
   const plan = r.plan ? `Plano ${r.plan}` : 'Sem plano';
-  return `<div class="rc ${own ? 'own' : ''} ${me ? 'me' : ''}" style="--ac:${ac}">
-    <span class="rpos">${pos}º</span>
-    <div class="rban" style="background:${bi};background-size:cover;background-position:center"></div>
-    <div class="rbody">
+  return `<div class="rkcard ${own ? 'own' : ''} ${me ? 'me' : ''}" style="--ac:${ac}">
+    <span class="rkpos">${pos}º</span>
+    <div class="rkban" style="background:${bi};background-size:cover;background-position:center"></div>
+    <div class="rkbody">
       <div class="pav f-${fr}" style="background-image:${ph ? `url('${esc(ph)}')` : 'none'}"></div>
       <h3>${esc(r.name || 'Usuário')}</h3>
-      <div class="rbio">${esc(r.bio || '')}</div>
-      <div class="rtags">
-        <span class="rtag ${own ? 'dono' : ''}">${ic(own ? 'vip' : 'user')}${own ? 'Dono' : 'Usuário'}</span>
-        <span class="rtag ${r.vip ? 'vip' : ''}">${ic(r.vip ? 'vip' : 'shield')}${esc(plan)}</span>
-        ${r.emoji ? `<span class="rtag">${esc(r.emoji)}</span>` : ''}
+      <div class="rkbio">${esc(r.bio || '')}</div>
+      <div class="rktags">
+        <span class="rktag ${own ? 'dono' : ''}">${ic(own ? 'vip' : 'user')}${own ? 'Dono' : 'Usuário'}</span>
+        <span class="rktag ${r.vip ? 'vip' : ''}">${ic(r.vip ? 'vip' : 'shield')}${esc(plan)}</span>
+        ${r.emoji ? `<span class="rktag">${esc(r.emoji)}</span>` : ''}
       </div>
-      <div class="rpt">${ic('spark')}${num(pontos(r))} pontos</div>
-      <div class="rs">
+      <div class="rkpt">${ic('spark')}${num(pontos(r))} pontos</div>
+      <div class="rkst">
         <div><b>${num(r.usos)}</b><small>Usos</small></div>
         <div><b>${num(r.compras)}</b><small>Compras</small></div>
         <div><b>${R(r.apoio)}</b><small>Apoio R$</small></div>
