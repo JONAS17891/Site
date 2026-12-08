@@ -2118,25 +2118,7 @@ onAuthStateChanged(auth, u => {
   if (myDev()) suportado().then(ok => ok && ligar(true)).catch(() => {});
 });
 </script>
- <!-- ============================================================
-  RANKING DE USUÁRIOS  (cole TUDO isto ANTES do </body>, depois dos outros blocos)
-  Cartões: posição, foto/banner/moldura do perfil, cargo (Usuário/Dono), plano,
-  usos, compras, apoio R$ e nível.
 
-  - compras e apoio: já funcionam (vêm das faturas pagas e do supportTotal).
-  - usos e xp: ficam em 0 até o bot mandar (campos rank/{uid}.usos e rank/{uid}.xp).
-  - DONO: cole seu UID em OWNER_UIDS abaixo. Ao entrar no site, seu UID aparece no
-    console do navegador (F12) como "[ranking] seu uid: ...".
-
-  REGRAS DO FIRESTORE (adicione):
-  match /rank/{uid} {
-    allow read: if true;
-    allow create: if request.auth != null && request.auth.uid == uid
-      && !('usos' in request.resource.data) && !('xp' in request.resource.data);
-    allow update: if request.auth != null && request.auth.uid == uid
-      && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['usos','xp']);
-  }
-============================================================ -->
 <style>
 #v-ranking{padding-bottom:60px}
 .rkg{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
@@ -2172,7 +2154,7 @@ import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/
 import { getFirestore, doc, setDoc, collection, query, where, limit, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
 /* >>> COLE AQUI o(s) UID(s) do dono. Ex.: ['AbC123...'] <<< */
-const OWNER_UIDS = [];
+const OWNER_UIDS = [Bhfr7pM6RZWiWxzFteQtdhOh3Rt1];
 
 const app = getApp(), auth = getAuth(app), db = getFirestore(app);
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
