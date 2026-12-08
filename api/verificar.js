@@ -3,6 +3,7 @@ const { mpFetch } = require('../lib/mp');
 const { ativar } = require('../lib/ativar');
 const { creditarRecarga } = require('../lib/sms');
 const { creditarPacote } = require('../lib/creditos');
+const { enviarUmaVez } = require('../lib/push');
 
 // O painel chama esta rota para perguntar ao Mercado Pago se uma fatura foi paga.
 // Não depende do webhook. Só funciona para o dono da fatura.
@@ -27,6 +28,18 @@ function guardar(invoiceId, dados) {
     for (const [k, v] of CACHE) if (agora - (v.carregadoEm || 0) > TTL_MS) CACHE.delete(k);
     while (CACHE.size > MAX_ITENS) CACHE.delete(CACHE.keys().next().value);
   }
+}
+
+// Aviso "pagamento confirmado" (push). Um por fatura, mesmo que o webhook também rode.
+// Nunca derruba a verificação: enviarUmaVez já captura os próprios erros.
+function avisarPago(invoiceId, inv) {
+  const brl = v => 'R$ ' + Number(v || 0).toFixed(2).replace('.', ',');
+  let title = 'Pagamento confirmado', body, url = '/#faturas';
+  if (inv.kind === 'saldo') { body = `Sua recarga de ${brl(inv.amount)} caiu no saldo.`; url = '/#numeros'; }
+  else if (inv.kind === 'creditos') { body = 'Seu pacote de requisições já foi creditado.'; }
+  else if (inv.kind === 'donation') { title = 'Apoio recebido'; body = 'Muito obrigado por apoiar o Sashiro!'; }
+  else { body = `${inv.planTitle || 'Seu plano'}${inv.periodLabel ? ' · ' + inv.periodLabel : ''} já está ativo.`; url = '/#planos'; }
+  return enviarUmaVez('pag-' + invoiceId, inv.uid, 'pagamentos', { title, body, url, tag: 'pag-' + invoiceId });
 }
 
 module.exports = async (req, res) => {
@@ -94,6 +107,7 @@ module.exports = async (req, res) => {
         const r = await creditarRecarga(pay, inv);
         await iref.update({ status: 'paid', paidAt: admin.firestore.FieldValue.serverTimestamp() });
         console.log('verificar recarga', pay.id, invoiceId, r);
+        await avisarPago(invoiceId, inv);
         return responder('paid', true);
       }
       if (inv.kind === 'creditos') {
@@ -101,11 +115,13 @@ module.exports = async (req, res) => {
         const r = await creditarPacote(pay, inv);
         await iref.update({ status: 'paid', paidAt: admin.firestore.FieldValue.serverTimestamp() });
         console.log('verificar pacote', pay.id, invoiceId, r);
+        await avisarPago(invoiceId, inv);
         return responder('paid', true);
       }
       const r = await ativar(admin, db, invoiceId, pay);
       console.log('verificar', pay.id, invoiceId, r);
       const st = r === 'ativado' || r === 'ja-paga' ? 'paid' : r;
+      if (st === 'paid') await avisarPago(invoiceId, inv);
       return responder(st, st === 'paid');
     }
     // Só o Pix é cancelado aqui; no checkout o cliente pode tentar de novo com outro cartão.
