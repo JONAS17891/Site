@@ -1904,5 +1904,220 @@ if (chromium) {
   document.querySelectorAll('.lq').forEach(el => { if (!seen.has(el)) { seen.add(el); ro.observe(el); } });
 }
 </script>
+ <!-- ============================================================
+  PERFIL EM 3 ABAS  (cole TUDO isto no index/painel, ANTES do </body>,
+  depois dos outros blocos: números virtuais, planos e liquid glass)
+  Abas: Minha conta · Personalização · Notificações
+============================================================ -->
+<style>
+/* ===== Perfil em abas ===== */
+#v-perfil{padding-bottom:120px}
+#v-perfil>.lead{display:none}
+#pfWrap[hidden]{display:none}
+#dockF{--bw:100px}
+@media(max-width:560px){#dockF{--bw:94px}#dockF .dk-b{font-size:10px}}
+
+.nrow{display:flex;align-items:center;gap:14px;padding:16px 18px;border:1px solid var(--line);border-radius:var(--r);background:var(--s2);margin-bottom:10px;transition:.45s var(--ease)}
+.nrow:last-child{margin-bottom:0}
+.nrow:hover{border-color:rgba(var(--rgb),.5);transform:translateY(-2px)}
+.nrow .ni{width:42px;height:42px;border-radius:var(--r);display:grid;place-items:center;background:rgba(var(--rgb),.14);border:1px solid rgba(var(--rgb),.35);color:var(--pri2);flex-shrink:0}
+.nrow .nt{flex:1;min-width:0}
+.nrow .nt b{display:block;font-size:14.5px}
+.nrow .nt small{color:var(--faint);font-size:12.5px}
+.nbody{padding:18px 22px}
+.sw2{position:relative;width:48px;height:28px;border-radius:99px;background:var(--bg);border:1px solid var(--line);flex-shrink:0;transition:background .3s,border-color .3s}
+.sw2::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--dim);transition:transform .4s var(--ease),background .3s}
+.sw2[aria-checked="true"]{background:linear-gradient(135deg,var(--pri),var(--sec));border-color:transparent}
+.sw2[aria-checked="true"]::after{transform:translateX(20px);background:#fff}
+.sw2:disabled{opacity:.45;pointer-events:none}
+.acc-top{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.acc-top img,.acc-top .ph0{width:56px;height:56px;border-radius:50%;object-fit:cover;background:var(--s2);display:grid;place-items:center;font-weight:800;color:var(--dim)}
+.acc-top b{display:block;font-size:16px}.acc-top small{color:var(--faint);font-size:12.5px;word-break:break-all}
+.phrow{display:flex;gap:10px;flex-wrap:wrap}
+.phrow select.f{width:150px;margin-top:6px}.phrow input.f{flex:1;min-width:180px;margin-top:6px}
+.pfgap{margin-bottom:14px}
+</style>
+
+<!-- Barra de vidro do Perfil (mesmo estilo de Planos e Números virtuais) -->
+<div class="dock" id="dockF">
+  <div class="lq dk-nav" id="dkNavF" role="tablist" aria-label="Seções do perfil"><i class="dk-pill"></i>
+    <button class="dk-b" type="button" role="tab" data-t="conta"><svg><use href="#i-user"/></svg><span>Minha conta</span></button>
+    <button class="dk-b" type="button" role="tab" data-t="pers"><svg><use href="#i-spark"/></svg><span>Personalização</span></button>
+    <button class="dk-b" type="button" role="tab" data-t="notif"><svg><use href="#i-bell"/></svg><span>Notificações</span></button>
+  </div>
+</div>
+
+<script type="module">
+import { getApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+import { getFirestore, doc, setDoc, deleteDoc, collection, query, where, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+import { getMessaging, getToken, deleteToken, isSupported } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-messaging.js";
+
+/* >>> COLE AQUI a chave VAPID: Firebase Console > Configurações do projeto > Cloud Messaging >
+       Certificados push da Web > "Gerar par de chaves" (copie a "Chave pública"). <<< */
+const VAPID_KEY = 'COLE_AQUI_A_CHAVE_VAPID';
+
+const app = getApp(), auth = getAuth(app), db = getFirestore(app);
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const ic = n => `<svg class="ic"><use href="#i-${n}"/></svg>`;
+const LS = 'sashiro-push-dev';
+
+/* ---------- estrutura: move o que já existe para dentro das abas ---------- */
+const view = $('#v-perfil'), box = $('#pfBox');
+const wrap = document.createElement('div'); wrap.id = 'pfWrap'; wrap.hidden = true;
+wrap.innerHTML = `<div class="svq on" id="pf-conta"></div><div class="svq" id="pf-pers"></div><div class="svq" id="pf-notif"></div>`;
+view.append(wrap);
+const pConta = $('#pf-conta'), pPers = $('#pf-pers'), pNotif = $('#pf-notif');
+
+const acc = document.createElement('div');
+acc.className = 'psec pfgap';
+acc.innerHTML = `<div class="hd"><span class="ico">${ic('user')}</span><div><h3>Minha conta</h3><small>Sua conta Google e um contato opcional.</small></div></div>
+  <div class="fbody">
+    <div class="acc-top"><span id="acAv"></span><div style="min-width:0"><b id="acName"></b><small id="acMail"></small></div></div>
+    <label>Telefone (opcional)
+      <div class="phrow">
+        <select class="f" id="phCc"><option value="55">🇧🇷 +55</option><option value="1">🇺🇸 +1</option><option value="351">🇵🇹 +351</option><option value="54">🇦🇷 +54</option><option value="52">🇲🇽 +52</option><option value="57">🇨🇴 +57</option><option value="56">🇨🇱 +56</option><option value="598">🇺🇾 +598</option></select>
+        <input class="f" id="phNum" inputmode="tel" maxlength="15" placeholder="11912345678" autocomplete="tel-national">
+      </div></label>
+    <div class="msg" id="phMsg"></div>
+    <div class="row"><button class="btn" id="phSave" type="button">Salvar contato</button><button class="btn ghost" id="pfOut" type="button">${ic('out')}Sair da conta</button></div>
+  </div>`;
+pConta.append(acc, box);          /* o editor de perfil que já existia vai junto */
+pPers.append($('#cfgBox'));       /* a antiga aba Configurações vira Personalização */
+
+/* ---------- abas ---------- */
+const TN = ['conta', 'pers', 'notif'];
+function setTab(t) {
+  $('#dkNavF').style.setProperty('--i', TN.indexOf(t));
+  $$('#dkNavF .dk-b').forEach(b => { const on = b.dataset.t === t; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+  TN.forEach(n => $('#pf-' + n).classList.toggle('on', n === t));
+}
+$('#dkNavF').addEventListener('click', e => { const b = e.target.closest('.dk-b'); if (b) setTab(b.dataset.t); });
+setTab('conta');
+let user = null;
+const dockSync = () => $('#dockF').classList.toggle('show', location.hash === '#perfil' && !!user);
+addEventListener('hashchange', dockSync);
+
+/* ---------- estado ---------- */
+let prefs = {}, devices = [], prefsErr = false, devErr = false, unsubs = [], phoneInit = false, busy = false, note = '';
+const TYPES = [
+  ['vencimento', 'bell', 'Vencimento do plano', 'Aviso 3 dias e 1 dia antes de vencer, e quando vencer.'],
+  ['pagamentos', 'receipt', 'Pagamentos e faturas', 'Quando um Pix for confirmado e seu plano ou saldo cair.'],
+  ['sms', 'phone', 'Números virtuais', 'Quando chegar o SMS de um número que você comprou.'],
+  ['novidades', 'spark', 'Novidades do Sashiro', 'Comandos novos, manutenções e promoções.']
+];
+const nOn = k => (prefs.notif || {})[k] !== false;
+
+const myDev = () => { try { const [u, id] = (localStorage.getItem(LS) || '').split('|'); return user && u === user.uid ? id : ''; } catch (e) { return ''; } };
+const setMyDev = id => { try { id ? localStorage.setItem(LS, user.uid + '|' + id) : localStorage.removeItem(LS); } catch (e) {} };
+const label = () => {
+  const u = navigator.userAgent;
+  const b = /Edg\//.test(u) ? 'Edge' : /OPR\//.test(u) ? 'Opera' : /Firefox\//.test(u) ? 'Firefox' : /Chrome\//.test(u) ? 'Chrome' : /Safari\//.test(u) ? 'Safari' : 'Navegador';
+  const o = /Android/.test(u) ? 'Android' : /iPhone|iPad/.test(u) ? 'iOS' : /Windows/.test(u) ? 'Windows' : /Mac OS/.test(u) ? 'Mac' : /Linux/.test(u) ? 'Linux' : '';
+  return o ? `${b} · ${o}` : b;
+};
+async function devId(token) {
+  const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(token));
+  return user.uid + '_' + [...new Uint8Array(h)].slice(0, 12).map(x => x.toString(16).padStart(2, '0')).join('');
+}
+let canPush = null;
+async function suportado() {
+  if (canPush === null) { try { canPush = 'Notification' in window && 'serviceWorker' in navigator && 'PushManager' in window && await isSupported(); } catch (e) { canPush = false; } }
+  return canPush;
+}
+
+/* ---------- ligar / desligar este aparelho ---------- */
+async function ligar(silencioso) {
+  if (!VAPID_KEY || VAPID_KEY.startsWith('COLE_')) throw new Error('Falta colar a chave VAPID no código (veja o comentário no topo do script).');
+  if (Notification.permission !== 'granted') {
+    if (silencioso) return;
+    if ((await Notification.requestPermission()) !== 'granted') throw new Error('Permissão negada. Libere as notificações nas configurações do navegador.');
+  }
+  const reg = await navigator.serviceWorker.register('/firebase-messaging-sw.js');
+  await navigator.serviceWorker.ready;
+  const token = await getToken(getMessaging(app), { vapidKey: VAPID_KEY, serviceWorkerRegistration: reg });
+  if (!token) throw new Error('Não consegui gerar o aviso para este aparelho.');
+  const id = await devId(token), antigo = myDev();
+  await setDoc(doc(db, 'push_tokens', id), { uid: user.uid, token, ua: navigator.userAgent.slice(0, 200), label: label(), lastSeen: serverTimestamp() });
+  if (antigo && antigo !== id) deleteDoc(doc(db, 'push_tokens', antigo)).catch(() => {});
+  setMyDev(id);
+}
+async function desligar(id) {
+  if (id === myDev()) { try { await deleteToken(getMessaging(app)); } catch (e) {} setMyDev(''); }
+  await deleteDoc(doc(db, 'push_tokens', id));
+}
+async function salvarNotif(k, v) {
+  await setDoc(doc(db, 'user_prefs', user.uid), { notif: { ...(prefs.notif || {}), [k]: v }, updatedAt: serverTimestamp() }, { merge: true });
+}
+
+/* ---------- desenho: Minha conta ---------- */
+function drawConta() {
+  if (!user) return;
+  const av = $('#acAv'), nm = user.displayName || user.email || 'Conta';
+  av.innerHTML = user.photoURL ? `<img alt="" referrerpolicy="no-referrer" src="${esc(user.photoURL)}">` : `<span class="ph0">${esc(nm[0].toUpperCase())}</span>`;
+  $('#acName').textContent = nm; $('#acMail').textContent = user.email || '';
+  if (!phoneInit && !prefsErr && prefs !== null) { phoneInit = true; if (prefs.phoneCountry) $('#phCc').value = prefs.phoneCountry; $('#phNum').value = prefs.phone || ''; }
+}
+$('#phSave').onclick = async () => {
+  const m = $('#phMsg'), n = $('#phNum').value.replace(/\D/g, ''), cc = $('#phCc').value;
+  if (n && (n.length < 8 || n.length > 15)) { m.textContent = 'Confira o número: use só DDD e número.'; return; }
+  m.textContent = 'Salvando…';
+  try { await setDoc(doc(db, 'user_prefs', user.uid), { phoneCountry: cc, phone: n, updatedAt: serverTimestamp() }, { merge: true }); $('#phNum').value = n; m.textContent = 'Contato salvo!'; }
+  catch (e) { console.error(e); m.textContent = 'Não foi possível salvar. Confira se as regras do Firestore (user_prefs) foram publicadas.'; }
+};
+$('#pfOut').onclick = () => $('#meBtn').click();
+
+/* ---------- desenho: Notificações ---------- */
+async function drawNotif() {
+  if (!user) return;
+  const sup = await suportado(), perm = sup ? Notification.permission : 'unsupported', mine = myDev();
+  const on = sup && perm === 'granted' && devices.some(d => d.id === mine);
+  let cls, ico, title, sub, btn = '';
+  if (!sup) { cls = 'st-over'; ico = 'warn'; title = 'Este navegador não recebe avisos'; sub = 'No iPhone só funciona com o site instalado na tela inicial. Em outros navegadores ou aparelhos, use o computador ou Android.'; }
+  else if (perm === 'denied') { cls = 'st-over'; ico = 'lock'; title = 'Bloqueado no navegador'; sub = 'Clique no cadeado ao lado do endereço, abra Notificações e escolha Permitir. Depois volte aqui.'; }
+  else if (on) { cls = 'st-paid'; ico = 'chk'; title = 'Avisos ligados neste aparelho'; sub = 'Você recebe mesmo com o navegador fechado.'; btn = `<button class="btn ghost" id="nTest" type="button">Testar aqui</button> <button class="btn ghost" id="nOff" type="button">Desligar</button>`; }
+  else { cls = 'st-none'; ico = 'bell'; title = 'Avisos desligados neste aparelho'; sub = 'Ligue para receber faturas, vencimentos e SMS mesmo com o navegador fechado.'; btn = `<button class="btn" id="nOn" type="button">Ativar neste aparelho</button>`; }
+  const dis = !on ? 'disabled' : '';
+  pNotif.innerHTML = `
+    <div class="alert ${cls}"><span class="ai">${ic(ico)}</span><div class="at"><b>${title}</b><span>${sub}</span></div><span class="row">${btn}</span></div>
+    ${note ? `<div class="msg">${esc(note)}</div>` : ''}
+    ${prefsErr || devErr ? `<div class="msg" style="color:var(--bad)">Sem permissão no Firestore. Publique as regras de user_prefs e push_tokens.</div>` : ''}
+    <div class="psec"><div class="hd"><span class="ico">${ic('bell')}</span><div><h3>O que avisar</h3><small>Escolha quais avisos você quer receber. Vale para todos os seus aparelhos.</small></div></div>
+      <div class="nbody">${TYPES.map(([k, i, t, d]) => `<div class="nrow"><span class="ni">${ic(i)}</span><div class="nt"><b>${t}</b><small>${d}</small></div><button class="sw2" type="button" role="switch" aria-label="${t}" data-n="${k}" aria-checked="${nOn(k)}"></button></div>`).join('')}</div></div>
+    <div class="psec" style="margin-top:16px"><div class="hd"><span class="ico">${ic('phone')}</span><div><h3>Meus aparelhos</h3><small>Navegadores onde você ligou os avisos.</small></div><span class="cnt">${devices.length}</span></div>
+      <div class="nbody">${devices.length ? devices.map(d => `<div class="nrow"><span class="ni">${ic('phone')}</span><div class="nt"><b>${esc(d.label || 'Aparelho')}${d.id === mine ? ' <span class="sbadge st-paid">Este aparelho</span>' : ''}</b><small>${d.lastSeen?.toMillis ? 'Visto em ' + new Date(d.lastSeen.toMillis()).toLocaleDateString('pt-BR') : ''}</small></div><button class="btn ghost" type="button" data-rm="${esc(d.id)}">Remover</button></div>`).join('') : '<div class="dt" style="padding:6px 0">Nenhum aparelho ligado ainda.</div>'}</div></div>`;
+}
+pNotif.addEventListener('click', async e => {
+  const t = e.target.closest('button'); if (!t || busy) return;
+  const run = async f => { busy = true; note = ''; t.disabled = true; try { await f(); } catch (err) { console.error(err); note = err.message || 'Não deu certo agora.'; } busy = false; drawNotif(); };
+  if (t.id === 'nOn') return run(() => ligar(false));
+  if (t.id === 'nOff') return run(() => desligar(myDev()));
+  if (t.dataset.rm) return run(() => desligar(t.dataset.rm));
+  if (t.id === 'nTest') return run(async () => { const r = await navigator.serviceWorker.ready; await r.showNotification('Sashiro', { body: 'Tudo certo! Os avisos chegam neste aparelho.', icon: '/favicon.png', tag: 'teste' }); note = 'Notificação de teste enviada.'; });
+  if (t.dataset.n) { const k = t.dataset.n, v = t.getAttribute('aria-checked') !== 'true'; t.setAttribute('aria-checked', v); try { await salvarNotif(k, v); } catch (err) { console.error(err); t.setAttribute('aria-checked', !v); note = 'Não consegui salvar a escolha.'; drawNotif(); } }
+});
+
+/* ---------- login / logout ---------- */
+/* ao sair, apaga o aparelho deste navegador para não receber avisos da conta anterior */
+$('#meBtn').addEventListener('click', async e => {
+  const id = myDev(); if (!user || !id) return;
+  e.stopImmediatePropagation();
+  try { await deleteDoc(doc(db, 'push_tokens', id)); } catch (x) {}
+  setMyDev(''); signOut(auth);
+}, true);
+
+onAuthStateChanged(auth, u => {
+  unsubs.forEach(f => f()); unsubs = [];
+  user = u; prefs = {}; devices = []; prefsErr = devErr = false; phoneInit = false; note = '';
+  wrap.hidden = !u; dockSync();
+  if (!u) return;
+  drawConta(); drawNotif();
+  unsubs.push(onSnapshot(doc(db, 'user_prefs', u.uid), s => { prefs = s.exists() ? s.data() : {}; prefsErr = false; drawConta(); drawNotif(); }, e => { console.warn('user_prefs', e); prefsErr = true; drawNotif(); }));
+  unsubs.push(onSnapshot(query(collection(db, 'push_tokens'), where('uid', '==', u.uid)), s => { devices = s.docs.map(d => ({ id: d.id, ...d.data() })); devErr = false; drawNotif(); }, e => { console.warn('push_tokens', e); devErr = true; drawNotif(); }));
+  /* se já estava ligado neste aparelho, renova o token em silêncio (ele pode mudar com o tempo) */
+  if (myDev()) suportado().then(ok => ok && ligar(true)).catch(() => {});
+});
+</script>
 </body>
 </html>
