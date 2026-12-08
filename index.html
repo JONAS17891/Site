@@ -1852,7 +1852,7 @@ onAuthStateChanged(auth, u => {
     setDoc(doc(db, 'users', u.uid), { name:u.displayName || '', email:u.email || '', photo:u.photoURL || '', createdAt:u.metadata?.creationTime || '', lastLogin:serverTimestamp() }, { merge:true }).catch(warn('users (gravar login)'));
     unsub.push(onSnapshot(doc(db, 'users', u.uid), s => {
       ud = s.exists() ? s.data() : {};
-      if (!profInit) { profInit = true; prof = { nick:ud.nickname || '', bio:ud.bio || '', ac:ud.accent || '#8b5cf6', bn:ud.banner || 'aurora', fr:ud.frame || 'ring', emoji:ud.emoji || '', av:safeImg(ud.avatarImg), bi:safeImg(ud.bannerImg) }; $('#pfNick').value = prof.nick; $('#pfBio').value = prof.bio; $('#pfEmoji').value = prof.emoji; }
+      profInit = true; prof = { nick:ud.nickname || '', bio:ud.bio || '', ac:ud.accent || '#8b5cf6', bn:ud.banner || 'aurora', fr:ud.frame || 'ring', emoji:ud.emoji || '', av:safeImg(ud.avatarImg), bi:safeImg(ud.bannerImg) };
       redraw();
     }, warn('users')));
     unsub.push(onSnapshot(query(collection(db, 'invoices'), where('uid', '==', u.uid)), s => {
@@ -2051,12 +2051,15 @@ async function salvarNotif(k, v) {
 }
 
 /* ---------- desenho: Minha conta ---------- */
+let uds = {}, prefsOk = false;
+const okImg = x => /^data:image\/[a-z+.-]+;base64,[A-Za-z0-9+/=]+$/i.test(x || '');
 function drawConta() {
   if (!user) return;
-  const av = $('#acAv'), nm = user.displayName || user.email || 'Conta';
-  av.innerHTML = user.photoURL ? `<img alt="" referrerpolicy="no-referrer" src="${esc(user.photoURL)}">` : `<span class="ph0">${esc(nm[0].toUpperCase())}</span>`;
+  const av = $('#acAv'), nm = uds.nickname || user.displayName || user.email || 'Conta';
+  const foto = okImg(uds.avatarImg) ? uds.avatarImg : (user.photoURL || '');
+  av.innerHTML = foto ? `<img alt="" referrerpolicy="no-referrer" src="${esc(foto)}">` : `<span class="ph0">${esc(nm[0].toUpperCase())}</span>`;
   $('#acName').textContent = nm; $('#acMail').textContent = user.email || '';
-  if (!phoneInit && !prefsErr && prefs !== null) { phoneInit = true; if (prefs.phoneCountry) $('#phCc').value = prefs.phoneCountry; $('#phNum').value = prefs.phone || ''; }
+  if (!phoneInit && prefsOk) { phoneInit = true; if (prefs.phoneCountry) $('#phCc').value = prefs.phoneCountry; $('#phNum').value = prefs.phone || ''; }
 }
 $('#phSave').onclick = async () => {
   const m = $('#phMsg'), n = $('#phNum').value.replace(/\D/g, ''), cc = $('#phCc').value;
@@ -2108,11 +2111,12 @@ $('#meBtn').addEventListener('click', async e => {
 
 onAuthStateChanged(auth, u => {
   unsubs.forEach(f => f()); unsubs = [];
-  user = u; prefs = {}; devices = []; prefsErr = devErr = false; phoneInit = false; note = '';
+  user = u; prefs = {}; devices = []; prefsErr = devErr = false; phoneInit = false; note = ''; uds = {}; prefsOk = false;
   wrap.hidden = !u; dockSync();
   if (!u) return;
   drawConta(); drawNotif();
-  unsubs.push(onSnapshot(doc(db, 'user_prefs', u.uid), s => { prefs = s.exists() ? s.data() : {}; prefsErr = false; drawConta(); drawNotif(); }, e => { console.warn('user_prefs', e); prefsErr = true; drawNotif(); }));
+  unsubs.push(onSnapshot(doc(db, 'users', u.uid), s => { uds = s.exists() ? s.data() : {}; drawConta(); }, () => {}));
+  unsubs.push(onSnapshot(doc(db, 'user_prefs', u.uid), s => { prefs = s.exists() ? s.data() : {}; prefsOk = true; prefsErr = false; drawConta(); drawNotif(); }, e => { console.warn('user_prefs', e); prefsErr = true; drawNotif(); }));
   unsubs.push(onSnapshot(query(collection(db, 'push_tokens'), where('uid', '==', u.uid)), s => { devices = s.docs.map(d => ({ id: d.id, ...d.data() })); devErr = false; drawNotif(); }, e => { console.warn('push_tokens', e); devErr = true; drawNotif(); }));
   /* se já estava ligado neste aparelho, renova o token em silêncio (ele pode mudar com o tempo) */
   if (myDev()) suportado().then(ok => ok && ligar(true)).catch(() => {});
