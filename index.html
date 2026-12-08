@@ -816,10 +816,10 @@ textarea:focus,input.f:focus,select.f:focus,.search input:focus{outline:0;border
             <li><svg class="ic"><use href="#i-chk"/></svg>Selo VIP no seu cartão</li>
           </ul>
           <div class="row" style="align-items:center">
-            <a class="btn" id="vipBtn" href="#vip">Ativar VIP agora</a>
+            <a class="btn" id="vipBtn" href="#vip">Ativar VIP · R$ 7,30</a>
             <span class="tagok" id="vipState" hidden><i></i>VIP ativo na sua conta</span>
           </div>
-          <p class="note" style="text-align:left">Pagamento por Pix, com ativação automática. Sem cobrança recorrente.</p>
+          <p class="note" style="text-align:left">Pagamento por Pix · 30 dias · sem renovação automática</p>
         </div>
       </div>
     </section>
@@ -978,7 +978,7 @@ const planState = () => {
   const active = !!ud.plan && (perm || exp > now);
   return { active, perm, exp, days: perm ? null : Math.max(0, Math.ceil((exp - now) / 864e5)), name: active ? ud.plan : '' };
 };
-const isVip = () => !!user && (ud.vip === true || (planState().active && /vip/i.test(ud.plan || '')));
+const isVip = () => !!user && ((ud.vip === true && (!ud.vipUntil || Number(ud.vipUntil) > Date.now())) || (planState().active && /vip/i.test(ud.plan || '')));
 const created = i => i.createdAt?.toMillis?.() || 0;
 const code = i => 'FAT-' + String(i.id).slice(0, 8).toUpperCase();
 const payable = i => i.status === 'pending' && i.qr && Number(i.expiresAt) > Date.now();
@@ -1467,7 +1467,7 @@ function drawFaturas() {
 }
 $('#v-faturas').addEventListener('click', e => {
   const b = e.target.closest('[data-pay]'); if (!b) return;
-  const inv = invoices.find(i => i.id === b.dataset.pay); if (inv?.qr) showPix(inv, { kind: inv.kind === 'donation' ? 'donation' : 'plan' });
+  const inv = invoices.find(i => i.id === b.dataset.pay); if (inv?.qr) showPix(inv, { kind: PAY_TXT[inv.kind] ? inv.kind : 'plan' });
 });
 
 /* ================= Apoiar ================= */
@@ -1500,7 +1500,7 @@ const ago = ms => { if (!ms) return ''; const m = Math.round((Date.now() - ms) /
 const okPhoto = p => /^data:image\/(png|jpe?g|webp);base64,[A-Za-z0-9+/=]+$/.test(p || '');
 const SEL = 'background:var(--s1);color:inherit;border:1px solid var(--line);border-radius:var(--r);padding:8px 10px;font:inherit';
 function featRow(g, f) {
-  const cur = (g.settings || {})[f.id], lock = f.vipOnly === true && ud.vip !== true;
+  const cur = (g.settings || {})[f.id], lock = f.vipOnly === true && !isVip();
   let ctl;
   if (f.type === 'select') {
     const val = cur !== undefined ? cur : (f.default !== undefined ? f.default : f.options?.[0]?.value);
@@ -1577,7 +1577,7 @@ function closeModal(done) {
   const m = modal; closing = true; m.classList.add('out');
   setTimeout(() => { m.remove(); if (modal === m) { modal = null; document.body.style.overflow = ''; } closing = false; done && done(); }, 300);
 }
-const PAY_TXT = { plan:['Sashiro Bot · Pagamento','Pagamento','O plano ativa'], donation:['Sashiro Bot · Apoio','Pagamento','O apoio é confirmado'], saldo:['Sashiro Bot · Recarga','Recarregar','O saldo é creditado'] };
+const PAY_TXT = { plan:['Sashiro Bot · Pagamento','Pagamento','O plano ativa'], donation:['Sashiro Bot · Apoio','Pagamento','O apoio é confirmado'], saldo:['Sashiro Bot · Recarga','Recarregar','O saldo é creditado'], vip:['Sashiro Bot · VIP','Ativar VIP','O VIP ativa'] };
 
 function openPay(sum, payload) {
   const t = PAY_TXT[payload.kind];
@@ -1599,27 +1599,7 @@ function openPay(sum, payload) {
   };
 }
 function openVip() {
-  const pi = plans.findIndex(p => p.vip === true); if (pi < 0) return alert('O plano VIP não está disponível agora.');
-  const p = plans[pi]; let tier = 'p99', per = Math.min(2, p.periods.length - 1);
-  view(`<div class="mhead"><span class="eyebrow">Sashiro Bot · VIP</span><h3>Ativar VIP</h3></div>
-    <div><span class="lbl">Tamanho do grupo</span><div class="seg2" id="vT" data-i="0"><i class="thumb"></i><button type="button" data-t="p99">Até 99 membros</button><button type="button" data-t="p100">100+ membros</button></div></div>
-    <div><span class="lbl">Período</span><div class="prow" id="vP">${p.periods.map((x, j) => `<button type="button" data-p="${j}">${esc(x.label)}</button>`).join('')}</div></div>
-    <div class="msum"><span class="lbl">Total</span><div class="mt" id="vN"></div><b class="amt" id="vA"></b></div>
-    <button class="btn mgo" id="vGo" type="button">Continuar</button>
-    <div class="dt mft">${ic('shield')} Sem cobrança recorrente · ativação automática</div>`);
-  const draw = bump => {
-    const r = p.periods[per];
-    $('#vT').dataset.i = tier === 'p99' ? 0 : 1;
-    $$('#vT button').forEach(b => b.classList.toggle('on', b.dataset.t === tier));
-    $$('#vP button').forEach(b => b.classList.toggle('on', Number(b.dataset.p) === per));
-    $('#vN').textContent = p.title + ' · ' + r.label;
-    const a = $('#vA'); a.textContent = R(r[tier]);
-    if (bump) { a.classList.remove('bump'); void a.offsetWidth; a.classList.add('bump'); }
-  };
-  draw(false);
-  $('#vT').onclick = e => { const b = e.target.closest('button'); if (b) { tier = b.dataset.t; draw(true); } };
-  $('#vP').onclick = e => { const b = e.target.closest('button'); if (b) { per = Number(b.dataset.p); draw(true); } };
-  $('#vGo').onclick = () => { const r = p.periods[per]; openPay({ title:p.title, sub:r.label + ' · ' + tierTxt(tier), amount:Number(r[tier]) }, { kind:'plan', planIndex:pi, periodIndex:per, tier }); };
+  openPay({ title:'Sashiro VIP', sub:'30 dias · sem renovação automática', amount:7.30 }, { kind:'vip' });
 }
 $('#vipBtn').addEventListener('click', e => { e.preventDefault(); openVip(); });
 
@@ -1666,8 +1646,8 @@ function showPix(inv, o) {
 function showOk(inv, o, amt) {
   const kind = o.kind, cores = ['var(--pri2)', 'var(--sec)', 'var(--ok)', 'var(--warn)', '#fff'];
   const parts = Array.from({ length: 24 }, (_, i) => `<i style="--a:${((i / 24) * 360 + Math.random() * 10).toFixed(1)}deg;--d:${(90 + Math.random() * 70).toFixed(0)}px;--s:${(5 + Math.random() * 5).toFixed(1)}px;--c:${cores[i % 5]};--dl:${(Math.random() * .2).toFixed(2)}s"></i>`).join('');
-  const titulo = { plan:'Plano ativado!', donation:'Apoio recebido!', saldo:'Saldo adicionado!' }[kind];
-  const texto = { plan:'Obrigado! Seu plano já está ativo no painel.', donation:'Muito obrigado por apoiar o Sashiro!', saldo:'Pronto, já dá pra comprar seus números virtuais.' }[kind];
+  const titulo = { plan:'Plano ativado!', donation:'Apoio recebido!', saldo:'Saldo adicionado!', vip:'VIP ativado!' }[kind];
+  const texto = { plan:'Obrigado! Seu plano já está ativo no painel.', donation:'Muito obrigado por apoiar o Sashiro!', saldo:'Pronto, já dá pra comprar seus números virtuais.', vip:'Pronto! Seu VIP de 30 dias já está valendo.' }[kind];
   const chips = kind === 'saldo' ? ['Recarga', R(amt), 'Saldo: ' + R(saldoAtual || 0)] : [inv.planTitle, inv.periodLabel, R(amt)];
   view(`<div class="okwrap">
     <div class="okring"><span class="pulse"></span><span class="pulse p2"></span><svg class="okc" viewBox="0 0 80 80"><circle cx="40" cy="40" r="34"/><path d="M25 41l10 10 20-22"/></svg><div class="burst">${parts}</div></div>
@@ -2236,7 +2216,7 @@ function mine() {
     accent: String(ud.accent || '#8b5cf6'), banner: String(ud.banner || 'aurora'), frame: String(ud.frame || 'ring'),
     nameFx: String(ud.nameFx || 'none'), fx: String(ud.fx || 'none'),
     emoji: String(ud.emoji || ''), bio: String(ud.bio || '').slice(0, 140),
-    plan, vip: ud.vip === true || /vip/i.test(plan),
+    plan, vip: (ud.vip === true && (!ud.vipUntil || Number(ud.vipUntil) > Date.now())) || /vip/i.test(plan),
     compras: invoices.filter(i => i.status === 'paid' && (!i.kind || i.kind === 'plan')).length,
     apoio: Math.round((Number(ud.supportTotal) || 0) * 100) / 100
   };
