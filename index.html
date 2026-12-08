@@ -2224,8 +2224,9 @@ function card(uid, r, pos) {
   const own = isOwner(uid), me = !!user && uid === user.uid;
   const ac = /^#[0-9a-f]{6}$/i.test(r.accent || '') ? r.accent : '#8b5cf6';
   const fr = FRS.includes(r.frame) ? r.frame : 'ring';
-  const bi = /^data:image\//.test(r.bannerImg || '') ? `url("${r.bannerImg}")` : (BNS[r.banner] || BNS.aurora);
-  const ph = /^data:image\//.test(r.avatarImg || '') ? r.avatarImg : (/^https:\/\//.test(r.photo || '') ? r.photo : '');
+  const okImg = x => /^data:image\/[a-z+.-]+;base64,[A-Za-z0-9+/=]+$/i.test(x || '');
+  const bi = okImg(r.bannerImg) ? `url('${r.bannerImg}')` : (BNS[r.banner] || BNS.aurora);
+  const ph = okImg(r.avatarImg) ? r.avatarImg : (/^https:\/\//.test(r.photo || '') ? r.photo : '');
   const plan = r.plan ? `Plano ${r.plan}` : 'Sem plano';
   return `<div class="rkcard ${own ? 'own' : ''} ${me ? 'me' : ''}" style="--ac:${ac}">
     <span class="rkpos">${pos}º</span>
