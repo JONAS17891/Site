@@ -37,7 +37,8 @@ module.exports = async (req, res) => {
     });
     return res.status(200).json({ enviados });
   } catch (e) {
-    console.error('avisar', e && e.message);
-    return res.status(500).json({ error: 'Não consegui enviar agora' });
+    console.error('avisar', e && e.code, e && e.message);
+    const motivo = (e && (e.code || e.message)) ? String(e.code || e.message).slice(0, 120) : 'desconhecido';
+    return res.status(500).json({ error: 'Não consegui enviar agora (' + motivo + ')' });
   }
 };
