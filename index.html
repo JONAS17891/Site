@@ -1771,42 +1771,58 @@ const onServ = e => { const b = e.target.closest('button[data-s]'); if (!b) retu
 $('#smsServ').onclick = onServ; $('#smsPop').onclick = onServ;
 
 function confirmar(s) {
-  let cents = s.priceCents;   // preço que o cliente está vendo agora
-  let mudou = false;          // vira true depois que o preço é atualizado
+  let tipo = 'sms', cents = s.priceCents, indisponivel = false, mudou = false;
   const reais = () => cents / 100;
   const falta = () => saldoAtual != null && saldoAtual < reais();
-  const rotulo = () => falta() ? 'Recarregar saldo' : (mudou ? 'Comprar por ' + R(reais()) : 'Comprar número');
+  const rotulo = () => indisponivel ? 'Indisponível' : falta() ? 'Recarregar saldo' : (mudou ? 'Comprar por ' + R(reais()) : 'Comprar número');
   const b = view(`<div class="mhead"><span class="eyebrow">Sashiro Bot · Número virtual</span><h3>Comprar número</h3></div>
-    <div class="msum cf"><div class="cf-r">${logo(s.name, 'lg')}<div style="min-width:0"><div class="mt">${esc(s.name)}</div><div class="dt cf-c">${flag(pais.iso)} ${esc(pais.name)}</div></div></div><b class="amt" id="cfAmt">${R(reais())}</b></div>
+    <div class="msum cf"><div class="cf-r">${logo(s.name, 'lg')}<div style="min-width:0"><div class="mt">${esc(s.name)}</div><div class="dt cf-c">${flag(pais.iso)} ${esc(pais.name)}</div></div></div><b class="amt" id="cfAmt"></b></div>
+    <div class="dt">Receber o código por</div>
+    <div class="tipos" id="cfTipos"><button type="button" class="on" data-t="sms">SMS</button><button type="button" data-t="voice">Chamada de voz</button><button type="button" data-t="call">Chamada recebida</button></div>
     <div class="cf-l"><span>Saldo atual</span><b>${R(saldoAtual || 0)}</b></div>
-    <div class="cf-l"><span>Saldo depois da compra</span><b id="cfAfter">${falta() ? '—' : R((saldoAtual || 0) - reais())}</b></div>
-    <div class="msg ${falta() ? 'bad' : ''}" id="cfErr">${falta() ? 'Saldo insuficiente. Recarregue por Pix para continuar.' : ''}</div>
-    <button class="btn mgo" id="cfGo" type="button">${rotulo()}</button>
-    <div class="dt mft">${ic('shield')} Se o SMS não chegar, o valor volta para o seu saldo</div>`);
+    <div class="cf-l"><span>Saldo depois da compra</span><b id="cfAfter"></b></div>
+    <div class="msg" id="cfErr"></div>
+    <button class="btn mgo" id="cfGo" type="button"></button>
+    <div class="dt mft">${ic('shield')} Se o código não chegar, o valor volta para o seu saldo</div>`);
   const go = b.querySelector('#cfGo');
+  const atualizar = () => {
+    $('#cfAmt').textContent = indisponivel ? '—' : R(reais());
+    $('#cfAfter').textContent = (indisponivel || falta()) ? '—' : R((saldoAtual || 0) - reais());
+    const m = $('#cfErr');
+    m.textContent = indisponivel ? 'Este tipo de código não está disponível agora para este serviço.'
+      : falta() ? 'Saldo insuficiente. Recarregue por Pix para continuar.'
+      : mudou ? 'O preço mudou. Confira o novo valor e toque no botão para continuar.' : '';
+    m.classList.toggle('bad', indisponivel || falta());
+    go.disabled = indisponivel; go.classList.remove('busy'); go.innerHTML = rotulo();
+  };
+  atualizar();
+
+  b.querySelector('#cfTipos').onclick = async e => {
+    const t = e.target.closest('button[data-t]'); if (!t || t.dataset.t === tipo) return;
+    const alvo = tipo = t.dataset.t; mudou = false;
+    b.querySelectorAll('#cfTipos button').forEach(x => x.classList.toggle('on', x === t));
+    if (alvo === 'sms') { cents = s.priceCents; indisponivel = false; return atualizar(); }
+    go.disabled = true; $('#cfErr').textContent = 'Consultando preço…';
+    try {
+      const d = (await api('GET', '/api/sms/catalogo?country=' + encodeURIComponent(pais.id) + '&service=' + encodeURIComponent(s.code) + '&type=' + alvo)).data;
+      if (tipo !== alvo) return; // o cliente já trocou de aba
+      if (d.available) { cents = d.priceCents; indisponivel = false; } else indisponivel = true;
+    } catch (err) { if (tipo !== alvo) return; indisponivel = true; }
+    atualizar();
+  };
+
   go.onclick = async () => {
     if (falta()) { closeModal(); setTab('n', 'saldo'); setTimeout(() => $('#smsValor').focus(), 450); return; }
-    const old = go.innerHTML; go.disabled = true; go.classList.add('busy'); go.innerHTML = '<i class="spin"></i>Comprando…';
+    go.disabled = true; go.classList.add('busy'); go.innerHTML = '<i class="spin"></i>Comprando…';
     try {
-      const d = (await post('/api/sms/comprar', { country: pais.id, service: s.code, precoEsperado: cents })).data;
-      itens.unshift(d); desenharNumeros(); atualizarNumeros(true); closeModal(); setTab('n', 'historico'); scrollTo({ top:0, behavior:'smooth' });
+      const d = (await post('/api/sms/comprar', { country: pais.id, service: s.code, tipo, precoEsperado: cents })).data;
+      itens.unshift(d); desenharNumeros(); atualizarNumeros(true); closeModal(); setTab('n', 'historico'); scrollTo({ top: 0, behavior: 'smooth' });
     } catch (err) {
-      const m = $('#cfErr');
-      go.disabled = false; go.classList.remove('busy');
       if (err.extra && err.extra.priceCents) {
-        // o preço mudou: mostra o valor novo e deixa o cliente confirmar com um clique
-        cents = err.extra.priceCents; mudou = true;
-        $('#cfAmt').textContent = R(reais());
-        $('#cfAfter').textContent = falta() ? '—' : R((saldoAtual || 0) - reais());
-        if (m) {
-          m.textContent = falta() ? 'Saldo insuficiente para o novo preço. Recarregue por Pix.' : 'O preço mudou. Confira o novo valor e toque no botão para continuar.';
-          m.classList.add('bad');
-        }
-        go.innerHTML = rotulo();
-        carregarServicos();
+        cents = err.extra.priceCents; mudou = true; atualizar();
+        if (tipo === 'sms') carregarServicos();
       } else {
-        if (m) { m.textContent = err.message; m.classList.add('bad'); }
-        go.innerHTML = old;
+        atualizar(); const m = $('#cfErr'); m.textContent = err.message; m.classList.add('bad');
       }
     }
   };
@@ -2334,6 +2350,9 @@ onAuthStateChanged(auth, u => {
 .pnote{display:none;margin-bottom:14px;padding:12px 14px;border:1px dashed rgba(251,191,36,.5);border-radius:var(--r);background:rgba(251,191,36,.07);font-size:13px;color:var(--dim)}
 .pnote.on{display:block}.pnote a{color:#fbbf24;font-weight:700;text-decoration:underline}
 @media(max-width:980px){.pe{grid-template-columns:1fr}.pe-side{position:static;order:-1}}
+.tipos{display:flex;gap:6px;margin:6px 0 14px;padding:4px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
+.tipos button{flex:1;padding:9px 6px;border:0;border-radius:9px;background:transparent;color:inherit;opacity:.65;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
+.tipos button.on{opacity:1;background:rgba(255,255,255,.1)}
 </style>
 
 <script type="module">
