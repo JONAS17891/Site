@@ -1771,25 +1771,43 @@ const onServ = e => { const b = e.target.closest('button[data-s]'); if (!b) retu
 $('#smsServ').onclick = onServ; $('#smsPop').onclick = onServ;
 
 function confirmar(s) {
-  const falta = saldoAtual != null && saldoAtual < s.price;
+  let cents = s.priceCents;   // preço que o cliente está vendo agora
+  let mudou = false;          // vira true depois que o preço é atualizado
+  const reais = () => cents / 100;
+  const falta = () => saldoAtual != null && saldoAtual < reais();
+  const rotulo = () => falta() ? 'Recarregar saldo' : (mudou ? 'Comprar por ' + R(reais()) : 'Comprar número');
   const b = view(`<div class="mhead"><span class="eyebrow">Sashiro Bot · Número virtual</span><h3>Comprar número</h3></div>
-    <div class="msum cf"><div class="cf-r">${logo(s.name, 'lg')}<div style="min-width:0"><div class="mt">${esc(s.name)}</div><div class="dt cf-c">${flag(pais.iso)} ${esc(pais.name)}</div></div></div><b class="amt">${R(s.price)}</b></div>
+    <div class="msum cf"><div class="cf-r">${logo(s.name, 'lg')}<div style="min-width:0"><div class="mt">${esc(s.name)}</div><div class="dt cf-c">${flag(pais.iso)} ${esc(pais.name)}</div></div></div><b class="amt" id="cfAmt">${R(reais())}</b></div>
     <div class="cf-l"><span>Saldo atual</span><b>${R(saldoAtual || 0)}</b></div>
-    <div class="cf-l"><span>Saldo depois da compra</span><b>${falta ? '—' : R((saldoAtual || 0) - s.price)}</b></div>
-    <div class="msg ${falta ? 'bad' : ''}" id="cfErr">${falta ? 'Saldo insuficiente. Recarregue por Pix para continuar.' : ''}</div>
-    <button class="btn mgo" id="cfGo" type="button">${falta ? 'Recarregar saldo' : 'Comprar número'}</button>
+    <div class="cf-l"><span>Saldo depois da compra</span><b id="cfAfter">${falta() ? '—' : R((saldoAtual || 0) - reais())}</b></div>
+    <div class="msg ${falta() ? 'bad' : ''}" id="cfErr">${falta() ? 'Saldo insuficiente. Recarregue por Pix para continuar.' : ''}</div>
+    <button class="btn mgo" id="cfGo" type="button">${rotulo()}</button>
     <div class="dt mft">${ic('shield')} Se o SMS não chegar, o valor volta para o seu saldo</div>`);
   const go = b.querySelector('#cfGo');
   go.onclick = async () => {
-    if (falta) { closeModal(); setTab('n', 'saldo'); setTimeout(() => $('#smsValor').focus(), 450); return; }
+    if (falta()) { closeModal(); setTab('n', 'saldo'); setTimeout(() => $('#smsValor').focus(), 450); return; }
     const old = go.innerHTML; go.disabled = true; go.classList.add('busy'); go.innerHTML = '<i class="spin"></i>Comprando…';
     try {
-      const d = (await post('/api/sms/comprar', { country: pais.id, service: s.code, precoEsperado: s.priceCents })).data;
+      const d = (await post('/api/sms/comprar', { country: pais.id, service: s.code, precoEsperado: cents })).data;
       itens.unshift(d); desenharNumeros(); atualizarNumeros(true); closeModal(); setTab('n', 'historico'); scrollTo({ top:0, behavior:'smooth' });
     } catch (err) {
-      const m = $('#cfErr'); if (m) { m.textContent = err.message; m.classList.add('bad'); }
-      go.disabled = false; go.classList.remove('busy'); go.innerHTML = old;
-      if (err.extra && err.extra.priceCents) carregarServicos();
+      const m = $('#cfErr');
+      go.disabled = false; go.classList.remove('busy');
+      if (err.extra && err.extra.priceCents) {
+        // o preço mudou: mostra o valor novo e deixa o cliente confirmar com um clique
+        cents = err.extra.priceCents; mudou = true;
+        $('#cfAmt').textContent = R(reais());
+        $('#cfAfter').textContent = falta() ? '—' : R((saldoAtual || 0) - reais());
+        if (m) {
+          m.textContent = falta() ? 'Saldo insuficiente para o novo preço. Recarregue por Pix.' : 'O preço mudou. Confira o novo valor e toque no botão para continuar.';
+          m.classList.add('bad');
+        }
+        go.innerHTML = rotulo();
+        carregarServicos();
+      } else {
+        if (m) { m.textContent = err.message; m.classList.add('bad'); }
+        go.innerHTML = old;
+      }
     }
   };
 }
