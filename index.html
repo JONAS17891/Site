@@ -437,7 +437,7 @@ textarea:focus,input.f:focus,select.f:focus,.search input:focus{outline:0;border
 .dock.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 /* vidro translúcido: quase sem tinta, só uma clareada leve; a refração vem do JS (Chrome/Edge/Opera) */
 .lq{position:relative;border-radius:999px;background:rgba(255,255,255,.06);border:0;box-shadow:0 22px 44px -16px rgba(0,0,0,.75);-webkit-backdrop-filter:blur(16px) saturate(1.5) brightness(1.18);backdrop-filter:blur(16px) saturate(1.5) brightness(1.18)}
-.dk-nav{--i:0;display:flex;padding:6px;width:calc(var(--bw) * 3 + 12px);height:var(--dh);transition:opacity .3s,transform .5s var(--ease)}
+.dk-nav{--i:0;display:flex;padding:6px;width:calc(var(--bw) * var(--n,3) + 12px);height:var(--dh);transition:opacity .3s,transform .5s var(--ease)}
 .dk-pill{position:absolute;z-index:1;top:3px;bottom:3px;left:3px;width:calc(var(--bw) + 6px);border-radius:999px;background:rgba(255,255,255,.16);border:0;box-shadow:none;transform:translateX(calc(var(--i) * var(--bw)));transition:transform .35s cubic-bezier(.3,1.2,.5,1)}
 .dk-b{position:relative;z-index:2;width:var(--bw);height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:999px;color:rgba(255,255,255,.72);font-size:11.5px;font-weight:600;transition:color .25s,transform .2s}
 .dk-b:hover,.dk-b.on{color:#fff}.dk-b:active{transform:scale(.94)}
@@ -452,6 +452,19 @@ textarea:focus,input.f:focus,select.f:focus,.search input:focus{outline:0;border
 .dk-bar input{flex:1;min-width:0;height:100%;margin:0;padding:0;background:none;border:0;outline:0;box-shadow:none;color:#fff;font-size:15px}
 .dk-bar input::placeholder{color:rgba(255,255,255,.75)}
 .dk-x{width:40px;height:40px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;background:rgba(255,255,255,.14);color:#fff;transition:background .25s}.dk-x:hover{background:rgba(255,255,255,.24)}.dk-x svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+
+/* ===== Fidelidade ===== */
+#dkNav{--n:4}
+.fid-top{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:16px}
+.fid-bar{height:14px;border-radius:99px;background:var(--bg);border:1px solid var(--line);overflow:hidden}
+.fid-bar i{display:block;height:100%;min-width:6px;border-radius:inherit;background:linear-gradient(90deg,var(--pri),var(--sec));transition:width .8s var(--ease)}
+.fid-lbls{display:flex;justify-content:space-between;gap:10px;margin-top:8px;font:700 14px 'JetBrains Mono',monospace;color:var(--dim)}
+.fid-msg{margin-top:14px;padding:12px 14px;border:1px solid var(--line);border-left:3px solid var(--sec);border-radius:var(--r);background:var(--s2);color:var(--dim);font-size:13.5px}
+.fid-msg+.fid-msg{margin-top:8px}
+.fid-msg b{color:var(--tx)}
+.fid-tbl tr.on td{background:rgba(var(--rgb),.16);color:#fff}
+.fid-how{color:var(--dim);font-size:13.5px;line-height:1.65}
+.fid-how b{color:var(--tx)}
 
 /* ===== Animações ===== */
 @keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
@@ -496,7 +509,7 @@ textarea:focus,input.f:focus,select.f:focus,.search input:focus{outline:0;border
  .mhead h3{font-size:40px}.pamt{font-size:46px}
  @keyframes mdlIn{from{opacity:0;transform:translateY(100%)}}
  @keyframes mdlOut{to{opacity:0;transform:translateY(100%)}}
- .dock{--dh:58px;--bw:78px;gap:8px}.dk-b{font-size:10.5px}.dk-b svg,.dk-rnd svg{width:21px;height:21px}.dk-bdg{right:14px}
+ .dock{--dh:58px;--bw:78px;gap:8px}#dock{--bw:66px}.dk-b{font-size:10.5px}.dk-b svg,.dk-rnd svg{width:21px;height:21px}.dk-bdg{right:14px}
 }
 </style>
 </head>
@@ -891,6 +904,8 @@ textarea:focus,input.f:focus,select.f:focus,.search input:focus{outline:0;border
           </div>
         </div>
 
+        <div class="svp" id="sp-fidelidade"><div id="fidBody"></div></div>
+
         <div class="svp" id="sp-historico">
           <div class="grid g3" style="margin-bottom:16px">
             <div class="card stat"><span class="lbl">Aguardando SMS</span><b id="smsWait">0</b></div>
@@ -914,6 +929,7 @@ textarea:focus,input.f:focus,select.f:focus,.search input:focus{outline:0;border
     <button class="dk-b" type="button" role="tab" data-t="servicos"><svg><use href="#i-grid"/></svg><span>Serviços</span></button>
     <button class="dk-b" type="button" role="tab" data-t="saldo"><svg><use href="#i-wallet"/></svg><span>Saldo</span></button>
     <button class="dk-b" type="button" role="tab" data-t="historico"><svg><use href="#i-hist"/></svg><span>Histórico</span><b class="dk-bdg"></b></button>
+    <button class="dk-b" type="button" role="tab" data-t="fidelidade"><svg><use href="#i-star"/></svg><span>Fidelidade</span></button>
   </div>
   <button class="lq dk-rnd" id="dkSearch" type="button" aria-label="Procurar aplicativo"><svg><use href="#i-srch"/></svg></button>
   <div class="lq dk-bar" id="dkBar"><svg><use href="#i-srch"/></svg><input id="smsBusca" type="search" placeholder="Buscar aplicativo (WhatsApp, Telegram…)" aria-label="Buscar aplicativo" autocomplete="off"><button class="dk-x" id="dkX" type="button" aria-label="Fechar busca"><svg><use href="#i-x"/></svg></button></div>
@@ -969,7 +985,7 @@ const verificar = id => post('/api/verificar', { invoiceId: id }).catch(() => ({
 /* ================= Estado ================= */
 let user = null, ud = {}, invoices = [], groups = [], features = [], stats = {}, ranking = [];
 let plans = null, pst = [], newestMs = 0, profInit = false, unsub = [], poller = null;
-let itens = [], saldoAtual = null, servicos = [], paises = [], pais = null, paisesOk = false, loadingServ = false;
+let itens = [], saldoAtual = null, servicos = [], paises = [], pais = null, paisesOk = false, loadingServ = false, fid = null, fidBusy = false;
 const checked = new Set();
 const defProf = () => ({ nick:'', bio:'', ac:'#8b5cf6', bn:'aurora', fr:'ring', emoji:'', av:'', bi:'' });
 let prof = defProf();
@@ -1009,7 +1025,7 @@ addEventListener('hashchange', () => route());
 $('#burger').onclick = () => document.body.classList.toggle('menu-open');
 $('#scrim').onclick = () => document.body.classList.remove('menu-open');
 
-const TABS = { n:{ nav:'#dkNav', pane:'sp-', names:['servicos','saldo','historico'], cur:'servicos' }, p:{ nav:'#dkNavP', pane:'pl-', names:['plano','grupos','planos'], cur:'plano' } };
+const TABS = { n:{ nav:'#dkNav', pane:'sp-', names:['servicos','saldo','historico','fidelidade'], cur:'servicos' }, p:{ nav:'#dkNavP', pane:'pl-', names:['plano','grupos','planos'], cur:'plano' } };
 function setTab(g, t) {
   const x = TABS[g]; x.cur = t;
   $(x.nav).style.setProperty('--i', x.names.indexOf(t));
@@ -1680,7 +1696,7 @@ const resta = ms => { const s = Math.max(0, Math.ceil((ms - Date.now()) / 1000))
 function entrarNumeros() { if (!user) return; if (!paisesOk) carregarPaises(); atualizarNumeros(); }
 async function atualizarNumeros(fresh) {
   if (!user) return;
-  try { const d = (await api('GET', '/api/sms/minhas' + (fresh ? '?fresh=1' : ''))).data; saldoAtual = Number(d.saldo); itens = d.itens; desenharNumeros(); } catch (e) { console.error(e); }
+  try { const d = (await api('GET', '/api/sms/minhas' + (fresh ? '?fresh=1' : ''))).data; saldoAtual = Number(d.saldo); itens = d.itens; fid = d.fidelidade || null; desenharNumeros(); desenharFidelidade(); } catch (e) { console.error(e); }
 }
 async function tickNumeros() {
   if (document.hidden || location.hash.slice(1) !== 'numeros' || !user) return;
@@ -1717,6 +1733,64 @@ $('#smsLista').onclick = async e => {
   const x = e.target.closest('[data-cancel]');
   if (x) { x.disabled = true; try { const n = (await post('/api/sms/cancelar', { id:x.dataset.cancel })).data; const k = itens.findIndex(i => i.id === n.id); if (k >= 0) itens[k] = n; desenharNumeros(); atualizarNumeros(true); } catch (err) { alert(err.message); x.disabled = false; } }
 };
+
+/* ===== Fidelidade ===== */
+const RC = c => R(Number(c || 0) / 100);
+const fmtData = t => new Date(t).toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }).replace(',', '');
+function desenharFidelidade() {
+  const el = $('#fidBody'); if (!el) return;
+  if (!fid) { el.innerHTML = '<div class="card empty">Carregando sua fidelidade…</div>'; return; }
+  const f = fid, p = f.proximo, per = f.permanente, max = f.niveis[f.niveis.length - 1].n;
+  const barPct = p ? Math.min(100, Math.round(f.semanaCents / p.metaCents * 100)) : 100;
+  const msgSem = p
+    ? 'Faltam <b>' + RC(p.faltaCents) + '</b> em recargas nesta semana para chegar ao <b>nível ' + p.n + '</b> (' + p.pct + '% de desconto).'
+    : 'Você está no <b>nível máximo</b>. Continue recarregando durante a semana para manter.';
+  const msgPer = per.ativo
+    ? '<b>Nível ' + per.nivel + ' permanente ativo:</b> seu desconto nunca fica abaixo de ' + per.pct + '%.'
+    : '<b>Nível ' + per.nivel + ' permanente:</b> faltam ' + RC(per.faltaCents) + ' de recarga total.';
+  const linhas = f.niveis.map(function (x) {
+    return '<tr class="' + (x.n === f.nivel ? 'on' : '') + '"><td>' + (x.n === 0 ? 'Padrão' : 'Nível ' + x.n) + '</td><td>' + (x.n === 0 ? '—' : RC(x.metaCents) + ' na semana') + '</td><td>' + x.pct + '%</td></tr>';
+  }).join('');
+  el.innerHTML =
+    '<div class="psec"><div class="hd"><span class="ico">' + ic('star') + '</span><div><h3>Fidelidade</h3><small>Quanto mais você recarrega, menos paga por número</small></div>' +
+      (per.ativo ? '<span class="sbadge st-paid" style="margin-left:auto">Permanente</span>' : '') + '</div>' +
+    '<div class="sv-body">' +
+      '<p class="fid-how" style="margin-bottom:16px">Recarregue durante a semana e ganhe desconto na taxa de serviço. As recargas se somam até bater a meta do nível. O benefício é automático em todos os números.</p>' +
+      '<div class="fid-top">' +
+        '<div class="card stat"><span class="lbl">Seu nível</span><b>' + f.nivel + '/' + max + '</b></div>' +
+        '<div class="card stat"><span class="lbl">Seu desconto</span><b>' + f.pct + '%</b></div>' +
+        '<div class="card stat"><span class="lbl">Reinicia em</span><b id="fidCount" style="font-size:30px;line-height:1.3">—</b></div>' +
+      '</div>' +
+      '<div class="fid-bar"><i style="width:' + barPct + '%"></i></div>' +
+      '<div class="fid-lbls"><span>' + RC(f.semanaCents) + '</span><span>' + (p ? RC(p.metaCents) : 'Nível máximo') + '</span></div>' +
+      '<div class="grid g3" style="margin-top:16px">' +
+        '<div class="card stat"><span class="lbl">Recarregado na semana</span><b>' + RC(f.semanaCents) + '</b></div>' +
+        '<div class="card stat"><span class="lbl">Total recarregado</span><b>' + RC(f.totalCents) + '</b></div>' +
+      '</div>' +
+      '<div class="fid-msg">' + msgSem + '</div>' +
+      '<div class="fid-msg">' + msgPer + '</div>' +
+      '<div class="fid-msg">Reinício toda segunda às 13:00 (horário de Brasília). Próximo: <b>' + fmtData(f.reinicio) + '</b>.</div>' +
+      '<div class="row" style="margin-top:16px"><button class="btn" type="button" data-fid-rec="1">Recarregar saldo</button></div>' +
+    '</div></div>' +
+    '<div class="psec"><div class="hd"><span class="ico">' + ic('receipt') + '</span><div><h3>Níveis e descontos</h3><small>O desconto vale só sobre a taxa de serviço</small></div></div>' +
+      '<div class="tw"><table class="tbl fid-tbl"><thead><tr><th>Nível</th><th>Meta</th><th>Desconto</th></tr></thead><tbody>' + linhas + '</tbody></table></div></div>' +
+    '<div class="card"><span class="lbl">Como funciona, em resumo</span><p class="fid-how" style="margin-top:8px">Suas recargas da semana são somadas. Ao bater a meta de um nível, o desconto vale na hora em todos os números. Na segunda às 13:00 a contagem zera e é preciso recarregar de novo para manter o nível. O <b>nível permanente</b> não zera: quem soma ' + RC(per.metaCents) + ' em recargas nunca fica abaixo do nível ' + per.nivel + '.</p></div>';
+  tickFid();
+}
+function tickFid() {
+  const c = $('#fidCount'); if (!c || !fid) return;
+  const s = Math.floor((fid.reinicio - Date.now()) / 1000);
+  if (s <= 0) {
+    c.textContent = 'agora';
+    if (!fidBusy && user) { fidBusy = true; atualizarNumeros(true); setTimeout(function () { fidBusy = false; }, 15000); }
+    return;
+  }
+  const d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
+  c.textContent = (d ? d + 'd ' : '') + h + 'h ' + String(m).padStart(2, '0') + 'm ' + String(s % 60).padStart(2, '0') + 's';
+}
+setInterval(tickFid, 1000);
+$('#fidBody').onclick = function (e) { if (e.target.closest('[data-fid-rec]')) setTab('n', 'saldo'); };
+desenharFidelidade();
 
 /* seletor de país */
 const cp = $('#cp');
@@ -1859,7 +1933,7 @@ onSnapshot(doc(db, 'config', 'botFeatures'), s => { features = s.exists() && Arr
 onAuthStateChanged(auth, u => {
   unsub.forEach(f => f()); unsub = []; clearInterval(poller); poller = null; stopWatch();
   user = u; ud = {}; invoices = []; groups = []; profInit = false; prof = defProf();
-  itens = []; saldoAtual = null; servicos = []; paises = []; pais = null; paisesOk = false;
+  itens = []; saldoAtual = null; servicos = []; paises = []; pais = null; paisesOk = false; fid = null;
   $('#rvOut').hidden = !!u; $('#rvIn').hidden = !u; $('#smsLock').hidden = !!u; $('#smsApp').hidden = !u;
   $('#pfNick').value = ''; $('#pfBio').value = ''; $('#pfEmoji').value = '';
   if (u) {
