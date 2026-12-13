@@ -1058,7 +1058,7 @@ document.addEventListener('click', e => {
 });
 
 /* ================= Login ================= */
-const login = () => signInWithPopup(auth, new GoogleAuthProvider()).catch(e => console.error(e));
+const login = () => window.sashiroLogin ? window.sashiroLogin() : signInWithPopup(auth, new GoogleAuthProvider()).catch(e => console.error(e));
 $$('[data-login]').forEach(b => b.onclick = login);
 $('#meBtn').onclick = () => user ? signOut(auth) : login();
 $('#smsLock [data-login]').onclick = login;
@@ -2784,7 +2784,9 @@ html.natal .nav a.on{box-shadow:inset 2px 0 0 #DC2626}
   apply();
 })();
 </script>
-
+ 
+<link rel="stylesheet" href="/sashiro-visual.css">
+<script type="module" src="/sashiro-visual.js"></script>
  
 </body>
 </html>
