@@ -466,6 +466,14 @@ textarea:focus,input.f:focus,select.f:focus,.search input:focus{outline:0;border
 .fid-how{color:var(--dim);font-size:13.5px;line-height:1.65}
 .fid-how b{color:var(--tx)}
 
+/* ===== Afiliados ===== */
+.af-link{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+.af-link input{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:11px 12px;font:500 13px 'JetBrains Mono',monospace;color:var(--tx)}
+.af-pix{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.af-pix input{flex:1;min-width:200px}
+.af-note{color:var(--dim);font-size:13.5px;line-height:1.65}
+.af-note b{color:var(--tx)}
+
 /* ===== Animações ===== */
 @keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
 @keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(-40px,30px) scale(1.15)}}
@@ -573,6 +581,7 @@ textarea:focus,input.f:focus,select.f:focus,.search input:focus{outline:0;border
     <h6>Financeiro</h6>
     <a href="#faturas" data-v="faturas"><svg class="ic"><use href="#i-receipt"/></svg>Faturas</a>
     <a href="#apoiar" data-v="apoiar"><svg class="ic"><use href="#i-heart"/></svg>Apoiar</a>
+    <a href="#afiliados" data-v="afiliados"><svg class="ic"><use href="#i-link"/></svg>Afiliados</a>
     <h6>Conta</h6>
     <a href="#perfil" data-v="perfil"><svg class="ic"><use href="#i-user"/></svg>Perfil</a>
     <a href="#vip" data-v="vip"><svg class="ic"><use href="#i-vip"/></svg>VIP</a>
@@ -837,6 +846,13 @@ textarea:focus,input.f:focus,select.f:focus,.search input:focus{outline:0;border
       </div>
     </section>
 
+    <!-- Afiliados -->
+    <section class="view" id="v-afiliados">
+      <p class="lead">Indique o Sashiro SMS e ganhe uma porcentagem de tudo que seus indicados gastarem em números virtuais.</p>
+      <div class="card lock" id="afLock"><p style="color:var(--dim);margin-bottom:14px">Entre com sua conta Google para pegar seu link de afiliado.</p><button class="btn" data-login>Entrar com Google</button></div>
+      <div id="afApp" hidden></div>
+    </section>
+
     <!-- Termos -->
     <section class="view" id="v-termos">
       <p class="lead">Leia com calma antes de alugar. Aqui está tudo sobre pagamento, reembolso e uso do Sashiro.</p>
@@ -951,6 +967,8 @@ import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChang
 import { getFirestore, collection, doc, getDoc, setDoc, onSnapshot, query, where, orderBy, limit, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
 /* ================= Config e helpers ================= */
+/* link de afiliado: guarda o código que veio no ?ref= e limpa o endereço */
+try { const mref = location.search.match(/[?&]ref=([A-Za-z0-9]{4,12})/); if (mref) { localStorage.setItem('sashiro-ref', mref[1].toUpperCase()); history.replaceState(null, '', location.pathname + location.hash); } } catch (e) {}
 const WA = '5511962201934';
 const API = (window.SASHIRO_API || '').replace(/\/$/, '');
 const app = initializeApp({ apiKey:"AIzaSyDMLR2LZVvCTKfuyFUnjqo6fWaZxiO1NFA", authDomain:"sashiro-bot.firebaseapp.com", projectId:"sashiro-bot", storageBucket:"sashiro-bot.firebasestorage.app", messagingSenderId:"38179618790", appId:"1:38179618790:web:c9f40daa3f6a198468a027" });
@@ -1006,7 +1024,7 @@ function invStatus(i) {
 }
 
 /* ================= Rota e abas em dock ================= */
-const TITLES = { dashboard:'Dashboard', planos:'Planos', comandos:'Comandos', numeros:'Números virtuais', updates:'Atualizações', avaliacoes:'Avaliações', parcerias:'Parcerias', faturas:'Faturas', apoiar:'Apoiar', perfil:'Perfil', vip:'VIP', termos:'Termos'};
+const TITLES = { dashboard:'Dashboard', planos:'Planos', comandos:'Comandos', numeros:'Números virtuais', updates:'Atualizações', avaliacoes:'Avaliações', parcerias:'Parcerias', faturas:'Faturas', apoiar:'Apoiar', afiliados:'Afiliados', perfil:'Perfil', vip:'VIP', termos:'Termos'};
 const SEEN = 'sashiro-upd-seen';
 function route(keepScroll) {
   let id = location.hash.slice(1); if (!TITLES[id]) id = 'dashboard';
@@ -1019,6 +1037,7 @@ function route(keepScroll) {
   $('#dockP').classList.toggle('show', id === 'planos');
   if (id === 'updates' && newestMs) { try { localStorage.setItem(SEEN, String(newestMs)); } catch (e) {} $('#updPill').hidden = true; }
   if (id === 'numeros') entrarNumeros();
+  if (id === 'afiliados') entrarAfiliados();
   if (keepScroll !== true) scrollTo(0, 0);
 }
 addEventListener('hashchange', () => route());
@@ -1792,6 +1811,74 @@ setInterval(tickFid, 1000);
 $('#fidBody').onclick = function (e) { if (e.target.closest('[data-fid-rec]')) setTab('n', 'saldo'); };
 desenharFidelidade();
 
+/* ===== Afiliados ===== */
+let afil = null, afilBusy = false;
+const RA = c => R(Number(c || 0) / 100);
+async function vincularRef() {
+  let c = ''; try { c = localStorage.getItem('sashiro-ref') || ''; } catch (e) {}
+  if (!c) return;
+  try { await post('/api/sms/afiliados', { action: 'vincular', code: c }); }
+  catch (e) { if (!e.extra || e.extra.code === 'ERRO') return; }
+  try { localStorage.removeItem('sashiro-ref'); } catch (e) {}
+}
+async function entrarAfiliados() {
+  if (!user) { desenharAfiliados(); return; }
+  try { afil = (await api('GET', '/api/sms/afiliados')).data; } catch (e) { afil = { erro: e.message || 'Não consegui carregar agora.' }; }
+  desenharAfiliados();
+}
+function desenharAfiliados() {
+  const lock = $('#afLock'), app = $('#afApp'); if (!lock) return;
+  lock.hidden = !!user; app.hidden = !user; if (!user) return;
+  if (!afil) { app.innerHTML = '<div class="card empty">Carregando…</div>'; return; }
+  if (afil.erro) { app.innerHTML = '<div class="card empty">' + esc(afil.erro) + '</div>'; return; }
+  const a = afil, link = location.origin + '/?ref=' + a.code;
+  const podeSaldo = a.disponivelCents >= a.minSaldoCents, podePix = a.disponivelCents >= a.minPixCents;
+  const stTx = { pending: 'A liberar', available: 'Liberada' }, stSq = { pending: 'Aguardando pagamento', processing: 'Processando', done: 'Convertido em saldo', paid: 'Pago', failed: 'Falhou' };
+  const indic = a.indicados.length ? a.indicados.map(function (x) { return '<tr><td>' + esc(x.nome) + '</td><td>' + D(x.desde) + '</td><td>' + x.compras + '</td><td>' + RA(x.comissaoCents) + '</td></tr>'; }).join('') : '<tr><td colspan="4" style="text-align:center;color:var(--faint);padding:24px">Ninguém usou seu link ainda.</td></tr>';
+  const extr = a.extrato.length ? a.extrato.map(function (x) { return '<tr><td>' + D(x.criadoEm) + '</td><td>' + RA(x.valorCents) + '</td><td>' + (x.status === 'pending' ? 'A liberar em ' + D(x.liberaEm) : (stTx[x.status] || esc(x.status))) + '</td></tr>'; }).join('') : '<tr><td colspan="3" style="text-align:center;color:var(--faint);padding:24px">Nenhuma comissão ainda.</td></tr>';
+  const saq = a.saques.length ? a.saques.map(function (x) { return '<tr><td>' + D(x.criadoEm) + '</td><td>' + (x.tipo === 'pix' ? 'Pix' : 'Saldo') + '</td><td>' + RA(x.valorCents) + '</td><td>' + (stSq[x.status] || esc(x.status)) + '</td></tr>'; }).join('') : '';
+  app.innerHTML =
+    '<div class="psec"><div class="hd"><span class="ico">' + ic('link') + '</span><div><h3>Seu link de afiliado</h3><small>Compartilhe. Quem entrar por ele fica ligado a você.</small></div></div>' +
+      '<div class="sv-body">' +
+        '<div class="af-link"><input id="afLinkInp" readonly value="' + esc(link) + '" aria-label="Seu link de afiliado"><button class="btn" type="button" data-af-copy="' + esc(link) + '">' + ic('copy') + 'Copiar link</button></div>' +
+        '<p class="af-note">Você ganha <b>' + a.pct + '%</b> do que cada indicado pagar em números que <b>receberam o código</b>. A comissão fica disponível <b>' + a.carenciaDias + ' dias</b> depois da compra. Só vale para quem ainda não tinha recarregado.</p>' +
+      '</div></div>' +
+    '<div class="grid g3" style="margin-bottom:14px">' +
+      '<div class="card stat"><span class="lbl">Disponível</span><b>' + RA(a.disponivelCents) + '</b></div>' +
+      '<div class="card stat"><span class="lbl">A liberar</span><b>' + RA(a.pendenteCents) + '</b></div>' +
+      '<div class="card stat"><span class="lbl">Total ganho</span><b>' + RA(a.totalCents) + '</b></div>' +
+    '</div>' +
+    '<div class="psec"><div class="hd"><span class="ico">' + ic('wallet') + '</span><div><h3>Receber</h3><small>O saque leva tudo que está disponível.</small></div></div>' +
+      '<div class="sv-body">' +
+        '<div class="row"><button class="btn" type="button" data-af-saldo="1" ' + (podeSaldo ? '' : 'disabled') + '>Converter em saldo de números</button></div>' +
+        '<p class="dt" style="margin-top:8px">Cai na hora no seu saldo. Mínimo ' + RA(a.minSaldoCents) + '.</p>' +
+        '<div class="af-pix"><input class="f" id="afPixKey" placeholder="Sua chave Pix" maxlength="100" autocomplete="off" aria-label="Chave Pix"><button class="btn ghost" type="button" data-af-pix="1" ' + (podePix ? '' : 'disabled') + '>Pedir saque no Pix</button></div>' +
+        '<p class="dt" style="margin-top:8px">O Pix é pago manualmente pela equipe. Mínimo ' + RA(a.minPixCents) + '.</p>' +
+      '</div></div>' +
+    '<div class="psec"><div class="hd"><span class="ico">' + ic('users') + '</span><div><h3>Seus indicados</h3><small>' + a.indicados.length + ' ' + (a.indicados.length === 1 ? 'pessoa' : 'pessoas') + '</small></div></div>' +
+      '<div class="tw"><table class="tbl"><thead><tr><th>Nome</th><th>Entrou em</th><th>Compras</th><th>Comissão</th></tr></thead><tbody>' + indic + '</tbody></table></div></div>' +
+    '<div class="psec"><div class="hd"><span class="ico">' + ic('receipt') + '</span><div><h3>Extrato de comissões</h3><small>As 30 mais recentes</small></div></div>' +
+      '<div class="tw"><table class="tbl"><thead><tr><th>Data</th><th>Valor</th><th>Situação</th></tr></thead><tbody>' + extr + '</tbody></table></div></div>' +
+    (saq ? '<div class="psec"><div class="hd"><span class="ico">' + ic('hist') + '</span><div><h3>Saques</h3></div></div><div class="tw"><table class="tbl"><thead><tr><th>Data</th><th>Como</th><th>Valor</th><th>Situação</th></tr></thead><tbody>' + saq + '</tbody></table></div></div>' : '');
+}
+$('#afApp').onclick = async function (e) {
+  const b = e.target.closest('button'); if (!b || afilBusy) return;
+  if (b.dataset.afCopy) { await copyTxt(b, b.dataset.afCopy); return; }
+  if (!b.dataset.afSaldo && !b.dataset.afPix) return;
+  const tipo = b.dataset.afSaldo ? 'saldo' : 'pix', body = { action: 'sacar', tipo: tipo };
+  if (tipo === 'pix') { body.chavePix = ($('#afPixKey').value || '').trim(); if (body.chavePix.length < 5) { alert('Informe a sua chave Pix.'); return; } }
+  else if (!confirm('Converter tudo que está disponível em saldo de números?')) return;
+  afilBusy = true; b.disabled = true;
+  try {
+    const r = (await post('/api/sms/afiliados', body)).data;
+    await entrarAfiliados();
+    if (tipo === 'saldo') atualizarNumeros(true);
+    alert(tipo === 'saldo' ? RA(r.valorCents) + ' foram para o seu saldo de números.' : 'Pedido de ' + RA(r.valorCents) + ' enviado. Você recebe no Pix em breve.');
+  } catch (err) { alert(err.message); }
+  afilBusy = false; b.disabled = false;
+};
+desenharAfiliados();
+
 /* seletor de país */
 const cp = $('#cp');
 function cpClose() { cp.classList.remove('open'); }
@@ -1950,8 +2037,9 @@ onAuthStateChanged(auth, u => {
     }, warn('invoices')));
     unsub.push(onSnapshot(query(collection(db, 'groups'), where('uid', '==', u.uid)), s => { groups = s.docs.map(d => ({ id:d.id, ...d.data() })); redraw(); }, warn('groups')));
     poller = setInterval(tickNumeros, 5000);
+    vincularRef();
   }
-  redraw(); desenharNumeros(); listarServicos(); route(true);
+  afil = null; redraw(); desenharNumeros(); listarServicos(); route(true);
 });
 
 redraw(); route();
