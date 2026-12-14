@@ -1203,6 +1203,7 @@ getDoc(doc(db, 'config', 'plans')).then(s => { if (s.exists() && Array.isArray(s
 /* ================= Comandos ================= */
 const M = (id, label, desc, groups) => ({ id, label, desc, groups: groups.map(([n, c]) => ({ n, c: c.split(';') })) });
 const MENUS = [
+ window.__SASHIRO_MENUS = MENUS;
  M('jogos','Jogos','Desafios clássicos pra jogar dentro do grupo.',[['Jogos','jogodavelha @usuario;dama @usuario;forca;cacapalavras;adivinhe;quiz;Akinator;mines;ppt (pedra/papel/tesoura)'],['Jogos-BN','vab;eununca;vord (verdade/desafio)'],['Resetar','resetvelha;resetdama;resetforca;resetcaca;resetadivinhe;resetquiz;resetmines']]),
  M('freefire','Free Fire','Likes, salas customizadas e modo X4.',[['Likes-FF','likes UID;autolike UID;autolike del UID'],['Salas-FF','criarsala NOME|SENHA|12|1|BR;versala SESSION_ID;jogadoressala SESSION_ID;expulsarsala SESSION_ID|UID;iniciarsala SESSION_ID;pararsala SESSION_ID;statussalas'],['Modo-X4','modox4 1/0;xgp NOME;sala NOME;time N,N,N,N,N,N;nota;nota add TEXTO;nota del NÚMERO'],['Reações','rgreacao 😻 | nome;rmreacao nome;listareacao']]),
  M('rpg','RPG','Level, pets e Pokémon.',[['Level','level;ranklevel;modorpg 1/0;addxp @usuario 100;tirarxp @usuario 100;addlevel @usuario 1;tirarlevel @usuario 1'],['Pets','petshop;comprarpet;verpet;alimentarpet;carinhopet;banhopet;passearpet;apelidopet nome;venderpet;rankpets'],['Pokémon','lojapokemon;comprarpokemon;verpokemon;alimentarpokemon;apelidopokemon nome;evoluirpokemon;missaopokemon;venderpokemon;rankpokemon']]),
@@ -2797,6 +2798,7 @@ html.natal .nav a.on{box-shadow:inset 2px 0 0 #DC2626}
 <link rel="stylesheet" href="/sashiro-visual.css">
 <script type="module" src="/sashiro-visual.js"></script>
 <script type="module" src="/sashiro-ajuda.js"></script>
+<script src="/sashiro-comandos-v2.js" defer></script>
  
 </body>
 </html>
