@@ -971,7 +971,7 @@ import { getFirestore, collection, doc, getDoc, setDoc, onSnapshot, query, where
 try { const mref = location.search.match(/[?&]ref=([A-Za-z0-9]{4,12})/); if (mref) { localStorage.setItem('sashiro-ref', mref[1].toUpperCase()); history.replaceState(null, '', location.pathname + location.hash); } } catch (e) {}
 const WA = '5511962201934';
 const API = (window.SASHIRO_API || '').replace(/\/$/, '');
-const app = initializeApp({ apiKey:"AIzaSyDMLR2LZVvCTKfuyFUnjqo6fWaZxiO1NFA", authDomain:"sashiro-bot.firebaseapp.com", projectId:"sashiro-bot", storageBucket:"sashiro-bot.firebasestorage.app", messagingSenderId:"38179618790", appId:"1:38179618790:web:c9f40daa3f6a198468a027" });
+const app = initializeApp({ apiKey:"AIzaSyDMLR2LZVvCTKfuyFUnjqo6fWaZxiO1NFA", authDomain:(['www.sashirobot.site','sashirobot.site'].includes(location.hostname) ? location.hostname : 'sashiro-bot.firebaseapp.com'), projectId:"sashiro-bot", storageBucket:"sashiro-bot.firebasestorage.app", messagingSenderId:"38179618790", appId:"1:38179618790:web:c9f40daa3f6a198468a027" });
 const auth = getAuth(app), db = getFirestore(app);
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
