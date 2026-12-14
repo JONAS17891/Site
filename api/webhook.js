@@ -9,6 +9,17 @@ const { ativarVip } = require('../lib/vip');
 const DATA_ID_RE = /^[a-zA-Z0-9_-]{1,64}$/;
 const HEX_RE = /^[0-9a-f]{64}$/i;
 
+// Taxa do Pix do Mercado Pago descontada da recarga de saldo, em 1/10000 (99 = 0,99%).
+// Precisa ser IGUAL ao TAXA_BP do site (bloco "Recarregar saldo" do index.html).
+const TAXA_BP = 99;
+
+// Valor que vira saldo: valor pago menos a taxa (a taxa é arredondada para cima, em centavos).
+function creditoLiquido(valorReais) {
+  const c = Math.round(Number(valorReais) * 100);
+  const taxa = Math.ceil((c * TAXA_BP) / 10000);
+  return (c - taxa) / 100;
+}
+
 // Confere a assinatura do Mercado Pago (guarde a chave em MP_WEBHOOK_SECRET)
 function assinaturaOk(req, dataId) {
   const secret = process.env.MP_WEBHOOK_SECRET;
@@ -183,17 +194,23 @@ module.exports = async (req, res) => {
       }
 
       if (inv.kind === 'saldo') {
-        // Recarga de saldo do /sms.
-        // O ID do pagamento impede creditar duas vezes.
-        const r = await creditarRecarga(pay, inv);
+        // Recarga de saldo do /sms, com a taxa do Mercado Pago já descontada.
+        // A validação acima usou o valor cheio pago; aqui o saldo recebe só o líquido.
+        // O ID do pagamento (que não muda) continua impedindo creditar duas vezes.
+        const credito = creditoLiquido(inv.amount);
+        const r = await creditarRecarga(
+          { ...pay, transaction_amount: credito },
+          { ...inv, amount: credito }
+        );
 
         await iref.update({
           status: 'paid',
           paymentId: String(pay.id),
+          creditedAmount: credito,
           paidAt: admin.firestore.FieldValue.serverTimestamp(),
         });
 
-        console.log('recarga', rawDataId, invoiceId, r);
+        console.log('recarga', rawDataId, invoiceId, 'pago', inv.amount, 'creditado', credito, r);
       } else if (inv.kind === 'creditos') {
         // Pacote de requisições da API: o ID do pagamento impede somar duas vezes.
         const r = await creditarPacote(pay, inv);
