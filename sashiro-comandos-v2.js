@@ -17,22 +17,34 @@
   var DOC = 'M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5', PAL = 'M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.9 1.4-2-.4-1 .3-2 1.4-2H17a4 4 0 0 0 4-4c0-5-4-10-9-10z';
   var SPK = 'M11 5l2.2 5.8L19 13l-5.8 2.2L11 21l-2.2-5.8L3 13l5.8-2.2z';
 
-  /* [camada preenchida translúcida, camada de traço] */
+  var G4 = rr(3, 3, 7.5, 7.5, 2.2) + rr(13.5, 3, 7.5, 7.5, 2.2) + rr(3, 13.5, 7.5, 7.5, 2.2) + rr(13.5, 13.5, 7.5, 7.5, 2.2);
+  var CARD = rr(2.5, 5, 19, 14, 3.5);
+  var BUB = 'M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4H6.5A2.5 2.5 0 0 1 4 13.5z';
+  var FEATHER = 'M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z'; /* Feather Icons, MIT */
+  var MEGA = 'M3 10v4a1 1 0 0 0 1 1h2.5L14 19.5V4.5L6.5 9H4a1 1 0 0 0-1 1z';
+  var HOME = 'M4 10.5 12 3.5l8 7V19a2 2 0 0 1-2 2h-3.5v-6h-5v6H6a2 2 0 0 1-2-2z';
+  var CROWN2 = 'm3 8 4.5 4L12 5l4.5 7L21 8l-1.7 10.5a1 1 0 0 1-.8.8H5.7a1 1 0 0 1-.8-.8z';
+  var SH3 = ci(18, 5, 3) + ci(6, 12, 3) + ci(18, 19, 3);
+  /* [camada de preenchimento (só aparece no item ativo/hover), camada de traço] */
   var ICONS = {
-    'i-dash': [rr(3, 3, 7, 9, 1.5) + rr(14, 12, 7, 9, 1.5), rr(3, 3, 7, 9, 1.5) + rr(14, 3, 7, 5, 1.5) + rr(14, 12, 7, 9, 1.5) + rr(3, 16, 7, 5, 1.5)],
-    'i-plan': [rr(3, 5, 18, 14, 3), rr(3, 5, 18, 14, 3) + 'M3 10h18M7 15h3'],
-    'i-cmd': [rr(3, 4, 18, 16, 3), rr(3, 4, 18, 16, 3) + 'm7.5 9.5 3.5 2.5-3.5 2.5M13 15h4'],
+    'i-dash': [G4, G4],
+    'i-plan': [CARD, CARD + 'M2.5 10h19M6.5 15h3'],
+    'i-cmd': [BUB, BUB + 'M8 8h8M8 11.5h5'],
+    'i-call': [FEATHER, FEATHER + 'M14.5 2.5a7 7 0 0 1 7 7M14.5 6.2a3.3 3.3 0 0 1 3.3 3.3'],
     'i-phone': [rr(7, 2, 10, 20, 2.5), rr(7, 2, 10, 20, 2.5) + 'M11 18h2'],
     'i-bell': [BELL, BELL + 'M13.7 21a2 2 0 0 1-3.4 0'],
+    'i-mega': [MEGA, MEGA + 'M17.5 9.5a3.5 3.5 0 0 1 0 5M20 7a7 7 0 0 1 0 10'],
     'i-star': [STAR, STAR],
-    'i-users': [ci(9, 8, 3.5), ci(9, 8, 3.5) + 'M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14a6 6 0 0 1 3.5 6'],
+    'i-users': [ci(9, 8, 3.2), ci(9, 8, 3.2) + 'M3 20a6 6 0 0 1 12 0M15.5 4.8a3.2 3.2 0 0 1 0 6.4M17.5 14.2A6 6 0 0 1 21.5 20'],
+    'i-file': [DOC, DOC + 'M9 12.5h6M9 16.5h4'],
     'i-receipt': [RCPT, RCPT + 'M9 8h6M9 12h6'],
     'i-heart': [HEART, HEART],
+    'i-share': [SH3, SH3 + 'M8.6 10.5l6.8-4M8.6 13.5l6.8 4'],
     'i-link': [ci(17, 7, 3.5) + ci(7, 17, 3.5), 'M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1'],
-    'i-user': [ci(12, 8, 4), ci(12, 8, 4) + 'M4 21a8 8 0 0 1 16 0'],
-    'i-vip': [CROWN, CROWN],
-    'i-doc': [DOC, DOC + 'M9 13h6M9 17h6'],
-    'i-home': ['M5 10l7-6 7 6v10H5z', 'm3 11 9-8 9 8M5 10v10h14V10'],
+    'i-user': [ci(12, 8, 4), ci(12, 8, 4) + 'M4.5 20.5a7.5 7.5 0 0 1 15 0'],
+    'i-vip': [CROWN2, CROWN2],
+    'i-doc': ['', 'M9 6h11M9 12h11M9 18h11M3.5 6l1.2 1.2L7 5M3.5 12l1.2 1.2L7 11M3.5 18l1.2 1.2L7 17'],
+    'i-home': [HOME, HOME],
     'i-trophy': ['M7 4h10v5a5 5 0 0 1-10 0z', 'M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3'],
     /* categorias de comandos */
     'ci-jogos': [rr(2, 7, 20, 11, 5.5), rr(2, 7, 20, 11, 5.5) + 'M7 10.5v4M5 12.5h4M15.5 11.5h.01M18 13.5h.01'],
@@ -53,19 +65,18 @@
     Object.keys(ICONS).forEach(function (id) {
       var sym = document.getElementById(id);
       if (!sym) { sym = document.createElementNS(NS, 'symbol'); sym.id = id; sym.setAttribute('viewBox', '0 0 24 24'); defs.appendChild(sym); }
-      sym.innerHTML = '<path d="' + ICONS[id][0] + '" fill="currentColor" fill-opacity=".22" stroke="none"/><path d="' + ICONS[id][1] + '"/>';
+      sym.innerHTML = (ICONS[id][0] ? '<path d="' + ICONS[id][0] + '" fill="currentColor" style="fill-opacity:var(--fo,.22)" stroke="none"/>' : '') + '<path d="' + ICONS[id][1] + '"/>';
     });
   }
 
   /* ---------- CSS ---------- */
   var hueCss = Object.keys(HUE).map(function (k) { return '[data-m="' + k + '"]{--c:' + HUE[k] + '}'; }).join('');
   var css = hueCss + '\n' +
-  /* sidebar: ícones em "azulejos" */
-  '.nav a>.ic:first-child{width:30px;height:30px;padding:5.5px;border-radius:9px;background:rgba(var(--rgb),.10);color:var(--pri2);transition:.35s var(--ease)}' +
-  '.nav a{gap:12px;padding:7px 10px 7px 8px}' +
-  '.nav a:hover>.ic:first-child{background:rgba(var(--rgb),.22);transform:rotate(-6deg) scale(1.06)}' +
-  '.nav a.on>.ic:first-child{background:linear-gradient(135deg,var(--pri),var(--sec));color:#fff;box-shadow:0 8px 18px -8px rgba(var(--rgb),1)}' +
-  '.nav a.on>.ic:first-child path:first-child{fill-opacity:.35}' +
+  /* sidebar: ícones soltos, contorno limpo; preenchimento suave no ativo */
+  '.nav a>.ic:first-child{width:22px;height:22px;stroke-width:1.7;color:var(--dim);--fo:0;transition:.35s var(--ease)}' +
+  '.nav a{gap:13px;padding:10px 12px}' +
+  '.nav a:hover>.ic:first-child{color:var(--tx);--fo:.14;transform:scale(1.08)}' +
+  '.nav a.on>.ic:first-child{color:var(--pri2);--fo:.32;filter:drop-shadow(0 0 7px rgba(var(--rgb),.75))}' +
   /* categorias (substitui as abas) */
   '#cmdTabs{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 12px;margin-bottom:10px;scrollbar-width:thin}' +
   '#cmdTabs button{--c:var(--pri2);display:flex;align-items:center;gap:10px;padding:7px 14px 7px 7px;border-radius:14px;border:1px solid var(--line);background:var(--s1);color:var(--dim);font-size:13px;font-weight:700;transition:.4s var(--ease)}' +
@@ -116,6 +127,8 @@
 
   var st = document.createElement('style'); st.id = 'cx-css'; st.textContent = css; document.head.appendChild(st);
   injectIcons();
+  var RW = { updates: 'i-mega', afiliados: 'i-share', faturas: 'i-file', numeros: 'i-call' };
+  Object.keys(RW).forEach(function (k) { var u = $('.nav a[data-v="' + k + '"] use'); if (u) u.setAttribute('href', '#' + RW[k]); });
 
   /* ---------- Comandos ---------- */
   var view = $('#v-comandos'), tabs = $('#cmdTabs'), grid = $('#cmdGrid'); if (!view || !tabs || !grid) return;
