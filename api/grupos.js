@@ -1,15 +1,6 @@
 const { getAdmin } = require('../lib/firebase');
+const { EM_USO, slotsValidos, escolherSlotLivre } = require('../lib/planos');
 
-// Quantos grupos cada tipo de plano pode ter ao mesmo tempo (ajuste pelas variáveis na Vercel).
-const MAX = {
-  base: Number(process.env.MAX_GRUPOS_BASE) || 1,
-  vip: Number(process.env.MAX_GRUPOS_VIP) || 1
-};
-const EM_USO = ['pending', 'joining', 'active', 'removing'];
-
-function planoAtivo(u) {
-  return !!u.plan && (u.planPermanent === true || Number(u.planExpiresAt) > Date.now());
-}
 function codigoConvite(link) {
   const m = String(link || '').trim().match(/^(?:https?:\/\/)?chat\.whatsapp\.com\/(?:invite\/)?([A-Za-z0-9]{16,32})(?:[/?#].*)?$/i);
   return m ? m[1] : null;
@@ -42,12 +33,16 @@ module.exports = async (req, res) => {
 
       const us = await db.collection('users').doc(user.uid).get();
       const u = us.exists ? us.data() : {};
-      if (!planoAtivo(u)) return res.status(403).json({ error: 'Você precisa de um plano ativo para adicionar grupos.' });
+
+      // Cada plano pago (slot válido) permite 1 grupo, com vencimento próprio.
+      const validos = slotsValidos(u, Date.now());
+      if (!validos.length) return res.status(403).json({ error: 'Você precisa de um plano ativo para adicionar grupos.' });
 
       const meus = (await db.collection('groups').where('uid', '==', user.uid).get()).docs.map(d => d.data());
-      const limite = u.vip === true ? MAX.vip : MAX.base;
-      if (meus.filter(g => EM_USO.includes(g.status)).length >= limite)
-        return res.status(409).json({ error: `Seu plano permite ${limite} grupo${limite > 1 ? 's' : ''} por vez. Remova um para adicionar outro.` });
+      const emUso = meus.filter(g => EM_USO.includes(g.status));
+      const slot = escolherSlotLivre(validos, emUso);
+      if (!slot)
+        return res.status(409).json({ error: `Seus planos permitem ${validos.length} grupo${validos.length > 1 ? 's' : ''} por vez. Remova um grupo ou contrate outro plano para adicionar mais.` });
 
       const iguais = (await db.collection('groups').where('inviteCode', '==', code).get()).docs.map(d => d.data());
       if (iguais.some(g => EM_USO.includes(g.status)))
@@ -57,6 +52,11 @@ module.exports = async (req, res) => {
       await ref.set({
         uid: user.uid, email: user.email || '', inviteCode: code,
         inviteLink: 'https://chat.whatsapp.com/' + code,
+        // plano próprio do grupo (vem do slot): o bot deve olhar estes campos
+        slotId: slot.id,
+        botVip: slot.botVip === true,
+        planPermanent: slot.perm === true,
+        planExpiresAt: slot.perm === true ? null : Number(slot.expiresAt),
         status: 'pending', createdAt: FV.serverTimestamp(), updatedAt: FV.serverTimestamp()
       });
       return res.status(200).json({ id: ref.id, status: 'pending' });
