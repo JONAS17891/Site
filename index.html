@@ -3040,7 +3040,9 @@ html.natal .nav a.on{box-shadow:inset 2px 0 0 #DC2626}
   if (sd) {
     var fixSaldo = function () {
       var m = /^R\$ (\d+),(\d{2})$/.exec(sd.textContent.trim());
-      if (m) sd.textContent = 'R$ ' + m[1].replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ',' + m[2];
+      if (!m) return;
+      var novo = 'R$ ' + m[1].replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ',' + m[2];
+      if (novo !== sd.textContent) sd.textContent = novo;
     };
     new MutationObserver(fixSaldo).observe(sd, { childList: true, characterData: true, subtree: true });
     fixSaldo();
