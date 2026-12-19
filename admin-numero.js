@@ -8,6 +8,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt
 
 const C = [['BR','Brasil',55],['CA','Canadá',1],['US','Estados Unidos',1],['PT','Portugal',351],['AR','Argentina',54],['MX','México',52],['CO','Colômbia',57],['CL','Chile',56],['PE','Peru',51],['UY','Uruguai',598],['PY','Paraguai',595],['BO','Bolívia',591],['EC','Equador',593],['VE','Venezuela',58],['GB','Reino Unido',44],['ES','Espanha',34],['FR','França',33],['DE','Alemanha',49],['IT','Itália',39],['NL','Países Baixos',31],['SE','Suécia',46],['PL','Polônia',48],['UA','Ucrânia',380],['RU','Rússia',7],['TR','Turquia',90],['IN','Índia',91],['ID','Indonésia',62],['PH','Filipinas',63],['VN','Vietnã',84],['TH','Tailândia',66],['MY','Malásia',60],['JP','Japão',81],['KR','Coreia do Sul',82],['CN','China',86],['HK','Hong Kong',852],['AU','Austrália',61],['NZ','Nova Zelândia',64],['ZA','África do Sul',27],['NG','Nigéria',234],['EG','Egito',20],['MA','Marrocos',212],['KE','Quênia',254],['IL','Israel',972],['SA','Arábia Saudita',966],['AE','Emirados Árabes',971],['PK','Paquistão',92],['BD','Bangladesh',880],['DO','Rep. Dominicana',1809],['CR','Costa Rica',506],['PA','Panamá',507],['GT','Guatemala',502]];
 const flag = iso => [...iso].map(c => String.fromCodePoint(127397 + c.charCodeAt(0))).join('');
+const flagImg = iso => `<img alt="${iso}" src="https://flagcdn.com/w40/${iso.toLowerCase()}.png" width="24" height="17" style="border-radius:3px;vertical-align:-3px;margin-right:6px;object-fit:cover">`;
 const fmt = (ddi, n) => {
   if (ddi === 55 && n.length === 11) return `+55 (${n.slice(0,2)}) ${n.slice(2,7)}-${n.slice(7)}`;
   if (ddi === 55 && n.length === 10) return `+55 (${n.slice(0,2)}) ${n.slice(2,6)}-${n.slice(6)}`;
@@ -38,7 +39,7 @@ const fillSel = q => {
   const t = (q || '').toLowerCase().replace('+', '');
   const keep = sel.value;
   const list = C.filter(c => !t || c[1].toLowerCase().includes(t) || String(c[2]).startsWith(t) || c[0].toLowerCase() === t);
-  sel.innerHTML = list.map(c => `<option value="${c[0]}">${flag(c[0])} ${esc(c[1])} (+${c[2]})</option>`).join('');
+  sel.innerHTML = list.map(c => `<option value="${c[0]}">${c[0]} · ${esc(c[1])} (+${c[2]})</option>`).join('');
   if (list.some(c => c[0] === keep)) sel.value = keep;
   prev();
 };
@@ -46,7 +47,7 @@ const cur = () => C.find(c => c[0] === sel.value);
 const digits = () => $('#nbN').value.replace(/\D/g, '');
 function prev() {
   const c = cur(), n = digits();
-  $('#nbPrev').textContent = c && n ? 'Vai aparecer assim: ' + flag(c[0]) + ' ' + fmt(c[2], n) : '';
+  $('#nbPrev').innerHTML = c && n ? 'Vai aparecer assim: ' + flagImg(c[0]) + esc(fmt(c[2], n)) : (c ? 'País: ' + flagImg(c[0]) + esc(c[1]) : '');
 }
 $('#nbQ').oninput = e => fillSel(e.target.value);
 sel.onchange = prev;
@@ -87,7 +88,7 @@ onAuthStateChanged(auth, u => {
   if (!u) return;
   unsub = onSnapshot(doc(db, 'config', 'botNumber'), s => {
     const d = s.data();
-    $('#nbNow').textContent = d ? (d.flag || '') + ' ' + (d.display || '+' + d.full) : 'Nenhum cadastrado';
+    $('#nbNow').innerHTML = d ? (/^[A-Za-z]{2}$/.test(d.iso || '') ? flagImg(d.iso) : '') + esc(d.display || '+' + d.full) : 'Nenhum cadastrado';
     $('#nbWhen').textContent = d?.updatedAt?.toMillis ? 'Atualizado em ' + new Date(d.updatedAt.toMillis()).toLocaleString('pt-BR') : '';
   }, () => {});
 });
