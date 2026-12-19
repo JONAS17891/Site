@@ -37,7 +37,7 @@ if (host) {
     const quando = d.updatedAt?.toMillis ? new Date(d.updatedAt.toMillis()).toLocaleString('pt-BR') : '';
     card.innerHTML = `<span class="lbl" style="color:var(--pri2)">Número do bot · ativo agora</span>
       <div class="bn-row">
-        <span class="bn-flag">${esc(d.flag || '📱')}</span>
+        <span class="bn-flag">${/^[A-Za-z]{2}$/.test(d.iso || '') ? `<img alt="${esc(d.iso)}" src="https://flagcdn.com/w80/${d.iso.toLowerCase()}.png" width="48" height="34" style="border-radius:5px;object-fit:cover;display:block;box-shadow:0 0 0 1px rgba(255,255,255,.15)">` : '📱'}</span>
         <div><div class="bn-tel">${esc(d.display || '+' + full)}</div>
         <div class="bn-sub">${esc(d.country || '')}${quando ? ' · atualizado em ' + esc(quando) : ''}</div></div>
         <div class="bn-act">
