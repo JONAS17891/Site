@@ -1267,7 +1267,7 @@ $('#rvSend').onclick = async () => {
   if (rating < 1) return $('#rvMsg').textContent = 'Escolha de 1 a 5 estrelas.';
   if (text.length < 5) return $('#rvMsg').textContent = 'Conte rapidinho o porquê da nota.';
   $('#rvSend').disabled = true; $('#rvMsg').textContent = 'Publicando…';
-  try { await setDoc(doc(db, 'reviews', user.uid), { name:user.displayName || 'Usuário', photo:user.photoURL || '', rating, text, createdAt:serverTimestamp() }); $('#rvMsg').textContent = 'Avaliação publicada — obrigado!'; }
+  try { await setDoc(doc(db, 'reviews', user.uid), { name:(user.displayName || 'Usuário').slice(0, 30), photo:user.photoURL || '', rating, text, createdAt:serverTimestamp() }); $('#rvMsg').textContent = 'Avaliação publicada — obrigado!'; }
   catch (e) { console.error(e); $('#rvMsg').textContent = 'Não deu pra publicar agora. Tente de novo.'; }
   $('#rvSend').disabled = false;
 };
@@ -2437,12 +2437,26 @@ function mine() {
     apoio: Math.round((Number(ud.supportTotal) || 0) * 100) / 100
   };
 }
-/* grava só o cartão público do próprio usuário (usos e xp ficam para o bot) */
+/* grava o cartão público; compras e apoio são calculados pelo servidor */
 function publicar() {
   const m = mine(); if (!m) return;
   const s = JSON.stringify(m); if (s === sig) return; sig = s;
+  const u = user;
   clearTimeout(timer);
-  timer = setTimeout(() => setDoc(doc(db, 'rank', user.uid), { ...m, updatedAt: serverTimestamp() }, { merge: true }).catch(e => { sig = ''; console.warn('[ranking] não gravei seu cartão:', e.code || e.message); }), 1200);
+  timer = setTimeout(async () => {
+    try {
+      const { compras, apoio, ...cartao } = m;
+      await setDoc(doc(db, 'rank', u.uid), { ...cartao, updatedAt: serverTimestamp() }, { merge: true });
+      const r = await fetch('/api/rank-sync', {
+        method: 'POST',
+        headers: { Authorization: 'Bearer ' + await u.getIdToken() }
+      });
+      if (!r.ok) throw new Error('rank-sync ' + r.status);
+    } catch (e) {
+      sig = '';
+      console.warn('[ranking] não gravei seu cartão:', e.code || e.message);
+    }
+  }, 1200);
 }
 
 /* ---------- desenho ---------- */
@@ -2452,7 +2466,7 @@ function card(uid, r, pos) {
   const fr = FRS.includes(r.frame) ? r.frame : 'ring';
   const okImg = x => /^data:image\/[a-z+.-]+;base64,[A-Za-z0-9+/=]+$/i.test(x || '');
   const bi = okImg(r.bannerImg) ? `url('${r.bannerImg}')` : (BNS[r.banner] || BNS.aurora);
-  const ph = okImg(r.avatarImg) ? r.avatarImg : (/^https:\/\//.test(r.photo || '') ? r.photo : '');
+  const ph = okImg(r.avatarImg) ? r.avatarImg : (/^https:\/\/[^'"()\\\s]+$/.test(r.photo || '') ? r.photo : '');
   const bnCls = !okImg(r.bannerImg) && VBN.includes(r.banner) ? ' bn-' + r.banner : '', bnSty = bnCls ? '' : `background:${bi};background-size:cover;background-position:center`;
   const nf = NFX.includes(r.nameFx) ? r.nameFx : 'none', fx = FX.includes(r.fx) ? r.fx : 'none';
   const plan = r.plan ? `Plano ${r.plan}` : 'Sem plano';
