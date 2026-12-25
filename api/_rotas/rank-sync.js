@@ -1,5 +1,5 @@
 // POST /api/rank-sync  (Authorization: Bearer <idToken>)
-// Calcula compras e apoio no servidor. Nada do corpo da requisição é usado.
+// Calcula compras, apoio e grupos ativos no servidor. Nada do corpo da requisição é usado.
 const admin = require('firebase-admin');
 
 if (!admin.apps.length) {
@@ -22,9 +22,10 @@ module.exports = async (req, res) => {
   }
 
   try {
-    const [user, invoices] = await Promise.all([
+    const [user, invoices, groups] = await Promise.all([
       db.doc(`users/${uid}`).get(),
       db.collection('invoices').where('uid', '==', uid).get(),
+      db.collection('groups').where('uid', '==', uid).get(),
     ]);
 
     const compras = invoices.docs
@@ -32,8 +33,10 @@ module.exports = async (req, res) => {
       .filter(i => i.status === 'paid' && (!i.kind || i.kind === 'plan')).length;
     const apoio = Math.round((Number(user.data()?.supportTotal) || 0) * 100) / 100;
 
-    await db.doc(`rank/${uid}`).set({ compras, apoio }, { merge: true });
-    return res.status(200).json({ compras, apoio });
+    const grupos = groups.docs.filter(d => d.data().status === 'active').length;
+
+    await db.doc(`rank/${uid}`).set({ compras, apoio, grupos }, { merge: true });
+    return res.status(200).json({ compras, apoio, grupos });
   } catch (e) {
     console.error('[rank-sync]', e);
     return res.status(500).json({ error: 'internal' });
