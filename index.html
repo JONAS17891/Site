@@ -2421,6 +2421,7 @@ const FRS = ['none', 'ring', 'double', 'square', 'dashed', 'glow', 'pulse', 'rai
 const pontos = r => Math.floor((Number(r.xp) || 0) + (Number(r.usos) || 0) + (Number(r.compras) || 0) * 50 + (Number(r.grupos) || 0) * 25);
 const nivel = r => 1 + Math.floor(Math.sqrt(pontos(r) / 25));
 const isOwner = uid => OWNER_UIDS.includes(uid);
+window.sashiroIsOwner = isOwner;
 
 /* ---------- estrutura (menu + página) ---------- */
 const link = document.createElement('a');
@@ -3068,7 +3069,7 @@ onAuthStateChanged(auth, u => {
   unsub = onSnapshot(doc(db, 'users', u.uid), s => {
     const d = s.data() || {};
     const ativo = !!d.plan && (d.planPermanent === true || Number(d.planExpiresAt) > Date.now());
-    set('#nvNick', d.nickname); set('#nvCargo', ativo && /vip/i.test(d.plan) ? 'VIP' : 'Usuário');
+    set('#nvNick', d.nickname); set('#nvCargo', window.sashiroIsOwner?.(u.uid) ? 'Dono' : ativo && /vip/i.test(d.plan) ? 'VIP' : 'Usuário');
     set('#nvPlano', ativo ? d.plan : 'Nenhum');
   });
 });
