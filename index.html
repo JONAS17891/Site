@@ -752,7 +752,7 @@ textarea:focus,input.f:focus,select.f:focus,.search input:focus{outline:0;border
         </div>
         <div class="psec">
           <div class="hd"><span class="ico"><svg class="ic"><use href="#i-receipt"/></svg></span><div><h3>Histórico de faturas</h3><small>Abertas, expiradas e pagas.</small></div></div>
-          <div class="tw"><table class="tbl inv-tbl"><thead><tr><th>Fatura</th><th>Item</th><th>Valor</th><th>Status</th><th>Emitida</th><th></th></tr></thead><tbody id="fvRows"></tbody></table></div>
+          <div class="fvl" id="fvRows"></div>
         </div>
       </div>
     </section>
@@ -1514,9 +1514,13 @@ function drawFaturas() {
   $('#fvPlan').textContent = ps.active ? ps.name : 'Nenhum';
   $('#fvVenc').textContent = ps.active ? (ps.perm ? 'Permanente' : D(ps.exp)) : '—';
   $('#fvPaid').textContent = invoices.filter(i => i.status === 'paid').length;
+  $('#fvRows').closest('.psec').classList.add('fv-psec');
   $('#fvRows').innerHTML = invoices.length ? invoices.map(i => { const [l, c] = invStatus(i);
-    return `<tr><td>${code(i)}</td><td>${esc(i.planTitle)} · ${esc(i.periodLabel)}</td><td>${R(i.amount)}</td><td><span class="sbadge ${c}">${l}</span></td><td>${D(created(i))}</td><td>${payable(i) ? `<button class="btn" data-pay="${esc(i.id)}" type="button">Pagar</button>` : ''}</td></tr>`; }).join('')
-    : '<tr><td colspan="6" style="text-align:center;color:var(--faint);padding:28px">Nenhuma fatura ainda.</td></tr>';
+    return `<div class="fvi"><span class="fvic"><svg class="ic"><use href="#i-${i.status === 'paid' ? 'chk' : 'receipt'}"/></svg></span>
+      <div class="fvm"><b>${code(i)}</b><small>${esc(i.planTitle)} · ${esc(i.periodLabel)} · emitida em ${D(created(i))}</small></div>
+      <div class="fvv"><b>${R(i.amount)}</b>${payable(i) ? `<small>expira ${D(Number(i.expiresAt))}</small>` : ''}</div>
+      <span class="sbadge ${c}">${l}</span>${payable(i) ? `<button class="btn" data-pay="${esc(i.id)}" type="button">Pagar</button>` : ''}</div>`; }).join('')
+    : '<div class="card empty">Nenhuma fatura ainda.</div>';
 }
 $('#v-faturas').addEventListener('click', e => {
   const b = e.target.closest('[data-pay]'); if (!b) return;
@@ -2307,16 +2311,36 @@ $('#meBtn').addEventListener('click', async e => {
 
 onAuthStateChanged(auth, u => {
   unsubs.forEach(f => f()); unsubs = [];
+  document.querySelector('.sxn')?.remove();
   user = u; prefs = {}; devices = []; prefsErr = devErr = false; phoneInit = false; note = ''; uds = {}; prefsOk = false;
   wrap.hidden = !u; dockSync();
   if (!u) return;
-  drawConta(); drawNotif();
+  drawConta(); drawNotif(); convite();
   unsubs.push(onSnapshot(doc(db, 'users', u.uid), s => { uds = s.exists() ? s.data() : {}; drawConta(); }, () => {}));
   unsubs.push(onSnapshot(doc(db, 'user_prefs', u.uid), s => { prefs = s.exists() ? s.data() : {}; prefsOk = true; prefsErr = false; drawConta(); drawNotif(); }, e => { console.warn('user_prefs', e); prefsErr = true; drawNotif(); }));
   unsubs.push(onSnapshot(query(collection(db, 'push_tokens'), where('uid', '==', u.uid)), s => { devices = s.docs.map(d => ({ id: d.id, ...d.data() })); devErr = false; drawNotif(); }, e => { console.warn('push_tokens', e); devErr = true; drawNotif(); }));
   /* se já estava ligado neste aparelho, renova o token em silêncio (ele pode mudar com o tempo) */
   if (myDev()) suportado().then(ok => ok && ligar(true)).catch(() => {});
 });
+
+/* ---------- convite para ativar os avisos ---------- */
+async function convite() {
+  const K = 'sashiro-convite-avisos';
+  try { if (Date.now() - Number(localStorage.getItem(K)) < 7 * 864e5) return; } catch (e) {}
+  if (!(await suportado()) || Notification.permission !== 'default' || !user || document.querySelector('.sxn')) return;
+  const el = document.createElement('div'); el.className = 'sxn'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Ativar avisos');
+  el.innerHTML = `<h3>O Sashiro te avisa</h3><p>Ative os avisos para saber quando seu plano estiver vencendo, sua fatura chegar ou o código SMS cair.</p>
+    <div class="row"><button type="button" class="btn" data-s="sim">Ativar avisos</button><button type="button" class="btn ghost" data-s="nao">Depois</button></div>`;
+  document.body.append(el);
+  el.onclick = async e => {
+    const b = e.target.closest('button'); if (!b) return;
+    try { localStorage.setItem(K, Date.now()); } catch (x) {}
+    if (b.dataset.s === 'nao') return el.remove();
+    b.disabled = true;
+    try { await ligar(false); el.remove(); drawNotif(); }
+    catch (x) { el.querySelector('p').textContent = x.message; b.remove(); }
+  };
+}
 </script>
 
 <style>
@@ -3016,6 +3040,17 @@ details.psec[open] summary::after{content:"⌃"}
 #pfNew .nv-fb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:column;grid-template-rows:auto 1fr;gap:8px 12px}
 #pfNew .nv-fb .sub{margin:0!important}
 #neRmAv,#rmAv{display:none!important}
+.fv-psec{max-width:900px}
+.fvl{display:grid;gap:8px;padding:14px}
+.fvi{display:flex;align-items:center;gap:12px;background:#232428;border:1px solid #393b42;border-radius:2px;padding:12px 14px}
+.fvic{width:36px;height:36px;flex-shrink:0;display:grid;place-items:center;border-radius:2px;color:var(--pri2);background:rgba(var(--rgb),.14)}
+.fvm{flex:1;min-width:0}.fvm b,.fvv b{display:block;font-size:15px}
+.fvi small{color:var(--faint);font-size:12px}.fvv{text-align:right;white-space:nowrap}
+@media(max-width:560px){.fvi{flex-wrap:wrap}.fvm{flex-basis:calc(100% - 50px)}.fvv{margin-right:auto;text-align:left}}
+.sxn{position:fixed;z-index:9999;right:16px;top:calc(16px + env(safe-area-inset-top,0px));width:min(380px,calc(100vw - 32px));background:#1c1d21;border:1px solid #34363d;border-left:4px solid var(--pri);border-radius:3px;padding:16px;box-shadow:0 16px 40px rgba(0,0,0,.5)}
+.sxn h3{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;font-size:21px;margin:0 0 6px}
+.sxn p{color:var(--dim);font-size:13px;margin:0 0 14px}
+.sxn .row{display:flex;gap:8px}.sxn .btn{flex:1;justify-content:center;border-radius:2px}
 #pfNew .nv-fb .up{display:flex;flex-wrap:wrap;justify-content:center;align-content:start;gap:8px;background:#232428;border:1px solid #393b42;padding:12px}
 #pfNew .nv-fb .up>.btn{flex:1;justify-content:center}
 #pfNew #neAv{width:120px;height:120px;border-radius:50%;margin:0 calc(50% - 60px)}
