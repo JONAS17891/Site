@@ -3012,7 +3012,13 @@ onAuthStateChanged(auth, u => {
 details.psec summary{list-style:none;cursor:pointer}
 details.psec summary::after{content:"⌄";margin-left:auto;font-size:22px}
 details.psec[open] summary::after{content:"⌃"}
-@media(max-width:640px){.nv-grid{grid-template-columns:1fr}.hd h3{font-size:19px}}
+#pfNew .nv-fb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:column;grid-template-rows:auto 1fr;gap:8px 12px}
+#pfNew .nv-fb .sub{margin:0!important}
+#pfNew .nv-fb .up{display:flex;flex-wrap:wrap;justify-content:center;align-content:start;gap:8px;background:#232428;border:1px solid #393b42;padding:12px}
+#pfNew .nv-fb .up>.btn{flex:1;justify-content:center}
+#pfNew #neAv{width:120px;height:120px;border-radius:50%;margin:0 calc(50% - 60px)}
+#pfNew #neBn{width:100%;height:120px;border-radius:2px}
+@media(max-width:640px){#pfNew .nv-fb{grid-template-columns:1fr;grid-auto-flow:row;grid-template-rows:none}.nv-grid{grid-template-columns:1fr}.hd h3{font-size:19px}}
 </style>
 <script type="module">
 import { getApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
@@ -3028,12 +3034,23 @@ box.innerHTML = `
 <div class="psec"><div class="hd">${hd('user','Informações da conta','Dados principais do seu perfil')}<button type="button" class="btn ghost nv-act" data-go="#neNick">Editar</button></div>
  <div class="nv-grid"><div class="nv-f nv-wide"><div><small>ID da conta</small><b id="nvId"></b></div><button type="button" class="btn ghost" id="nvCopy" style="width:auto">Copiar</button></div>
  ${f('Nome','nvNome')}${f('Nome de usuário','nvNick')}${f('E-mail','nvMail')}${f('Cargo','nvCargo')}</div></div>
-<div class="psec"><div class="hd">${hd('spark','Aparência do perfil','Seu avatar e o banner que você já escolheu')}<button type="button" class="btn ghost nv-act" data-go="#pfNew">Personalizar</button></div>
- <div class="nv-grid"><div class="nv-f"><small>Foto do perfil</small><div class="nv-box" id="nvAv"></div><button type="button" class="btn ghost" data-pick="#neFAv">Escolher foto da galeria</button></div>
- <div class="nv-f"><small>Banner do perfil</small><div class="nv-box" id="nvBn"></div><button type="button" class="btn ghost" data-pick="#neFBn">Escolher banner da galeria</button></div></div></div>
 <details class="psec"><summary class="hd">${hd('trophy','Conquistas e detalhes da conta')}</summary>
  <div class="nv-grid">${f('Conta criada em','nvDesde')}${f('Último acesso','nvUlt')}${f('Plano','nvPlano')}</div></details>`;
 $('#pf-conta')?.prepend(box);
+const fb = $('#neAv')?.closest('.psec');
+if (fb) {
+  fb.querySelector('.fbody').classList.add('nv-fb');
+  fb.querySelector('h3').textContent = 'Aparência do perfil';
+  fb.querySelector('.hd small').textContent = 'Sua foto e o banner do seu cartão';
+  box.querySelector('.psec').after(box.querySelector('details'));
+}
+/* nome e e-mail já aparecem em Informações da conta */
+const mc = $('#phSave')?.closest('.psec');
+if (mc) {
+  mc.querySelector('.acc-top').style.display = 'none';
+  mc.querySelector('h3').textContent = 'Contato e sessão';
+  mc.querySelector('.hd small').textContent = 'Telefone opcional e saída da conta';
+}
 const go = s => $(s)?.scrollIntoView({ behavior:'smooth', block:'center' });
 box.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
@@ -3041,14 +3058,7 @@ box.addEventListener('click', e => {
   if (b.dataset.pick) $(b.dataset.pick)?.click();
   if (b.id === 'nvCopy') navigator.clipboard.writeText($('#nvId').textContent).then(() => { b.textContent = 'Copiado'; setTimeout(() => b.textContent = 'Copiar', 1500); });
 });
-/* depois de escolher a imagem, leva até o botão Salvar perfil */
-['#neFAv','#neFBn'].forEach(s => $(s)?.addEventListener('change', () => go('#neSave')));
 const set = (id, v) => $(id).textContent = v || '—';
-const img = (id, src, cls, vazio) => {
-  const el = $(id); el.textContent = vazio;
-  if (src) { const i = new Image(); i.alt = ''; i.referrerPolicy = 'no-referrer'; i.className = cls; i.src = src; el.replaceChildren(i); }
-};
-const ok = x => /^data:image\/[a-z+.-]+;base64,/i.test(x || '') ? x : '';
 const dia = x => x ? new Date(x).toLocaleDateString('pt-BR') : '';
 let unsub;
 onAuthStateChanged(auth, u => {
@@ -3060,8 +3070,6 @@ onAuthStateChanged(auth, u => {
     const ativo = !!d.plan && (d.planPermanent === true || Number(d.planExpiresAt) > Date.now());
     set('#nvNick', d.nickname); set('#nvCargo', ativo && /vip/i.test(d.plan) ? 'VIP' : 'Usuário');
     set('#nvPlano', ativo ? d.plan : 'Nenhum');
-    img('#nvAv', ok(d.avatarImg) || u.photoURL, 'nv-av', 'Sem foto');
-    img('#nvBn', ok(d.bannerImg), '', 'Sem banner');
   });
 });
 </script>
