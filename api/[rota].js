@@ -11,7 +11,6 @@ const rotas = {
   'grupo-config':  () => require('./_rotas/grupo-config'),
   'grupos':        () => require('./_rotas/grupos'),
   'rank-sync':     () => require('./_rotas/rank-sync'),
-  'support-ai':    () => require('./_rotas/support-ai'),
   'verificar':     () => require('./_rotas/verificar')
 };
 

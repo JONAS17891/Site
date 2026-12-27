@@ -1,0 +1,11 @@
+    // ===== Suporte =====
+    // Cada pessoa só LÊ a própria conversa; quem grava é o servidor (Admin SDK).
+    match /suporte/{uid} {
+      allow read: if isAdmin() || (request.auth != null && request.auth.uid == uid);
+      allow write: if false;
+      match /mensagens/{id} {
+        allow read: if isAdmin() || (request.auth != null && request.auth.uid == uid);
+        allow write: if false;
+      }
+    }
+

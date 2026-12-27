@@ -161,7 +161,7 @@ th{font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--fai
 .tp{margin-bottom:14px}.tp .track{margin-top:6px}
 #tip{position:fixed;z-index:130;pointer-events:none;background:var(--s2);border:1px solid var(--pri);border-radius:8px;padding:8px 11px;font-size:12px;opacity:0;transition:opacity .15s;white-space:pre-line;line-height:1.5}
 .live{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:var(--ok)}.live i{width:7px;height:7px;border-radius:50%;background:var(--ok);animation:blink 1.4s ease-in-out infinite}@keyframes blink{50%{opacity:.25}}
-.dock{--dh:64px;--bw:92px;--n:6;position:fixed;z-index:35;bottom:calc(20px + env(safe-area-inset-bottom));left:50%;height:var(--dh);display:flex;gap:12px;align-items:center;transform:translate(-50%,40px) scale(.94);opacity:0;pointer-events:none;transition:opacity .35s,transform .6s var(--ease)}
+.dock{--dh:64px;--bw:92px;--n:7;position:fixed;z-index:35;bottom:calc(20px + env(safe-area-inset-bottom));left:50%;height:var(--dh);display:flex;gap:12px;align-items:center;transform:translate(-50%,40px) scale(.94);opacity:0;pointer-events:none;transition:opacity .35s,transform .6s var(--ease)}
 .dock.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 .lq{position:relative;border-radius:999px;background:rgba(16,12,32,.3);box-shadow:0 22px 44px -16px rgba(0,0,0,.75);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5)}
 .dk-nav{--i:0;display:flex;padding:6px;width:calc(var(--bw) * var(--n) + 12px);height:var(--dh);transition:opacity .3s,transform .5s var(--ease)}
@@ -175,7 +175,7 @@ th{font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--fai
 .dk-rnd.dk-out{color:#ff7a7a;background:rgba(239,68,68,.22)}.dk-rnd.dk-out:hover{color:#fff;background:rgba(239,68,68,.45)}
 @media(max-width:980px){.dg,.dg.eq{grid-template-columns:1fr}.hero-w .tdy{margin-left:0;text-align:left}.top{padding:12px 16px}.top h1{font-size:26px}.wrap{padding:20px 16px 130px}.cl .meta{display:none}}
 @media(max-width:820px){.dock{--bw:72px}.dk-b{font-size:10.5px}.gs .uid{display:none}}
-@media(max-width:620px){.dock{--dh:56px;--bw:min(56px,calc((100vw - 120px) / 6));gap:8px}.dk-b span{display:none}.top .brand div{display:none}.top .brand{padding-right:12px}}
+@media(max-width:620px){.dock{--dh:56px;--bw:min(56px,calc((100vw - 110px) / 7));gap:8px}.dk-b span{display:none}.top .brand div{display:none}.top .brand{padding-right:12px}}
 @media(max-width:900px){.lg-wrap{grid-template-columns:1fr;gap:10px;padding:24px 16px}.orbit,.fchip,.lg-hero p{display:none}.lg-hero h2{font-size:46px;margin:18px 0 6px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -278,6 +278,14 @@ th{font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--fai
       </section>
 
       <section id="t-reviews" class="pane"><div class="card"><h2>Avaliações <span class="sm" id="revCount"></span></h2><div id="revList" class="stag"></div></div></section>
+      <section id="t-support" class="pane"><div class="card"><h2>Suporte</h2>
+        <button class="btn ghost sm" id="supPush" type="button">Ativar avisos neste aparelho</button>
+        <div id="supList" style="display:grid;gap:8px;margin-top:14px"></div></div>
+        <div class="card" id="supChat" hidden><h2 id="supNome"></h2><p id="supInfo" style="margin-bottom:12px;overflow-wrap:anywhere"></p>
+          <div id="supMsgs" style="max-height:50vh;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:12px"></div>
+          <textarea id="supTxt" rows="3" maxlength="1000" placeholder="Escreva a resposta" aria-label="Resposta" style="width:100%;background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:var(--r);padding:10px;font:inherit;font-size:16px"></textarea>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px"><button class="btn sm" id="supSend" type="button" style="background:var(--pri)">Responder</button><button class="btn danger sm" id="supEnd" type="button">Encerrar atendimento</button></div>
+        </div></section>
     </div>
   </div>
 </div>
@@ -290,6 +298,7 @@ th{font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--fai
     <button class="dk-b" type="button" role="tab" data-tab="plans" title="Planos"><svg viewBox="0 0 24 24"><path d="M3 7h18v12H3zM3 11h18M7 15h3"/></svg><span>Planos</span></button>
     <button class="dk-b" type="button" role="tab" data-tab="updates" title="Avisos"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg><span>Avisos</span></button>
     <button class="dk-b" type="button" role="tab" data-tab="reviews" title="Avaliações"><svg viewBox="0 0 24 24"><path d="m12 2.5 2.9 6.4 6.9.7-5.2 4.7 1.5 6.9L12 17.8l-6.1 3.4 1.5-6.9L2.2 9.6l6.9-.7L12 2.5Z"/></svg><span>Avaliações</span></button>
+    <button class="dk-b" type="button" role="tab" data-tab="support" title="Suporte"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 20l1.1-5.4A8.5 8.5 0 1 1 21 11.5Z"/></svg><span id="supNav">Suporte</span></button>
   </div>
   <button class="lq dk-rnd dk-out" id="btnOut" type="button" title="Sair" aria-label="Sair"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg></button>
 </div>
@@ -386,9 +395,9 @@ onAuthStateChanged(auth, user => {
     $('#uidInfo').textContent = 'UID: ' + user.uid;
     A.classList.remove('hidden'); A.classList.add('enter'); L.classList.add('leave'); setTimeout(() => L.classList.add('hidden'), 700);
     dock.classList.add('show');
-    if (!started) { started = true; showTab('overview'); unsubInv = watchSales(); fetchManual(); }
+    if (!started) { started = true; showTab('overview'); unsubInv = watchSales(); fetchManual(); watchSupport(); if (location.hash === '#suporte') showTab('support'); }
   } else {
-    started = false; unsubInv && unsubInv(); unsubInv = null; invs = []; salesDocs = []; sales = [];
+    started = false; stopSupport(); unsubInv && unsubInv(); unsubInv = null; invs = []; salesDocs = []; sales = [];
     dock.classList.remove('show');
     A.classList.add('hidden'); A.classList.remove('enter'); L.classList.remove('hidden'); void L.offsetWidth; L.classList.remove('leave');
     $('#pass').value = ''; goReset();
@@ -397,6 +406,7 @@ onAuthStateChanged(auth, user => {
 $('#btnRef').onclick = () => { showTab(cur); say('Atualizado.'); };
 
 const META = { overview:['Resumo','Visão geral'], clients:['Gerenciar','Clientes'], sales:['Financeiro','Vendas'], plans:['Catálogo','Planos e preços'], updates:['Comunicação','Avisos'], reviews:['Comunidade','Avaliações'] };
+META.support = ['Atendimento', 'Suporte'];
 const TAB_ORDER = Object.keys(META);
 let cur = '';
 function showTab(tab) {
@@ -406,10 +416,68 @@ function showTab(tab) {
   $$('.pane').forEach(p => p.classList.toggle('on', p.id === 't-' + tab));
   $('#eyebrow').textContent = META[tab][0]; $('#pageTitle').textContent = META[tab][1];
   scrollTo(0, 0);
-  ({ overview:loadOverview, clients:loadUsers, sales:loadSales, plans:loadPlans, updates:loadUpdates, reviews:loadReviews })[tab]();
+  ({ overview:loadOverview, clients:loadUsers, sales:loadSales, plans:loadPlans, updates:loadUpdates, reviews:loadReviews, support:drawSupport })[tab]();
 }
 $('#dkNav').addEventListener('click', e => { const b = e.target.closest('.dk-b'); if (b) showTab(b.dataset.tab); });
 
+
+/* ---------- Suporte ---------- */
+let supAll = [], supSel = null, supUn = null, supMsgUn = null;
+function watchSupport() {
+  supUn = onSnapshot(query(collection(db, 'suporte'), orderBy('updatedAt', 'desc')), s => {
+    supAll = s.docs.map(d => ({ ...d.data(), id: d.id })).sort((a, b) => !!b.humano - !!a.humano);
+    const n = supAll.filter(c => c.unreadAdmin).length;
+    $('#supNav').textContent = n ? `Suporte (${n})` : 'Suporte';
+    drawSupport();
+  }, fail);
+}
+function stopSupport() { supUn?.(); supMsgUn?.(); supUn = supMsgUn = supSel = null; supAll = []; $('#supChat').hidden = true; $('#supList').innerHTML = $('#supMsgs').innerHTML = ''; }
+function drawSupport() {
+  $('#supList').innerHTML = supAll.map(c => `<button type="button" class="btn ghost" data-sup="${esc(c.id)}" style="height:auto;padding:10px 14px;justify-content:space-between;text-align:left"><span>${c.unreadAdmin ? '● ' : ''}${esc(c.name || c.email || c.id)}</span><span>${c.humano ? 'Esperando você: ' + esc(c.motivo || '') : 'Com a IA'}</span></button>`).join('') || '<p>Nenhuma conversa ainda.</p>';
+  const c = supAll.find(x => x.id === supSel);
+  if (!c) return;
+  $('#supNome').textContent = c.name || c.email || c.id;
+  $('#supInfo').textContent = [c.email, c.humano ? `${c.motivo || 'Atendimento humano'}. ${c.resumo || ''}` : 'A IA está respondendo. Se você responder, ela fica calada.'].filter(Boolean).join(' · ');
+  $('#supEnd').hidden = !c.humano;
+}
+$('#supList').onclick = e => {
+  const b = e.target.closest('[data-sup]'); if (!b) return;
+  supSel = b.dataset.sup; supMsgUn?.(); $('#supChat').hidden = false; $('#supMsgs').innerHTML = ''; $('#supTxt').value = ''; drawSupport();
+  supMsgUn = onSnapshot(query(collection(db, 'suporte', supSel, 'mensagens'), orderBy('em', 'asc')), s => {
+    $('#supMsgs').innerHTML = s.docs.map(d => d.data()).map(m => `<div style="padding:8px 12px;border:1px solid var(--line);border-radius:12px;max-width:88%;white-space:pre-wrap;overflow-wrap:anywhere;align-self:${m.de === 'cliente' ? 'flex-start' : 'flex-end'}"><b>${({ cliente: 'Cliente', ia: 'IA', atendente: 'Você' })[m.de] || 'Sistema'}</b> <small>${new Date(m.em).toLocaleString('pt-BR')}</small><br>${esc(m.texto)}</div>`).join('');
+    $('#supMsgs').scrollTop = 1e9;
+  }, fail);
+  $('#supChat').scrollIntoView({ behavior: 'smooth' });
+};
+async function supAcao(acao) {
+  const uid = supSel, texto = $('#supTxt').value.trim();
+  if (!uid || (acao === 'responder' && !texto)) return;
+  if (acao === 'encerrar' && !await ask('Encerrar o atendimento? A IA volta a responder.')) return;
+  $('#supSend').disabled = $('#supEnd').disabled = true;
+  try {
+    const r = await fetch('/api/ajuda', { method: 'POST', headers: { Authorization: 'Bearer ' + await auth.currentUser.getIdToken(), 'Content-Type': 'application/json' }, body: JSON.stringify({ acao, uid, texto }) });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(d.error || 'Falha ao enviar');
+    if (acao === 'responder') $('#supTxt').value = '';
+    say(acao === 'responder' ? 'Resposta enviada.' : 'Atendimento encerrado.');
+  } catch (e) { fail(e); }
+  $('#supSend').disabled = $('#supEnd').disabled = false;
+}
+$('#supSend').onclick = () => supAcao('responder');
+$('#supEnd').onclick = () => supAcao('encerrar');
+$('#supPush').onclick = async () => {
+  try {
+    if (!('Notification' in window) || await Notification.requestPermission() !== 'granted') throw new Error('Libere as notificações neste navegador. No iPhone, instale o site na tela inicial.');
+    const { getMessaging, getToken } = await import('https://www.gstatic.com/firebasejs/10.12.5/firebase-messaging.js');
+    const reg = await navigator.serviceWorker.register('/firebase-messaging-sw.js');
+    await navigator.serviceWorker.ready;
+    const token = await getToken(getMessaging(app), { vapidKey: 'BPqQJRDLgJd_YIcVi4GKwtwM-lECcgTa9VaNEGnr5EIRNrK6rAZG34pRkz5esIE8aiG3HyU_UaYGw7lfyvY969E', serviceWorkerRegistration: reg });
+    const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(token)), uid = auth.currentUser.uid;
+    const id = uid + '_' + [...new Uint8Array(h)].slice(0, 12).map(x => x.toString(16).padStart(2, '0')).join('');
+    await setDoc(doc(db, 'push_tokens', id), { uid, token, ua: navigator.userAgent.slice(0, 200), label: 'Painel admin', lastSeen: serverTimestamp() });
+    say('Avisos ativados neste aparelho.');
+  } catch (e) { fail(e); }
+};
 
 let users = [], cf = 'all', openUid = null;
 function pst(u) {
