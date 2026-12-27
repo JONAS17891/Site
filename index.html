@@ -2073,9 +2073,7 @@ redraw(); route();
 </script>
 
 <script type="module">
-/* ================= Vidro líquido: refração real (Chrome, Edge e Opera) =================
-   Um mapa de deslocamento entorta o que está atrás do vidro perto das bordas, como uma lente.
-   Nos outros navegadores fica o vidro fosco do CSS. */
+
 const ua = navigator.userAgentData;
 const chromium = ua ? ua.brands.some(b => /Chromium|Google Chrome|Microsoft Edge/.test(b.brand)) : /Chrome\//.test(navigator.userAgent) && !/Edg|OPR|CriOS|FxiOS/.test(navigator.userAgent);
 if (chromium) {
@@ -2137,7 +2135,7 @@ if (chromium) {
 .pfgap{margin-bottom:14px}
 </style>
 
-<!-- Barra de vidro do Perfil (mesmo estilo de Planos e Números virtuais) -->
+
 <div class="dock" id="dockF">
   <div class="lq dk-nav" id="dkNavF" role="tablist" aria-label="Seções do perfil"><i class="dk-pill"></i>
     <button class="dk-b" type="button" role="tab" data-t="conta"><svg><use href="#i-user"/></svg><span>Minha conta</span></button>
@@ -2151,9 +2149,7 @@ import { getApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.
 import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
 import { getFirestore, doc, setDoc, deleteDoc, collection, query, where, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 import { getMessaging, getToken, deleteToken, isSupported } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-messaging.js";
-
-/* >>> COLE AQUI a chave VAPID: Firebase Console > Configurações do projeto > Cloud Messaging >
-       Certificados push da Web > "Gerar par de chaves" (copie a "Chave pública"). <<< */
+       
 const VAPID_KEY = 'BPqQJRDLgJd_YIcVi4GKwtwM-lECcgTa9VaNEGnr5EIRNrK6rAZG34pRkz5esIE8aiG3HyU_UaYGw7lfyvY969E';
 
 const app = getApp(), auth = getAuth(app), db = getFirestore(app);
@@ -2162,7 +2158,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt
 const ic = n => `<svg class="ic"><use href="#i-${n}"/></svg>`;
 const LS = 'sashiro-push-dev';
 
-/* ---------- estrutura: move o que já existe para dentro das abas ---------- */
+
 const view = $('#v-perfil'), box = $('#pfBox');
 const wrap = document.createElement('div'); wrap.id = 'pfWrap'; wrap.hidden = true;
 wrap.innerHTML = `<div class="svq on" id="pf-conta"></div><div class="svq" id="pf-pers"></div><div class="svq" id="pf-notif"></div>`;
@@ -2182,10 +2178,10 @@ acc.innerHTML = `<div class="hd"><span class="ico">${ic('user')}</span><div><h3>
     <div class="msg" id="phMsg"></div>
     <div class="row"><button class="btn" id="phSave" type="button">Salvar contato</button><button class="btn ghost" id="pfOut" type="button">${ic('out')}Sair da conta</button></div>
   </div>`;
-pConta.append(acc, box);          /* o editor de perfil que já existia vai junto */
-pPers.append($('#cfgBox'));       /* a antiga aba Configurações vira Personalização */
+pConta.append(acc, box);          
+pPers.append($('#cfgBox'));       
 
-/* ---------- abas ---------- */
+
 const TN = ['conta', 'pers', 'notif'];
 function setTab(t) {
   $('#dkNavF').style.setProperty('--i', TN.indexOf(t));
@@ -2198,7 +2194,7 @@ let user = null;
 const dockSync = () => $('#dockF').classList.toggle('show', location.hash === '#perfil' && !!user);
 addEventListener('hashchange', dockSync);
 
-/* ---------- estado ---------- */
+
 let prefs = {}, devices = [], prefsErr = false, devErr = false, unsubs = [], phoneInit = false, busy = false, note = '';
 const TYPES = [
   ['vencimento', 'bell', 'Vencimento do plano', 'Aviso 3 dias e 1 dia antes de vencer, e quando vencer.'],
@@ -2226,7 +2222,7 @@ async function suportado() {
   return canPush;
 }
 
-/* ---------- ligar / desligar este aparelho ---------- */
+
 async function ligar(silencioso) {
   if (!VAPID_KEY || VAPID_KEY.startsWith('COLE_')) throw new Error('Falta colar a chave VAPID no código (veja o comentário no topo do script).');
   if (Notification.permission !== 'granted') {
@@ -2250,7 +2246,7 @@ async function salvarNotif(k, v) {
   await setDoc(doc(db, 'user_prefs', user.uid), { notif: { ...(prefs.notif || {}), [k]: v }, updatedAt: serverTimestamp() }, { merge: true });
 }
 
-/* ---------- desenho: Minha conta ---------- */
+
 let uds = {}, prefsOk = false;
 const okImg = x => /^data:image\/[a-z+.-]+;base64,[A-Za-z0-9+/=]+$/i.test(x || '');
 function drawConta() {
@@ -2270,7 +2266,7 @@ $('#phSave').onclick = async () => {
 };
 $('#pfOut').onclick = () => $('#meBtn').click();
 
-/* ---------- desenho: Notificações ---------- */
+
 async function drawNotif() {
   if (!user) return;
   const sup = await suportado(), perm = sup ? Notification.permission : 'unsupported', mine = myDev();
@@ -2300,8 +2296,6 @@ pNotif.addEventListener('click', async e => {
   if (t.dataset.n) { const k = t.dataset.n, v = t.getAttribute('aria-checked') !== 'true'; t.setAttribute('aria-checked', v); try { await salvarNotif(k, v); } catch (err) { console.error(err); t.setAttribute('aria-checked', !v); note = 'Não consegui salvar a escolha.'; drawNotif(); } }
 });
 
-/* ---------- login / logout ---------- */
-/* ao sair, apaga o aparelho deste navegador para não receber avisos da conta anterior */
 $('#meBtn').addEventListener('click', async e => {
   const id = myDev(); if (!user || !id) return;
   e.stopImmediatePropagation();
@@ -2319,11 +2313,11 @@ onAuthStateChanged(auth, u => {
   unsubs.push(onSnapshot(doc(db, 'users', u.uid), s => { uds = s.exists() ? s.data() : {}; drawConta(); }, () => {}));
   unsubs.push(onSnapshot(doc(db, 'user_prefs', u.uid), s => { prefs = s.exists() ? s.data() : {}; prefsOk = true; prefsErr = false; drawConta(); drawNotif(); }, e => { console.warn('user_prefs', e); prefsErr = true; drawNotif(); }));
   unsubs.push(onSnapshot(query(collection(db, 'push_tokens'), where('uid', '==', u.uid)), s => { devices = s.docs.map(d => ({ id: d.id, ...d.data() })); devErr = false; drawNotif(); }, e => { console.warn('push_tokens', e); devErr = true; drawNotif(); }));
-  /* se já estava ligado neste aparelho, renova o token em silêncio (ele pode mudar com o tempo) */
+ 
   if (myDev()) suportado().then(ok => ok && ligar(true)).catch(() => {});
 });
 
-/* ---------- convite para ativar os avisos ---------- */
+
 async function convite() {
   const K = 'sashiro-convite-avisos';
   try { if (Date.now() - Number(localStorage.getItem(K)) < 7 * 864e5) return; } catch (e) {}
@@ -2376,7 +2370,7 @@ async function convite() {
 .rkst div{min-width:0;overflow:hidden}
 .rkst b{white-space:nowrap;font-size:clamp(17px,5vw,22px)}
 .rkmini{align-items:center}
-/* ===== Estilos de perfil (usados no Ranking e na prévia do Perfil) ===== */
+
 .pav{position:relative}
 .pav.f-square{border-radius:24px;box-shadow:0 0 0 3px var(--ac)}
 .pav.f-dashed{box-shadow:none;outline:3px dashed var(--ac);outline-offset:3px}
@@ -2427,8 +2421,8 @@ import { getApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.
 import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
 import { getFirestore, doc, setDoc, collection, query, where, limit, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
-/* >>> COLE AQUI o(s) UID(s) do dono. Ex.: ['AbC123...'] <<< */
-const TOP = 10; /* quantos aparecem no ranking */
+
+const TOP = 12; 
 const OWNER_UIDS = ['Bhfr7pM6RZWiWxzFteQtdhOh3Rt1'];
 
 const app = getApp(), auth = getAuth(app), db = getFirestore(app);
@@ -2441,13 +2435,13 @@ const BNS = { aurora:'linear-gradient(135deg,#3b2a78,#8b5cf6)', noite:'linear-gr
 const ACC = ['none','coroa','laco','coracoes','estrela','halo'], VBN = ['galaxy', 'lava','cosmos','poente','cidade','mar'], NFX = ['none', 'gradient', 'shine', 'rgb', 'fogo'], FX = ['none', 'grid', 'aurora', 'sparkle','neve','faiscas','bolhas'];
 const FRS = ['none', 'ring', 'double', 'square', 'dashed', 'glow', 'pulse', 'rainbow', 'neon','gelo','brasa','eclipse','cerejeira','circuito'];
 
-/* Pontos e nível (fórmula só do site; muda aqui sem mexer no banco) */
+
 const pontos = r => Math.floor((Number(r.xp) || 0) + (Number(r.usos) || 0) + (Number(r.compras) || 0) * 50 + (Number(r.grupos) || 0) * 25);
 const nivel = r => 1 + Math.floor(Math.sqrt(pontos(r) / 25));
 const isOwner = uid => OWNER_UIDS.includes(uid);
 window.sashiroIsOwner = isOwner;
 
-/* ---------- estrutura (menu + página) ---------- */
+
 const link = document.createElement('a');
 link.href = '#ranking'; link.dataset.v = 'ranking'; link.innerHTML = ic('trophy') + 'Ranking';
 const pc = $('.nav a[data-v="parcerias"]'); pc ? pc.after(link) : $('.nav').append(link);
