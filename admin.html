@@ -301,7 +301,7 @@ th{font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--fai
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
 import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
-import { getFirestore, collection, doc, getDoc, getDocs, addDoc, setDoc, updateDoc, deleteDoc, query, orderBy, serverTimestamp, runTransaction, onSnapshot, Timestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+import { getFirestore, collection, doc, getDoc, getDocs, addDoc, setDoc, updateDoc, deleteDoc, query, orderBy, where, serverTimestamp, runTransaction, onSnapshot, Timestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
 const app = initializeApp({ apiKey:"AIzaSyDMLR2LZVvCTKfuyFUnjqo6fWaZxiO1NFA", authDomain:"sashiro-bot.firebaseapp.com", projectId:"sashiro-bot", storageBucket:"sashiro-bot.firebasestorage.app", messagingSenderId:"38179618790", appId:"1:38179618790:web:c9f40daa3f6a198468a027" });
 const auth = getAuth(app), db = getFirestore(app);
@@ -487,9 +487,17 @@ function openUser(id) {
 async function salvarPlano(uid, remove) {
   const plan = remove ? '' : $('#dPlan').value.trim(), perm = !remove && $('#dPerm').checked, d = $('#dExp').value;
   if (!remove && plan && !perm && !d) return say('Defina a data de vencimento ou marque Permanente.', true);
-  const data = remove ? { plan:'', vip:false, planPermanent:false, planExpiresAt:0 }
+  const data = remove ? { plan:'', vip:false, planPermanent:false, planExpiresAt:0, slots:[] }
     : { plan, vip:$('#dVip').checked, planPermanent:perm, planExpiresAt: perm || !d ? 0 : new Date(d + 'T23:59:59').getTime() };
-  try { await updateDoc(doc(db, 'users', uid), data); Object.assign(users.find(x => x.id === uid), data); say(remove ? 'Plano removido.' : 'Plano salvo.'); drawUsers(); openUser(uid); }
+  if (remove && !await ask('Remover todos os planos deste usuário? O bot vai sair dos grupos dele.')) return;
+  try {
+    if (remove) {
+      // O plano de cada grupo fica gravado no próprio grupo: é ele que o bot lê
+      const gs = await getDocs(query(collection(db, 'groups'), where('uid', '==', uid)));
+      await Promise.all(gs.docs.filter(g => ['active', 'pending', 'joining'].includes(g.data().status))
+        .map(g => updateDoc(g.ref, { slotId: g.data().slotId || 'removido', botVip:false, planPermanent:false, planExpiresAt:0 })));
+    }
+    await updateDoc(doc(db, 'users', uid), data); Object.assign(users.find(x => x.id === uid), data); say(remove ? 'Plano removido.' : 'Plano salvo.'); drawUsers(); openUser(uid); }
   catch (e) { fail(e); }
 }
 async function ajustarSaldo(uid, modo, v) {
