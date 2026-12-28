@@ -3,34 +3,103 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
 <title>Sashiro · Atendimento</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
 <style>
-:root{--bg:#0d0a1a;--s1:#15112a;--s2:#1d1738;--line:#2d2650;--tx:#f0edfa;--dim:#aaa5c8;--pri:#8b5cf6;--ok:#3ddc97;--bad:#ef4444}
-*{box-sizing:border-box}body{margin:0 auto;max-width:720px;padding:16px;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,sans-serif}
-[hidden]{display:none!important}
-button,textarea{font:inherit;color:var(--tx);background:var(--s2);border:1px solid var(--line);border-radius:8px;padding:10px 14px}
-button{cursor:pointer;font-weight:700}button:disabled{opacity:.5}.pri{background:var(--pri)}
-textarea{width:100%;font-size:16px}
-.card{background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:12px}
-#list,#msgs{display:flex;flex-direction:column;gap:8px}#list button{text-align:left}
-#msgs{max-height:55vh;overflow-y:auto;margin:12px 0}
-.m{max-width:88%;align-self:flex-end;border:1px solid var(--line);border-radius:12px;padding:8px 12px;white-space:pre-wrap;overflow-wrap:anywhere}
-.m.cliente{align-self:flex-start;background:var(--s2)}
-.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}small{color:var(--dim)}#aviso{color:var(--ok)}
+:root{--marca:#241650;--pri:#6d3ff0;--suave:#f1edfe;--fundo:#e7e4f2;--branco:#fff;--lado:#f7f6fb;--linha:#e6e3ef;--tx:#1d1833;--dim:#716c88;--alerta:#e5304f;--alertaf:#fdecef}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+html,body{height:100%}
+body{background:var(--fundo);color:var(--tx);font:14px/1.5 Figtree,system-ui,sans-serif;padding:20px;display:flex;justify-content:center}
+.janela{width:100%;max-width:1240px;height:100%;background:var(--marca);border-radius:18px;padding:0 8px 8px;display:flex;flex-direction:column;box-shadow:0 24px 60px #24165033}
+header{display:flex;align-items:center;gap:10px;color:#fff;padding:12px 10px;flex-wrap:wrap}
+header b{font-size:18px;margin-right:auto}
+#eu{display:flex;align-items:center;gap:8px}#eu .av{width:32px;height:32px;font-size:14px}
+#euemail{max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:640px){#euemail{max-width:150px;font-size:12px}}
+.logo{width:30px;height:30px;border-radius:9px;background:var(--pri);display:grid;place-items:center;font-weight:700}
+button,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--linha);background:var(--branco);color:var(--tx);border-radius:8px;padding:8px 14px;font-weight:600}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+header button{background:#ffffff14;border-color:#ffffff26;color:#fff}
+.pri{background:var(--pri);border-color:var(--pri);color:#fff}
+.perigo{background:var(--alerta);border-color:var(--alerta);color:#fff;border-radius:99px}
+#aviso{color:#c9bcff;width:100%}#aviso:empty{display:none}
+#entrar{margin:auto;padding:12px 22px}
+main{flex:1;min-height:0;background:var(--branco);border-radius:12px;overflow:hidden;display:grid;grid-template-columns:300px 1fr 280px}
+.coluna{display:flex;flex-direction:column;min-height:0;min-width:0;border-right:1px solid var(--linha)}
+h2{font-size:15px;padding:18px 16px;border-bottom:1px solid var(--linha)}
+h2 span{color:var(--dim);font-weight:500}
+#list{overflow-y:auto}
+.item{display:flex;gap:10px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--linha);border-left:3px solid transparent;border-radius:0;padding:14px 12px;font-weight:400}
+.item div{flex:1;min-width:0}
+.item p{color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item small{color:var(--dim)}
+.item.espera{background:var(--alertaf)}
+.item.ativo{background:var(--suave);border-left-color:var(--pri)}
+.av{width:40px;height:40px;flex:none;border-radius:50%;background:var(--pri);color:#fff;display:grid;place-items:center;font-weight:700;object-fit:cover}
+.topo{display:flex;align-items:center;gap:10px;padding:11px 16px;border-bottom:1px solid var(--linha)}
+#nome{font-size:15px;margin-right:auto}
+#voltar{display:none}
+#msgs{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:14px}
+.m{max-width:75%;align-self:flex-end;text-align:right}
+.m small{color:var(--dim);display:block;margin-bottom:3px}
+.m div{display:inline-block;text-align:left;background:var(--pri);color:#fff;border-radius:14px 14px 3px 14px;padding:9px 14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.m.cliente{align-self:flex-start;text-align:left}
+.m.cliente div{background:#efedf5;color:var(--tx);border-radius:14px 14px 14px 3px}
+.m.ia div{background:var(--marca)}
+.escrever{padding:12px 16px 16px;border-top:1px solid var(--linha)}
+.rapidas{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px}
+.rapidas button{white-space:nowrap;font-weight:500;border-radius:99px;padding:5px 12px}
+.campo{display:flex;gap:8px;align-items:flex-end}
+textarea{flex:1;resize:none;font-size:16px;border:1px solid var(--linha);border-radius:10px;padding:10px 12px}
+.vazio{margin:auto;color:var(--dim);text-align:center;padding:24px}
+aside{background:var(--lado);overflow-y:auto;padding:22px 18px}
+aside .av{width:76px;height:76px;font-size:28px;margin-bottom:12px}
+aside h3{font-size:18px}
+#email{color:var(--pri);overflow-wrap:anywhere;display:block;margin-bottom:8px}
+dt{color:var(--dim);font-size:12px;margin-top:14px}
+dd{overflow-wrap:anywhere}
+#dono{width:100%;margin-top:22px}
+@media(max-width:980px){main{grid-template-columns:260px 1fr}aside{display:none}}
+@media(max-width:640px){
+body{padding:0}.janela{border-radius:0}
+main{grid-template-columns:1fr}
+main .conversa{display:none}main.aberta .conversa{display:flex}main.aberta .fila{display:none}
+#voltar{display:block}.m{max-width:88%}
+}
 </style>
 </head>
 <body>
-<h1>Atendimento Sashiro</h1>
-<p id="aviso" role="status">Carregando…</p>
-<button id="entrar" class="pri" hidden>Entrar com Google</button>
-<main id="app" hidden>
-  <div class="row"><button id="push">Ativar avisos</button><button id="sair">Sair</button></div>
-  <section class="card"><h2>Esperando atendimento</h2><div id="list"></div></section>
-  <section class="card" id="chat" hidden>
-    <h2 id="nome"></h2><p id="info"></p><div id="msgs"></div>
-    <textarea id="txt" rows="3" maxlength="1000" placeholder="Escreva a resposta" aria-label="Resposta"></textarea>
-    <div class="row"><button id="enviar" class="pri">Responder</button><button id="fim">Encerrar</button><button id="dono">Chamar o dono</button></div>
-  </section>
-</main>
+<div class="janela">
+  <header>
+    <span class="logo">S</span><b>Atendimento Sashiro</b>
+    <div id="eu" hidden><span id="eufoto"></span><span id="euemail"></span></div>
+    <button id="push" hidden>Ativar avisos</button><button id="sair" hidden>Sair</button>
+    <p id="aviso" role="status">Carregando…</p>
+  </header>
+  <button id="entrar" class="pri" hidden>Entrar com Google</button>
+  <main id="app" hidden>
+    <section class="coluna fila"><h2>Esperando atendimento <span id="total"></span></h2><div id="list"></div></section>
+    <section class="coluna conversa">
+      <p class="vazio" id="nada">Escolha uma conversa na lista para responder.</p>
+      <div id="chat" class="coluna" style="flex:1;border:0" hidden>
+        <div class="topo"><button id="voltar">Voltar</button><h2 id="nome" style="border:0;padding:0"></h2><button id="donoM" hidden></button><button id="fim" class="perigo">Encerrar</button></div>
+        <div id="msgs"></div>
+        <div class="escrever">
+          <div class="rapidas"><button>Olá! Como posso ajudar?</button><button>Um momento, vou verificar.</button><button>Posso ajudar em mais alguma coisa?</button></div>
+          <div class="campo"><textarea id="txt" rows="2" maxlength="1000" placeholder="Escreva a resposta" aria-label="Resposta"></textarea><button id="enviar" class="pri">Responder</button></div>
+        </div>
+      </div>
+    </section>
+    <aside id="perfil">
+      <div id="ficha" hidden>
+        <div id="foto"></div><h3 id="pnome"></h3><a id="email"></a>
+        <dl id="dados"></dl>
+        <button id="dono">Chamar o dono</button>
+      </div>
+    </aside>
+  </main>
+</div>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
@@ -44,24 +113,47 @@ const aviso = t => { $('#aviso').textContent = t; };
 const el = (tag, texto, classe) => { const e = document.createElement(tag); e.textContent = texto; if (classe) e.className = classe; return e; };
 let lista = [], sel = null, unList = null, unMsgs = null;
 
-function limpar() { unList?.(); unMsgs?.(); sel = null; lista = []; $('#list').textContent = $('#msgs').textContent = ''; $('#chat').hidden = $('#app').hidden = true; }
+const hora = v => { const d = new Date(v?.toMillis?.() ?? v); return isNaN(d) ? '' : d.toLocaleString('pt-BR', { day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit' }); };
+// Foto do cliente; sem foto (ou link quebrado), mostra a inicial
+function avatar(c) {
+  const letra = el('span', (c.name || 'C').trim().charAt(0).toUpperCase(), 'av');
+  const url = c.foto || c.photoURL || c.photo;
+  if (!url) return letra;
+  const img = el('img', '', 'av'); img.alt = ''; img.referrerPolicy = 'no-referrer'; img.onerror = () => img.replaceWith(letra); img.src = url;
+  return img;
+}
+
+function limpar() { unList?.(); unMsgs?.(); sel = null; lista = []; $('#list').textContent = $('#msgs').textContent = ''; $('#chat').hidden = $('#ficha').hidden = $('#app').hidden = $('#push').hidden = $('#sair').hidden = $('#eu').hidden = true; $('#app').classList.remove('aberta'); }
 function desenhar() {
-  $('#list').replaceChildren(...lista.map(c => { const b = el('button', `${c.name || 'Cliente'} · ${c.chamarDono ? 'Com o dono' : c.motivo || 'Atendimento'}`); b.onclick = () => abrir(c.id); return b; }));
-  if (!lista.length) $('#list').append(el('p', 'Ninguém esperando.'));
+  $('#list').replaceChildren(...lista.map(c => {
+    const b = el('button', '', 'item' + (c.id === sel ? ' ativo' : c.chamarDono ? '' : ' espera'));
+    const t = el('div', '');
+    t.append(el('b', c.name || 'Cliente'), el('p', c.resumo || c.motivo || 'Atendimento'), el('small', `${c.chamarDono ? 'Com o dono' : 'Esperando'} · ${hora(c.updatedAt)}`));
+    b.append(avatar(c), t); b.onclick = () => abrir(c.id); return b;
+  }));
+  if (!lista.length) $('#list').append(el('p', 'Ninguém esperando.', 'vazio'));
+  $('#total').textContent = lista.length || '';
   const c = lista.find(x => x.id === sel);
   if (sel && !c) { unMsgs?.(); sel = null; }
-  $('#chat').hidden = !c;
+  $('#chat').hidden = $('#ficha').hidden = !c; $('#nada').hidden = !!c;
+  $('#app').classList.toggle('aberta', !!c);
   if (!c) return;
-  $('#nome').textContent = c.name || 'Cliente';
-  $('#info').textContent = `${c.motivo || ''}. ${c.resumo || ''}`;
+  $('#nome').textContent = $('#pnome').textContent = c.name || 'Cliente';
+  $('#foto').replaceChildren(avatar(c));
+  $('#email').textContent = c.email || 'E-mail não informado';
+  if (c.email) $('#email').href = 'mailto:' + c.email; else $('#email').removeAttribute('href');
+  $('#dados').replaceChildren(...[['Telefone', c.telefone || c.phone], ['Motivo', c.motivo], ['Resumo', c.resumo], ['Última atividade', hora(c.updatedAt)]]
+    .filter(x => x[1]).flatMap(([k, v]) => [el('dt', k), el('dd', v)]));
   $('#fim').disabled = $('#dono').disabled = !!c.chamarDono;
+  // Em telas menores o painel lateral some, então o botão vai para o topo
+  const m = $('#donoM'); m.hidden = !matchMedia('(max-width:980px)').matches; m.textContent = 'Chamar o dono'; m.disabled = !!c.chamarDono;
 }
 function abrir(id) {
   unMsgs?.(); sel = id; $('#msgs').textContent = $('#txt').value = ''; desenhar();
   unMsgs = onSnapshot(query(collection(db, 'suporte', id, 'mensagens'), orderBy('em', 'asc')), s => {
     $('#msgs').replaceChildren(...s.docs.map(d => d.data()).map(m => {
       const quem = { cliente: 'Cliente', ia: 'IA', atendente: m.autor || 'Dono' }[m.de] || 'Sistema';
-      const e = el('div', '', 'm ' + m.de); e.append(el('small', `${quem} · ${new Date(m.em).toLocaleString('pt-BR')}`), el('div', m.texto)); return e;
+      const e = el('article', '', 'm ' + m.de); e.append(el('small', `${quem} · ${hora(m.em)}`), el('div', m.texto)); return e;
     }));
     $('#msgs').scrollTop = 1e9;
   }, () => aviso('Não consegui abrir a conversa.'));
@@ -69,7 +161,7 @@ function abrir(id) {
 async function acao(nome) {
   const texto = $('#txt').value.trim();
   if (!sel || (nome === 'responder' && !texto)) return;
-  const botoes = ['#enviar', '#fim', '#dono'].map($); botoes.forEach(b => b.disabled = true);
+  const botoes = ['#enviar', '#fim', '#dono', '#donoM'].map($); if (botoes[0].disabled) return; botoes.forEach(b => b.disabled = true);
   try {
     const r = await fetch('/api/ajuda', { method: 'POST', headers: { Authorization: 'Bearer ' + await auth.currentUser.getIdToken(), 'Content-Type': 'application/json' }, body: JSON.stringify({ acao: nome, uid: sel, texto }) });
     const d = await r.json().catch(() => ({}));
@@ -81,7 +173,10 @@ async function acao(nome) {
 }
 $('#enviar').onclick = () => acao('responder');
 $('#fim').onclick = () => acao('encerrar');
-$('#dono').onclick = () => acao('dono');
+$('#dono').onclick = $('#donoM').onclick = () => acao('dono');
+$('#txt').onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && matchMedia('(pointer:fine)').matches) { e.preventDefault(); acao('responder'); } };
+document.querySelectorAll('.rapidas button').forEach(b => b.onclick = () => { $('#txt').value = b.textContent; $('#txt').focus(); });
+$('#voltar').onclick = () => { unMsgs?.(); sel = null; desenhar(); };
 $('#entrar').onclick = () => signInWithPopup(auth, new GoogleAuthProvider()).catch(e => aviso('Não consegui entrar. Libere os pop-ups. (' + e.code + ')'));
 $('#sair').onclick = () => signOut(auth);
 $('#push').onclick = async () => {
@@ -100,13 +195,16 @@ $('#push').onclick = async () => {
 onAuthStateChanged(auth, async u => {
   limpar(); $('#entrar').hidden = !!u;
   if (!u) return aviso('Entre com a conta que o dono cadastrou.');
+  $('#sair').hidden = $('#eu').hidden = false;
+  $('#eufoto').replaceChildren(avatar({ name: u.displayName || u.email, foto: u.photoURL }));
+  $('#euemail').textContent = u.email || '';
   const ok = await getDoc(doc(db, 'atendentes', u.uid)).then(s => s.exists()).catch(() => false);
   if (auth.currentUser?.uid !== u.uid) return;
-  if (!ok) { $('#app').hidden = false; $('#app').querySelectorAll('section,#push').forEach(e => e.hidden = true); return aviso('Esta conta não é de atendente.'); }
-  $('#app').hidden = false; $('#app').querySelectorAll('section:not(#chat),#push').forEach(e => e.hidden = false); aviso('');
+  if (!ok) return aviso('Esta conta não é de atendente.');
+  $('#app').hidden = $('#push').hidden = false; aviso(''); desenhar();
   unList = onSnapshot(query(collection(db, 'suporte'), where('humano', '==', true)), s => {
     lista = s.docs.map(d => ({ ...d.data(), id: d.id })).sort((a, b) => b.updatedAt - a.updatedAt); desenhar();
-  }, () => { limpar(); aviso('Seu acesso ao suporte foi removido ou a conexão falhou.'); });
+  }, () => { limpar(); $('#sair').hidden = false; aviso('Seu acesso ao suporte foi removido ou a conexão falhou.'); });
 });
 </script>
 </body>
