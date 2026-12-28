@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Sashiro · Atendimento</title>
+<style>
+:root{--bg:#0d0a1a;--s1:#15112a;--s2:#1d1738;--line:#2d2650;--tx:#f0edfa;--dim:#aaa5c8;--pri:#8b5cf6;--ok:#3ddc97;--bad:#ef4444}
+*{box-sizing:border-box}body{margin:0 auto;max-width:720px;padding:16px;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,sans-serif}
+[hidden]{display:none!important}
+button,textarea{font:inherit;color:var(--tx);background:var(--s2);border:1px solid var(--line);border-radius:8px;padding:10px 14px}
+button{cursor:pointer;font-weight:700}button:disabled{opacity:.5}.pri{background:var(--pri)}
+textarea{width:100%;font-size:16px}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:12px}
+#list,#msgs{display:flex;flex-direction:column;gap:8px}#list button{text-align:left}
+#msgs{max-height:55vh;overflow-y:auto;margin:12px 0}
+.m{max-width:88%;align-self:flex-end;border:1px solid var(--line);border-radius:12px;padding:8px 12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.m.cliente{align-self:flex-start;background:var(--s2)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}small{color:var(--dim)}#aviso{color:var(--ok)}
+</style>
+</head>
+<body>
+<h1>Atendimento Sashiro</h1>
+<p id="aviso" role="status">Carregando…</p>
+<button id="entrar" class="pri" hidden>Entrar com Google</button>
+<main id="app" hidden>
+  <div class="row"><button id="push">Ativar avisos</button><button id="sair">Sair</button></div>
+  <section class="card"><h2>Esperando atendimento</h2><div id="list"></div></section>
+  <section class="card" id="chat" hidden>
+    <h2 id="nome"></h2><p id="info"></p><div id="msgs"></div>
+    <textarea id="txt" rows="3" maxlength="1000" placeholder="Escreva a resposta" aria-label="Resposta"></textarea>
+    <div class="row"><button id="enviar" class="pri">Responder</button><button id="fim">Encerrar</button><button id="dono">Chamar o dono</button></div>
+  </section>
+</main>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+import { getFirestore, collection, doc, query, where, orderBy, getDoc, setDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+const h = location.hostname;
+const app = initializeApp({ apiKey:"AIzaSyDMLR2LZVvCTKfuyFUnjqo6fWaZxiO1NFA", authDomain: ['www.sashirobot.site','sashirobot.site'].includes(h) || h.endsWith('-jonas17891s-projects.vercel.app') ? h : 'sashiro-bot.firebaseapp.com', projectId:"sashiro-bot", storageBucket:"sashiro-bot.firebasestorage.app", messagingSenderId:"38179618790", appId:"1:38179618790:web:c9f40daa3f6a198468a027" });
+const auth = getAuth(app), db = getFirestore(app);
+const $ = s => document.querySelector(s);
+const aviso = t => { $('#aviso').textContent = t; };
+const el = (tag, texto, classe) => { const e = document.createElement(tag); e.textContent = texto; if (classe) e.className = classe; return e; };
+let lista = [], sel = null, unList = null, unMsgs = null;
+
+function limpar() { unList?.(); unMsgs?.(); sel = null; lista = []; $('#list').textContent = $('#msgs').textContent = ''; $('#chat').hidden = $('#app').hidden = true; }
+function desenhar() {
+  $('#list').replaceChildren(...lista.map(c => { const b = el('button', `${c.name || 'Cliente'} · ${c.chamarDono ? 'Com o dono' : c.motivo || 'Atendimento'}`); b.onclick = () => abrir(c.id); return b; }));
+  if (!lista.length) $('#list').append(el('p', 'Ninguém esperando.'));
+  const c = lista.find(x => x.id === sel);
+  if (sel && !c) { unMsgs?.(); sel = null; }
+  $('#chat').hidden = !c;
+  if (!c) return;
+  $('#nome').textContent = c.name || 'Cliente';
+  $('#info').textContent = `${c.motivo || ''}. ${c.resumo || ''}`;
+  $('#fim').disabled = $('#dono').disabled = !!c.chamarDono;
+}
+function abrir(id) {
+  unMsgs?.(); sel = id; $('#msgs').textContent = $('#txt').value = ''; desenhar();
+  unMsgs = onSnapshot(query(collection(db, 'suporte', id, 'mensagens'), orderBy('em', 'asc')), s => {
+    $('#msgs').replaceChildren(...s.docs.map(d => d.data()).map(m => {
+      const quem = { cliente: 'Cliente', ia: 'IA', atendente: m.autor || 'Dono' }[m.de] || 'Sistema';
+      const e = el('div', '', 'm ' + m.de); e.append(el('small', `${quem} · ${new Date(m.em).toLocaleString('pt-BR')}`), el('div', m.texto)); return e;
+    }));
+    $('#msgs').scrollTop = 1e9;
+  }, () => aviso('Não consegui abrir a conversa.'));
+}
+async function acao(nome) {
+  const texto = $('#txt').value.trim();
+  if (!sel || (nome === 'responder' && !texto)) return;
+  const botoes = ['#enviar', '#fim', '#dono'].map($); botoes.forEach(b => b.disabled = true);
+  try {
+    const r = await fetch('/api/ajuda', { method: 'POST', headers: { Authorization: 'Bearer ' + await auth.currentUser.getIdToken(), 'Content-Type': 'application/json' }, body: JSON.stringify({ acao: nome, uid: sel, texto }) });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(d.error || 'Falha ao enviar.');
+    if (nome === 'responder') $('#txt').value = '';
+    aviso('Feito.');
+  } catch (e) { aviso(e.message); }
+  botoes.forEach(b => b.disabled = false); desenhar();
+}
+$('#enviar').onclick = () => acao('responder');
+$('#fim').onclick = () => acao('encerrar');
+$('#dono').onclick = () => acao('dono');
+$('#entrar').onclick = () => signInWithPopup(auth, new GoogleAuthProvider()).catch(e => aviso('Não consegui entrar. Libere os pop-ups. (' + e.code + ')'));
+$('#sair').onclick = () => signOut(auth);
+$('#push').onclick = async () => {
+  try {
+    if (!('Notification' in window) || await Notification.requestPermission() !== 'granted') throw new Error('Libere as notificações neste navegador.');
+    const { getMessaging, getToken } = await import('https://www.gstatic.com/firebasejs/10.12.5/firebase-messaging.js');
+    const reg = await navigator.serviceWorker.register('/firebase-messaging-sw.js');
+    await navigator.serviceWorker.ready;
+    const token = await getToken(getMessaging(app), { vapidKey: 'BPqQJRDLgJd_YIcVi4GKwtwM-lECcgTa9VaNEGnr5EIRNrK6rAZG34pRkz5esIE8aiG3HyU_UaYGw7lfyvY969E', serviceWorkerRegistration: reg });
+    const x = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(token)), uid = auth.currentUser.uid;
+    const id = uid + '_' + [...new Uint8Array(x)].slice(0, 12).map(n => n.toString(16).padStart(2, '0')).join('');
+    await setDoc(doc(db, 'push_tokens', id), { uid, token, ua: navigator.userAgent.slice(0, 200), label: 'Atendimento', lastSeen: serverTimestamp() });
+    aviso('Avisos ativados.');
+  } catch (e) { aviso(e.message); }
+};
+onAuthStateChanged(auth, async u => {
+  limpar(); $('#entrar').hidden = !!u;
+  if (!u) return aviso('Entre com a conta que o dono cadastrou.');
+  const ok = await getDoc(doc(db, 'atendentes', u.uid)).then(s => s.exists()).catch(() => false);
+  if (auth.currentUser?.uid !== u.uid) return;
+  if (!ok) { $('#app').hidden = false; $('#app').querySelectorAll('section,#push').forEach(e => e.hidden = true); return aviso('Esta conta não é de atendente.'); }
+  $('#app').hidden = false; $('#app').querySelectorAll('section:not(#chat),#push').forEach(e => e.hidden = false); aviso('');
+  unList = onSnapshot(query(collection(db, 'suporte'), where('humano', '==', true)), s => {
+    lista = s.docs.map(d => ({ ...d.data(), id: d.id })).sort((a, b) => b.updatedAt - a.updatedAt); desenhar();
+  }, () => { limpar(); aviso('Seu acesso ao suporte foi removido ou a conexão falhou.'); });
+});
+</script>
+</body>
+</html>

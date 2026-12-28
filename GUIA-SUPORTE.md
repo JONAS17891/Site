@@ -30,3 +30,10 @@ Nenhuma obrigatória nova.
 - A IA conhece os comandos principais listados no manual (`api/_rotas/ajuda.js`), não os 200+.
 - A IA não vê a conta nem o plano do cliente.
 - Mensagens ficam salvas até você apagar pelo console do Firebase.
+
+## Equipe de suporte
+- Publique `firestore-suporte.rules` **no lugar** do bloco "Suporte" antigo (até a linha `// ===== Contas =====`).
+- A pessoa entra uma vez no site com o Google; você a adiciona em Admin > Suporte > Equipe.
+- Ela atende em `/suporte.html`, vê só quem está esperando, e não tem acesso ao painel admin.
+- "Chamar o dono" trava o encerramento: só você encerra.
+- Cada resposta fica gravada com o nome de quem escreveu.
