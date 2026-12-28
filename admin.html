@@ -281,6 +281,9 @@ th{font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--fai
       <section id="t-support" class="pane"><div class="card"><h2>Suporte</h2>
         <button class="btn ghost sm" id="supPush" type="button">Ativar avisos neste aparelho</button>
         <div id="supList" style="display:grid;gap:8px;margin-top:14px"></div></div>
+        <div class="card"><h2>Equipe de suporte</h2><p style="margin-bottom:10px">A pessoa precisa ter entrado no site antes. Ela atende em /suporte.html.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px"><input id="eqEmail" type="email" placeholder="E-mail do Google" aria-label="E-mail do atendente" style="flex:2;min-width:180px;background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:var(--r);padding:10px;font-size:16px"><input id="eqNome" maxlength="30" placeholder="Nome que o cliente vê" aria-label="Nome do atendente" style="flex:1;min-width:140px;background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:var(--r);padding:10px;font-size:16px"><button class="btn sm" id="eqAdd" type="button" style="background:var(--pri)">Adicionar</button></div>
+          <div id="eqList" style="display:grid;gap:8px;margin-top:12px"></div></div>
         <div class="card" id="supChat" hidden><h2 id="supNome"></h2><p id="supInfo" style="margin-bottom:12px;overflow-wrap:anywhere"></p>
           <div id="supMsgs" style="max-height:50vh;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:12px"></div>
           <textarea id="supTxt" rows="3" maxlength="1000" placeholder="Escreva a resposta" aria-label="Resposta" style="width:100%;background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:var(--r);padding:10px;font:inherit;font-size:16px"></textarea>
@@ -422,8 +425,17 @@ $('#dkNav').addEventListener('click', e => { const b = e.target.closest('.dk-b')
 
 
 /* ---------- Suporte ---------- */
-let supAll = [], supSel = null, supUn = null, supMsgUn = null;
+let supAll = [], supSel = null, supUn = null, supMsgUn = null, eqUn = null;
+const supEmail = id => users.find(u => u.id === id)?.email || '';
+async function supApi(dados) {
+  const r = await fetch('/api/ajuda', { method: 'POST', headers: { Authorization: 'Bearer ' + await auth.currentUser.getIdToken(), 'Content-Type': 'application/json' }, body: JSON.stringify(dados) });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(d.error || 'Falha ao enviar');
+}
 function watchSupport() {
+  eqUn = onSnapshot(collection(db, 'atendentes'), s => {
+    $('#eqList').innerHTML = s.docs.map(d => `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;overflow-wrap:anywhere"><span>${esc(d.data().nome)} · ${esc(d.data().email)}</span><button type="button" class="btn danger sm" data-eq="${esc(d.id)}">Remover</button></div>`).join('') || '<p>Nenhum atendente ainda.</p>';
+  }, fail);
   supUn = onSnapshot(query(collection(db, 'suporte'), orderBy('updatedAt', 'desc')), s => {
     supAll = s.docs.map(d => ({ ...d.data(), id: d.id })).sort((a, b) => !!b.humano - !!a.humano);
     const n = supAll.filter(c => c.unreadAdmin).length;
@@ -431,20 +443,20 @@ function watchSupport() {
     drawSupport();
   }, fail);
 }
-function stopSupport() { supUn?.(); supMsgUn?.(); supUn = supMsgUn = supSel = null; supAll = []; $('#supChat').hidden = true; $('#supList').innerHTML = $('#supMsgs').innerHTML = ''; }
+function stopSupport() { eqUn?.(); $('#eqList').innerHTML = ''; supUn?.(); supMsgUn?.(); supUn = supMsgUn = supSel = null; supAll = []; $('#supChat').hidden = true; $('#supList').innerHTML = $('#supMsgs').innerHTML = ''; }
 function drawSupport() {
-  $('#supList').innerHTML = supAll.map(c => `<button type="button" class="btn ghost" data-sup="${esc(c.id)}" style="height:auto;padding:10px 14px;justify-content:space-between;text-align:left"><span>${c.unreadAdmin ? '● ' : ''}${esc(c.name || c.email || c.id)}</span><span>${c.humano ? 'Esperando você: ' + esc(c.motivo || '') : 'Com a IA'}</span></button>`).join('') || '<p>Nenhuma conversa ainda.</p>';
+  $('#supList').innerHTML = supAll.map(c => `<button type="button" class="btn ghost" data-sup="${esc(c.id)}" style="height:auto;padding:10px 14px;justify-content:space-between;text-align:left"><span>${c.unreadAdmin ? '● ' : ''}${esc(c.name || supEmail(c.id) || c.id)}</span><span>${c.humano ? (c.chamarDono ? 'CHAMARAM VOCÊ: ' : 'Aguardando: ') + esc(c.motivo || '') : 'Com a IA'}</span></button>`).join('') || '<p>Nenhuma conversa ainda.</p>';
   const c = supAll.find(x => x.id === supSel);
   if (!c) return;
-  $('#supNome').textContent = c.name || c.email || c.id;
-  $('#supInfo').textContent = [c.email, c.humano ? `${c.motivo || 'Atendimento humano'}. ${c.resumo || ''}` : 'A IA está respondendo. Se você responder, ela fica calada.'].filter(Boolean).join(' · ');
+  $('#supNome').textContent = c.name || supEmail(c.id) || c.id;
+  $('#supInfo').textContent = [supEmail(c.id), c.humano ? `${c.motivo || 'Atendimento humano'}. ${c.resumo || ''}` : 'A IA está respondendo. Se você responder, ela fica calada.'].filter(Boolean).join(' · ');
   $('#supEnd').hidden = !c.humano;
 }
 $('#supList').onclick = e => {
   const b = e.target.closest('[data-sup]'); if (!b) return;
   supSel = b.dataset.sup; supMsgUn?.(); $('#supChat').hidden = false; $('#supMsgs').innerHTML = ''; $('#supTxt').value = ''; drawSupport();
   supMsgUn = onSnapshot(query(collection(db, 'suporte', supSel, 'mensagens'), orderBy('em', 'asc')), s => {
-    $('#supMsgs').innerHTML = s.docs.map(d => d.data()).map(m => `<div style="padding:8px 12px;border:1px solid var(--line);border-radius:12px;max-width:88%;white-space:pre-wrap;overflow-wrap:anywhere;align-self:${m.de === 'cliente' ? 'flex-start' : 'flex-end'}"><b>${({ cliente: 'Cliente', ia: 'IA', atendente: 'Você' })[m.de] || 'Sistema'}</b> <small>${new Date(m.em).toLocaleString('pt-BR')}</small><br>${esc(m.texto)}</div>`).join('');
+    $('#supMsgs').innerHTML = s.docs.map(d => d.data()).map(m => `<div style="padding:8px 12px;border:1px solid var(--line);border-radius:12px;max-width:88%;white-space:pre-wrap;overflow-wrap:anywhere;align-self:${m.de === 'cliente' ? 'flex-start' : 'flex-end'}"><b>${({ cliente: 'Cliente', ia: 'IA', atendente: m.autor || 'Dono' })[m.de] && esc(({ cliente: 'Cliente', ia: 'IA', atendente: m.autor || 'Dono' })[m.de]) || 'Sistema'}</b> <small>${new Date(m.em).toLocaleString('pt-BR')}</small><br>${esc(m.texto)}</div>`).join('');
     $('#supMsgs').scrollTop = 1e9;
   }, fail);
   $('#supChat').scrollIntoView({ behavior: 'smooth' });
@@ -455,9 +467,7 @@ async function supAcao(acao) {
   if (acao === 'encerrar' && !await ask('Encerrar o atendimento? A IA volta a responder.')) return;
   $('#supSend').disabled = $('#supEnd').disabled = true;
   try {
-    const r = await fetch('/api/ajuda', { method: 'POST', headers: { Authorization: 'Bearer ' + await auth.currentUser.getIdToken(), 'Content-Type': 'application/json' }, body: JSON.stringify({ acao, uid, texto }) });
-    const d = await r.json().catch(() => ({}));
-    if (!r.ok) throw new Error(d.error || 'Falha ao enviar');
+    await supApi({ acao, uid, texto });
     if (acao === 'responder') $('#supTxt').value = '';
     say(acao === 'responder' ? 'Resposta enviada.' : 'Atendimento encerrado.');
   } catch (e) { fail(e); }
@@ -465,6 +475,15 @@ async function supAcao(acao) {
 }
 $('#supSend').onclick = () => supAcao('responder');
 $('#supEnd').onclick = () => supAcao('encerrar');
+$('#eqAdd').onclick = async () => {
+  try { await supApi({ acao: 'equipe_add', email: $('#eqEmail').value, nome: $('#eqNome').value }); $('#eqEmail').value = $('#eqNome').value = ''; say('Atendente adicionado.'); }
+  catch (e) { say(e.message); }
+};
+$('#eqList').onclick = async e => {
+  const b = e.target.closest('[data-eq]');
+  if (!b || !await ask('Remover este atendente?')) return;
+  try { await supApi({ acao: 'equipe_remover', uid: b.dataset.eq }); say('Removido.'); } catch (x) { fail(x); }
+};
 $('#supPush').onclick = async () => {
   try {
     if (!('Notification' in window) || await Notification.requestPermission() !== 'granted') throw new Error('Libere as notificações neste navegador. No iPhone, instale o site na tela inicial.');

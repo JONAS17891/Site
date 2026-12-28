@@ -104,7 +104,7 @@ function inicio(u) {
     msgs.innerHTML = '';
     s.docs.map(d => d.data()).reverse().forEach(m => {
       const d = bolha(m.texto, { cliente: 'eu', atendente: 'adm', sistema: 'sis' }[m.de] || 'bot');
-      if (m.de === 'atendente') { const n = document.createElement('small'); n.textContent = 'Atendente'; d.prepend(n); ultimaAdm = m.em; }
+      if (m.de === 'atendente') { const n = document.createElement('small'); n.textContent = m.autor && m.autor !== 'Dono' ? m.autor + ' · Atendente' : 'Atendente'; d.prepend(n); ultimaAdm = m.em; }
     });
     if (pendente) msgs.appendChild(pendente);
     rolar();
