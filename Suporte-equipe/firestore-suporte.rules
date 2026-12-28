@@ -1,0 +1,18 @@
+    // ===== Suporte =====
+    // Cliente lê só a própria conversa; dono e atendentes leem todas. Quem grava é o servidor.
+    function isAtendente() {
+      return request.auth != null && (isAdmin() || exists(/databases/$(database)/documents/atendentes/$(request.auth.uid)));
+    }
+    match /atendentes/{uid} {
+      allow read: if isAdmin() || (request.auth != null && request.auth.uid == uid);
+      allow write: if false;
+    }
+    match /suporte/{uid} {
+      allow read: if (request.auth != null && request.auth.uid == uid) || isAtendente();
+      allow write: if false;
+      match /mensagens/{id} {
+        allow read: if (request.auth != null && request.auth.uid == uid) || isAtendente();
+        allow write: if false;
+      }
+    }
+
